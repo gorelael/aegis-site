@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHP Part I Study App | Aegis Health Physics</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--mag:#163d66;--ok:#1d7a46;--yelink:#8a6400;--bad:#b3261e;--mut:#5C6B7A;--ink:#263746;--line:#D5DEE7;--card:#ffffff;--bg:#F3F6F9}
+main.app{max-width:880px;margin:0 auto;padding:32px 24px 0;min-height:60vh}
+.panel{border:1px solid #D5DEE7;border-radius:12px;padding:28px;background:#fff}
+.panel h1,.panel h2{margin:0 0 12px;color:#0B2A4A}
+form.auth{display:flex;flex-direction:column;gap:12px;max-width:420px}
+form.auth label{font-size:14px;font-weight:600}
+form.auth input{min-height:48px;padding:0 14px;border:1px solid #C9D5E2;border-radius:8px;font:inherit;font-size:16px}
+button.btn{border:0;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+.msg{font-size:15px;padding:10px 12px;border-radius:8px;background:#F3F6F9}
+.msg.err{background:#FCEBEA;color:#8a1c15}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-size:14px;color:#5C6B7A}
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.exam{border:1px solid #D5DEE7;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.exam h3{margin:0;color:#0B2A4A;font-size:18px}
+.exam .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.exam .row button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:8px;font-weight:700;font:inherit;cursor:pointer}
+.b1{background:#0B2A4A;color:#fff;border:0}.b2{background:#fff;color:#0B2A4A;border:2px solid #0B2A4A}
+.prog{height:6px;background:#E9EEF3;border-radius:3px}.prog i{display:block;height:100%;background:#E5AC00;border-radius:3px}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#5C6B7A;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:600;color:#0B2A4A;margin:0 0 18px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;font:inherit;font-size:16px;background:#fff;border:1px solid #D5DEE7;border-radius:10px;padding:14px 16px;cursor:pointer;color:#263746;min-height:48px}
+.opt:hover:not([disabled]){border-color:#163d66}
+.opt.sel{border:2px solid #163d66;background:#EEF3F9}
+.opt.right{border:2px solid #1d7a46;background:#E6F6EE}.opt.wrong{border:2px solid #b3261e;background:#FCEBEA}
+.opt small{display:block;margin-top:6px;font-size:14px}
+.sol{margin-top:20px;background:#F3F6F9;border-radius:10px;padding:18px;font-size:15px;white-space:pre-line}
+.sol h3{margin:0 0 8px;font-size:16px;color:#0B2A4A}
+.viz{margin-top:16px;background:#fff;border:1px solid #D5DEE7;border-radius:10px;padding:14px}.viz svg{width:100%;height:auto;display:block}.viz .out{font-size:14px;color:#5C6B7A;margin:8px 0 0}
+.refs{font-size:13px;color:#5C6B7A;margin-top:12px}
+.navrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px}
+.navrow button{min-height:46px;padding:0 18px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.grid150{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:24px}
+.grid150 button{min-height:38px;border:1px solid #D5DEE7;background:#fff;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;color:#263746}
+.grid150 .done{background:#E9EEF3}.grid150 .ok{background:#E6F6EE;border-color:#1d7a46}.grid150 .no{background:#FCEBEA;border-color:#b3261e}
+.grid150 .cur{outline:3px solid #E5AC00}.grid150 .flag{box-shadow:inset 0 -4px 0 #E5AC00}
+table.dom{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}table.dom td,table.dom th{padding:8px;border-bottom:1px solid #D5DEE7;text-align:left}
+.test{background:#FFF8E1;border:1px solid #E5AC00;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="/"><img src="/assets/logo.webp" alt="Aegis Health Physics home"></a>
+  <nav aria-label="Main"><a href="/consulting/">Consulting</a><a href="/education/" aria-current="page">Education</a><a href="/app/">Study app</a></nav>
+</header>
+<main class="app" id="app" aria-live="polite"><p>Loading…</p></main>
+<footer class="site" id="contact">
+  <div class="wrap"><span>Aegis Health Physics · Tennessee · Veteran-owned</span><span><a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></span></div>
+  <div class="wrap" style="margin-top:10px;font-size:12px;color:#C9D5E2">Independent practice questions. Not affiliated with or endorsed by the American Board of Health Physics.</div>
+</footer>
+<script>
+const VIZ={};
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const fmt=(v,d=3)=>{if(!isFinite(v))return "–";const a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e5))return v.toExponential(2);return (+v.toPrecision(d)).toString()};
+// ---- Generic data-driven visuals (VIZ.g) ----
+const GC=["var(--mag)","var(--ok)","var(--yelink)","var(--bad)","var(--mut)","var(--ink)"];
+const gcol=c=>typeof c==="string"?c:GC[(c||0)%GC.length];
+const gesc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const SUP={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+const pow10=e=>e===0?"1":e===1?"10":"10"+String(e).split("").map(ch=>SUP[ch]).join("");
+function gnice(a,b,n){const span=b-a;const raw=span/n;const m=Math.pow(10,Math.floor(Math.log10(raw)));const s=[1,2,2.5,5,10].map(k=>k*m).find(k=>k>=raw)||10*m;const t=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)t.push(+v.toPrecision(10));return t}
+function gaxis(lo,hi,log,len,off,flip){
+ const L=log?[Math.log10(lo),Math.log10(hi)]:[lo,hi];
+ const f=v=>{const u=log?Math.log10(Math.max(v,lo*1e-3)):v;const r=(u-L[0])/(L[1]-L[0]);return flip?off+len*(1-r):off+len*r};
+ let ticks;if(log){ticks=[];const e0=Math.ceil(L[0]-1e-9),e1=Math.floor(L[1]+1e-9);const step=Math.max(1,Math.ceil((e1-e0+1)/8));const lab=v=>{const e=Math.round(Math.log10(v));return Math.abs(Math.log10(v)-e)<1e-9&&Math.abs(e)>3?pow10(e):(v>=1e4||v<1e-3?v.toExponential(0).replace("e+","e"):fmt(v,3))};for(let e=e0;e<=e1;e+=step)ticks.push([Math.pow(10,e),lab(Math.pow(10,e))]);
+  if(L[1]-L[0]<=2.6){for(let e=Math.floor(L[0]);e<=Math.ceil(L[1]);e++)[2,5].forEach(k=>{const v=k*Math.pow(10,e);if(v>=lo*0.999&&v<=hi*1.001)ticks.push([v,lab(v)])})}}
+ else ticks=gnice(lo,hi,5).map(v=>[v,fmt(v,3)]);
+ return{f,ticks}}
+function gwrap(txt,x,y,size,anchor,color,weight){const lines=String(txt).split("\n");return lines.map((l,i)=>`<text x="${x}" y="${y+i*(size+3)}" text-anchor="${anchor||"middle"}" font-size="${size}" ${weight?`font-weight="${weight}"`:""} style="fill:${color||"var(--ink)"};paint-order:stroke;stroke:var(--card);stroke-width:3px">${gesc(l)}</text>`).join("")}
+let GID=0;
+function gLine(p){
+ const W=600,H=p.h||300,ml=p.ml||58,mr=16,mt=16,mb=44,pw=W-ml-mr,ph=H-mt-mb;
+ const X=gaxis(p.x[0],p.x[1],p.xl,pw,ml,false),Y=p.noy?null:gaxis(p.y[0],p.y[1],p.yl,ph,mt,true);
+ const id="gc"+(GID++);
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${gesc(p.aria||p.yt||"chart")}"><defs><clipPath id="${id}"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+ g+=`<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="none" style="stroke:var(--line)"/>`;
+ (p.bx||[]).forEach(b=>{const x0=X.f(b[0]),x1=X.f(b[1]);g+=`<rect x="${Math.min(x0,x1)}" y="${mt}" width="${Math.abs(x1-x0)}" height="${ph}" style="fill:${gcol(b[3]==null?2:b[3])}" opacity="0.13" clip-path="url(#${id})"/>`;if(b[2])g+=gwrap(b[2],Math.max((x0+x1)/2,ml+60),mt+14+(b[4]||0),11,"middle",gcol(b[3]==null?2:b[3]))});
+ (p.by||[]).forEach(b=>{const y0=Y.f(b[0]),y1=Y.f(b[1]);g+=`<rect x="${ml}" y="${Math.min(y0,y1)}" width="${pw}" height="${Math.abs(y1-y0)}" style="fill:${gcol(b[3]==null?2:b[3])}" opacity="0.13" clip-path="url(#${id})"/>`;if(b[2])g+=gwrap(b[2],ml+6,Math.min(y0,y1)+13,11,"start",gcol(b[3]==null?2:b[3]))});
+ if(!p.xtk)X.ticks.forEach(t=>{const x=X.f(t[0]);if(x<ml-1||x>ml+pw+1)return;g+=`<line x1="${x}" x2="${x}" y1="${mt+ph}" y2="${mt+ph+4}" style="stroke:var(--mut)"/><text x="${x}" y="${H-mb+17}" text-anchor="middle" font-size="12" style="fill:var(--mut)">${t[1]}</text>`});
+ if(p.xtk)p.xtk.forEach(t=>{const x=X.f(t[0]);g+=`<text x="${x}" y="${H-mb+17}" text-anchor="middle" font-size="12" style="fill:var(--mut)">${gesc(t[1])}</text>`});
+ if(Y&&!p.hidey)Y.ticks.forEach(t=>{const y=Y.f(t[0]);if(y<mt-1||y>mt+ph+1)return;g+=`<line x1="${ml}" x2="${ml+pw}" y1="${y}" y2="${y}" style="stroke:var(--line)" stroke-dasharray="2 4"/><text x="${ml-6}" y="${y+4}" text-anchor="end" font-size="12" style="fill:var(--mut)">${t[1]}</text>`});
+ g+=`<text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" font-size="13" style="fill:var(--ink)">${gesc(p.xt||"")}</text>`;
+ if(p.yt)g+=`<text x="14" y="${mt+ph/2}" text-anchor="middle" font-size="13" transform="rotate(-90 14 ${mt+ph/2})" style="fill:var(--ink)">${gesc(p.yt)}</text>`;
+ (p.hy||[]).forEach(h=>{const y=Y.f(h[0]);g+=`<line x1="${ml}" x2="${ml+pw}" y1="${y}" y2="${y}" style="stroke:${gcol(h[2]==null?3:h[2])}" stroke-dasharray="6 4" stroke-width="1.5"/>`;if(h[1])g+=gwrap(h[1],ml+pw-6,y-5,11,"end",gcol(h[2]==null?3:h[2]))});
+ (p.vx||[]).forEach(m=>{const x=X.f(m[0]);g+=`<line x1="${x}" x2="${x}" y1="${mt}" y2="${mt+ph}" style="stroke:${gcol(m[2]==null?2:m[2])}" stroke-dasharray="5 4"/>`;if(m[1]){const rt=x>ml+pw-110;g+=gwrap(m[1],rt?x-4:x+4,mt+14+(m[3]||0),11,rt?"end":"start",gcol(m[2]==null?2:m[2]))}});
+ (p.s||[]).forEach(s=>{if(!s.d||!s.d.length)return;const pts=s.d.map(q=>[X.f(q[0]),Y.f(q[1])]);
+  if(s.bar){const bw=s.bw||Math.max(3,pw/s.d.length*0.6);s.d.forEach(q=>{const x=X.f(q[0]),y=Y.f(q[1]),y0=Y.f(p.yl?p.y[0]:Math.max(0,p.y[0]));g+=`<rect x="${x-bw/2}" y="${Math.min(y,y0)}" width="${bw}" height="${Math.abs(y0-y)}" style="fill:${gcol(s.c)}" opacity="${s.op||0.6}" clip-path="url(#${id})"/>`});return}
+  const d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join("");
+  if(s.area){const yb=Y.f(p.yl?p.y[0]:0);g+=`<path d="${d}L${pts[pts.length-1][0].toFixed(1)} ${yb}L${pts[0][0].toFixed(1)} ${yb}Z" style="fill:${gcol(s.c)}" opacity="0.15" clip-path="url(#${id})"/>`}
+  if(s.dots)pts.forEach(q=>{g+=`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" style="fill:${gcol(s.c)}" clip-path="url(#${id})"/>`});
+  else g+=`<path d="${d}" fill="none" stroke-width="${s.w||2.5}" ${s.dash?'stroke-dasharray="7 5"':""} style="stroke:${gcol(s.c)}" clip-path="url(#${id})"/>`});
+ (p.pt||[]).forEach(q=>{const x=X.f(q[0]),y=Y.f(q[1]);g+=`<circle cx="${x}" cy="${y}" r="5" style="fill:${gcol(q[3]==null?5:q[3])};stroke:var(--card)" stroke-width="2"/>`;if(q[2])g+=gwrap(q[2],x+(q[4]||8),y+(q[5]!=null?q[5]:-8),11,q[4]<0?"end":"start",gcol(q[3]==null?5:q[3]))});
+ (p.tx||[]).forEach(t=>{g+=gwrap(t[2],X.f(t[0]),Y?Y.f(t[1]):t[1],t[4]||11,t[5]||"middle",gcol(t[3]==null?5:t[3]))});
+ const named=(p.s||[]).filter(s=>s.n);if(named.length){const lx=p.leg==="l"?ml+10:ml+pw-30-Math.max(...named.map(s=>String(s.n).length))*6.6,ly=p.legy!=null?p.legy:mt+10;named.forEach((s,k)=>{g+=`<rect x="${lx}" y="${ly+k*17}" width="14" height="${s.dash?2:4}" style="fill:${gcol(s.c)}"/><text x="${lx+20}" y="${ly+6+k*17}" font-size="12" style="fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px">${gesc(s.n)}</text>`})}
+ return g+"</svg>"}
+function gBars(p){
+ const W=600,H=p.h||300,ml=p.ml||58,mr=16,mt=16,mb=p.mb||58,pw=W-ml-mr,ph=H-mt-mb;
+ const Y=gaxis(p.y[0],p.y[1],p.yl,ph,mt,true);const n=p.b.length,slot=pw/n,bw=Math.min(70,slot*0.62);
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${gesc(p.aria||p.yt||"bar chart")}"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="none" style="stroke:var(--line)"/>`;
+ Y.ticks.forEach(t=>{const y=Y.f(t[0]);if(y<mt-1||y>mt+ph+1)return;g+=`<line x1="${ml}" x2="${ml+pw}" y1="${y}" y2="${y}" style="stroke:var(--line)" stroke-dasharray="2 4"/><text x="${ml-6}" y="${y+4}" text-anchor="end" font-size="12" style="fill:var(--mut)">${t[1]}</text>`});
+ const base=p.yl?p.y[0]:0;
+ p.b.forEach((b,i)=>{const cx=ml+slot*(i+0.5);const vals=Array.isArray(b.v)?b.v:[b.v];let acc=base;
+  vals.forEach((v,k)=>{const top=p.yl?v:acc+v;const y0=Y.f(p.yl?base:acc),y1=Y.f(top);g+=`<rect x="${cx-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.abs(y0-y1)}" style="fill:${gcol(b.c!=null&&vals.length===1?b.c:k)};stroke:var(--card)"/>`;
+   if(vals.length>1&&Math.abs(y0-y1)>15)g+=`<text x="${cx}" y="${(y0+y1)/2+4}" text-anchor="middle" font-size="11" style="fill:var(--card)">${fmt(v,3)}</text>`;acc=top});
+  const tot=Array.isArray(b.v)?(p.yl?vals[vals.length-1]:vals.reduce((a,c)=>a+c,0)):b.v;
+  if(p.vl!==false)g+=`<text x="${cx}" y="${Y.f(tot)-6}" text-anchor="middle" font-size="12" style="fill:var(--ink)">${gesc(b.lab!=null?b.lab:fmt(tot,3))}</text>`;
+  g+=gwrap(b.n,cx,mt+ph+16,11,"middle","var(--ink)")});
+ (p.hy||[]).forEach(h=>{const y=Y.f(h[0]);g+=`<line x1="${ml}" x2="${ml+pw}" y1="${y}" y2="${y}" style="stroke:${gcol(h[2]==null?3:h[2])}" stroke-dasharray="6 4" stroke-width="1.5"/>`;if(h[1])g+=gwrap(h[1],ml+pw-6,y-5,11,"end",gcol(h[2]==null?3:h[2]))});
+ if(p.yt)g+=`<text x="14" y="${mt+ph/2}" text-anchor="middle" font-size="13" transform="rotate(-90 14 ${mt+ph/2})" style="fill:var(--ink)">${gesc(p.yt)}</text>`;
+ if(p.sn)p.sn.forEach((s,k)=>{g+=`<rect x="${ml+10}" y="${mt+10+k*17}" width="12" height="12" style="fill:${gcol(k)}"/><text x="${ml+28}" y="${mt+20+k*17}" font-size="12" style="fill:var(--ink)">${gesc(s)}</text>`});
+ return g+"</svg>"}
+function gFlow(p){
+ const W=600,H=p.h||300;let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${gesc(p.aria||"diagram")}"><defs><marker id="ga${GID}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--mut)"/></marker></defs>`;const mk=`ga${GID++}`;
+ const N={};(p.n||[]).forEach(b=>{N[b[0]]=b});
+ (p.r||[]).forEach(r=>{g+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="${r[6]!=null?r[6]:8}" style="fill:${r[4]==null?"none":gcol(r[4])};stroke:${gcol(r[5]==null?4:r[5])}" ${r[4]!=null?`fill-opacity="${r[7]!=null?r[7]:0.12}"`:""}/>`});
+ (p.ci||[]).forEach(c=>{g+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" style="fill:${c[4]?gcol(c[3]):"none"};stroke:${gcol(c[3])}" ${c[4]?`fill-opacity="${c[4]}"`:""} stroke-width="2" ${c[5]?'stroke-dasharray="6 4"':""}/>`});
+ (p.ln||[]).forEach(l=>{g+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" style="stroke:${gcol(l[4]==null?4:l[4])}" stroke-width="${l[6]||2}" ${l[5]?'stroke-dasharray="6 4"':""} ${l[7]?`marker-end="url(#${mk})"`:""}/>`});
+ (p.pa||[]).forEach(l=>{g+=`<path d="${l[0]}" fill="${l[3]?gcol(l[1]):"none"}" ${l[3]?`fill-opacity="${l[3]}"`:""} style="stroke:${gcol(l[1]==null?4:l[1])}" stroke-width="${l[2]||2}"/>`});
+ const edge=(a,b)=>{const ax=a[1]+a[3]/2,ay=a[2]+a[4]/2,bx=b[1]+b[3]/2,by=b[2]+b[4]/2;const clip=(cx,cy,w,h,dx,dy)=>{const t=Math.min(Math.abs(w/2/(dx||1e-9)),Math.abs(h/2/(dy||1e-9)));return[cx+dx*t,cy+dy*t]};const s=clip(ax,ay,a[3],a[4],bx-ax,by-ay),e=clip(bx,by,b[3],b[4],ax-bx,ay-by);return[s,e]};
+ (p.e||[]).forEach(e=>{const a=N[e[0]],b=N[e[1]];const[s,t]=edge(a,b);g+=`<line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${t[0].toFixed(1)}" y2="${t[1].toFixed(1)}" style="stroke:var(--mut)" stroke-width="2" marker-end="url(#${mk})"/>`;if(e[2])g+=gwrap(e[2],(s[0]+t[0])/2+(e[3]||0),(s[1]+t[1])/2-4+(e[4]||0),11,"middle","var(--mut)")});
+ (p.n||[]).forEach(b=>{const c=b[6]==null?0:b[6];const lines=String(b[5]).split("\n");g+=`<rect x="${b[1]}" y="${b[2]}" width="${b[3]}" height="${b[4]}" rx="${b[7]!=null?b[7]:8}" style="fill:${c<0?"var(--bg)":gcol(c)};stroke:${c<0?"var(--line)":gcol(c)}" fill-opacity="${c<0?1:0.13}"/>`;const y0=b[2]+b[4]/2-(lines.length-1)*7.5+4;lines.forEach((l,i)=>{g+=`<text x="${b[1]+b[3]/2}" y="${y0+i*15}" text-anchor="middle" font-size="${b[8]||12}" ${i===0&&lines.length>1&&!/^•/.test(lines[0])?'font-weight="600"':""} style="fill:var(--ink)">${gesc(l)}</text>`})});
+ (p.tx||[]).forEach(t=>{g+=gwrap(t[2],t[0],t[1],t[4]||12,t[5]||"middle",gcol(t[3]==null?5:t[3]),t[6])});
+ return g+"</svg>"}
+function gTime(p){
+ const W=600,rows=Math.max(...p.r.map(r=>r[2]))+1,rh=p.rh||34,mt=14,ml=p.ml||14,mr=14,ph=rows*rh,H=mt+ph+48,pw=W-ml-mr;
+ const X=gaxis(p.x[0],p.x[1],p.xl,pw,ml,false);
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${gesc(p.aria||"timeline")}"><line x1="${ml}" x2="${ml+pw}" y1="${mt+ph+2}" y2="${mt+ph+2}" style="stroke:var(--mut)"/>`;
+ (p.xtk||X.ticks).forEach(t=>{const x=X.f(t[0]);g+=`<line x1="${x}" x2="${x}" y1="${mt}" y2="${mt+ph+6}" style="stroke:var(--line)" stroke-dasharray="2 4"/><text x="${x}" y="${mt+ph+20}" text-anchor="middle" font-size="12" style="fill:var(--mut)">${gesc(t[1])}</text>`});
+ p.r.forEach(r=>{const x0=X.f(r[0]),x1=X.f(r[1]),y=mt+r[2]*rh+4;g+=`<rect x="${x0}" y="${y}" width="${Math.max(4,x1-x0)}" height="${rh-8}" rx="6" style="fill:${gcol(r[4])}" fill-opacity="0.2" stroke-width="1.5" stroke="currentColor" color="${gcol(r[4])}"/>`;const ls=String(r[3]).split("\n");const inside=(x1-x0)>Math.max(...ls.map(l=>l.length))*6.2;g+=gwrap(r[3],inside?(x0+x1)/2:(r[5]==="l"?x0-4:x1+4),y+(rh-8)/2+4-(ls.length-1)*7,11,inside?"middle":(r[5]==="l"?"end":"start"),"var(--ink)")});
+ g+=`<text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" font-size="13" style="fill:var(--ink)">${gesc(p.xt||"")}</text>`;
+ return g+"</svg>"}
+function gTable(p){
+ const t=document.createElement("table");t.style.cssText="width:100%;border-collapse:collapse;font-size:14px";
+ const tr=(cells,h)=>{const r=document.createElement("tr");cells.forEach(c=>{const d=document.createElement(h?"th":"td");d.textContent=c;d.style.cssText="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top"+(h?";color:var(--mag)":"");r.append(d)});return r};
+ t.append(tr(p.hd,true));p.rows.forEach(r=>t.append(tr(r)));return t}
+VIZ.g=(host,p)=>{
+ const panels=p.panels||[p];
+ panels.forEach(q=>{if(q.title)host.append(el("p","out",q.title));const fig=el("div");
+  if(q.t==="table")fig.append(gTable(q));else fig.innerHTML=({line:gLine,bars:gBars,flow:gFlow,time:gTime})[q.t](q);host.append(fig)});
+ if(p.cap)host.append(el("p","out",p.cap))};
+
+const DOMAINS={"1":"Domain 1","2":"Domain 2","3":"Domain 3","4":"Domain 4","5":"Domain 5"};
+const L="abcde";
+const root=document.getElementById("app");
+let sb=null,session=null,state={};
+const h=(tag,cls,txt)=>el(tag,cls,txt);
+function clear(){root.innerHTML="";window.scrollTo({top:0})}
+function msg(text,err){const m=h("p","msg"+(err?" err":""),text);return m}
+async function api(path,method="POST",body){const r=await fetch(path,{method,headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed");return j}
+
+async function init(){
+  try{const c=await (await fetch("/api/config")).json();sb=supabase.createClient(c.supabaseUrl,c.supabaseAnonKey)}
+  catch(e){clear();root.append(msg("The study app isn't connected yet. Please try again later.",true));return}
+  const {data}=await sb.auth.getSession();session=data.session;
+  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY")return showNewPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
+  route();
+}
+async function route(){
+  if(!session)return showAuth("in");
+  const p=new URLSearchParams(location.search);
+  let paid=await isPaid();
+  if(!paid&&p.get("checkout")==="success"){clear();root.append(msg("Payment received. Activating your account…"));for(let k=0;k<12&&!paid;k++){await new Promise(r=>setTimeout(r,2500));paid=await isPaid()}}
+  if(p.get("checkout"))history.replaceState(null,"","/app/");
+  if(!paid)return showSubscribe();
+  showDashboard();
+}
+async function isPaid(){const {data,error}=await sb.rpc("is_subscriber");return !error&&data===true}
+
+function showAuth(mode){
+  clear();const pnl=h("div","panel");root.append(pnl);
+  pnl.append(h("h1",null,mode==="up"?"Create your account":mode==="reset"?"Reset your password":"Sign in"));
+  const f=h("form","auth");f.innerHTML=`<label for="em">Email</label><input id="em" type="email" autocomplete="email" required>`+(mode==="reset"?"":`<label for="pw">Password</label><input id="pw" type="password" autocomplete="${mode==="up"?"new-password":"current-password"}" minlength="8" required>`);
+  const go=h("button","btn",mode==="up"?"Create account":mode==="reset"?"Send reset link":"Sign in");go.type="submit";f.append(go);pnl.append(f);
+  const out=h("div");pnl.append(out);
+  f.onsubmit=async e=>{e.preventDefault();out.innerHTML="";go.disabled=true;const em=f.querySelector("#em").value.trim(),pw=f.querySelector("#pw")?.value;
+    let r;if(mode==="up")r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+"/app/"}});
+    else if(mode==="reset")r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/app/"});
+    else r=await sb.auth.signInWithPassword({email:em,password:pw});
+    go.disabled=false;
+    if(r.error)return out.append(msg(r.error.message,true));
+    if(mode==="reset")return out.append(msg("Check your email for a reset link."));
+    if(mode==="up"&&!r.data.session)return out.append(msg("Check your email to confirm your account, then sign in."));};
+  const sw=h("p");const a=h("button","link",mode==="in"?"New here? Create an account":"Already have an account? Sign in");a.onclick=()=>showAuth(mode==="in"?"up":"in");sw.append(a);
+  if(mode==="in"){const r=h("button","link","Forgot password?");r.style.marginLeft="16px";r.onclick=()=>showAuth("reset");sw.append(r)}
+  pnl.append(sw);
+  const s=h("p",null,"");s.innerHTML='Just looking? <a href="/chp/sample/">Try 10 free sample questions</a>.';pnl.append(s);
+}
+function showNewPassword(){clear();const pnl=h("div","panel");root.append(pnl);pnl.append(h("h1",null,"Choose a new password"));
+  const f=h("form","auth");f.innerHTML='<label for="pw">New password</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required>';const b=h("button","btn","Save password");b.type="submit";f.append(b);pnl.append(f);const out=h("div");pnl.append(out);
+  f.onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:f.querySelector("#pw").value});if(error)return out.append(msg(error.message,true));route()}}
+function topBar(){const t=h("div","top");const who=h("span",null,"Signed in as "+session.user.email);t.append(who);const r=h("span");
+  sb.from("subscriptions").select("status,current_period_end").maybeSingle().then(({data})=>{if(data?.status==="active"&&data.current_period_end)who.textContent+=" · Access through "+new Date(data.current_period_end).toLocaleDateString()});
+  const out=h("button","link","Sign out");out.onclick=()=>sb.auth.signOut();r.append(out);t.append(r);return t}
+function showSubscribe(){clear();root.append(topBar());const pnl=h("div","panel");root.append(pnl);
+  pnl.innerHTML=`<h1>Unlock the full CHP Part I bank</h1><p>1,200 original questions in 8 full-length, blueprint-weighted exams, with worked math, why each option is right or wrong, references and visuals.</p><p style="font-size:22px;margin:16px 0"><b>$199</b> · one payment, 12 months of access</p>`;
+  const b=h("button","btn","Buy access");const out=h("div");b.onclick=async()=>{b.disabled=true;try{location.href=(await api("/api/checkout")).url}catch(e){out.append(msg(e.message,true));b.disabled=false}};
+  pnl.append(b,out);const s=h("p");s.innerHTML='Want a look first? <a href="/chp/sample/">Try 10 free sample questions</a>.';pnl.append(s)}
+
+async function showDashboard(){
+  clear();root.append(topBar());root.append(h("h1",null,"Your exams"));
+  const [{data:sum},{data:att}]=await Promise.all([sb.from("exam_summary").select("*"),sb.from("attempts").select("question_id,exam,mode,correct,created_at").order("created_at")]);
+  state.attempts=att||[];
+  const grid=h("div","exams");root.append(grid);
+  (sum||[]).forEach(e=>{const latest=latestByQ(e.exam,"practice");const n=Object.keys(latest).length,ok=Object.values(latest).filter(x=>x.correct).length;
+    const c=h("div","exam");c.append(h("h3",null,"Exam "+e.exam),h("span",null,`${n} of ${e.n} answered in practice`+(n?` · ${Math.round(100*ok/n)}% correct`:"")));
+    const pr=h("div","prog");const i=h("i");i.style.width=(100*n/e.n)+"%";pr.append(i);c.append(pr);
+    const lastExam=examScores(e.exam);if(lastExam)c.append(h("span",null,"Last timed attempt: "+lastExam));
+    const row=h("div","row");const p=h("button","b1",n?"Continue practice":"Start practice");p.onclick=()=>openExam(e.exam,"practice");const x=h("button","b2","Exam mode");x.onclick=()=>openExam(e.exam,"exam");row.append(p,x);c.append(row);grid.append(c)});
+  const note=h("p","fine","Practice mode shows the answer after each question. Exam mode hides answers until you submit, like the real test.");note.style.marginTop="16px";root.append(note)}
+function latestByQ(exam,mode){const m={};state.attempts.filter(a=>a.exam===exam&&a.mode===mode).forEach(a=>m[a.question_id]=a);return m}
+function examScores(exam){const ex=state.attempts.filter(a=>a.exam===exam&&a.mode==="exam");if(!ex.length)return null;const t=ex[ex.length-1].created_at;const run=ex.filter(a=>a.created_at===t);return `${run.filter(a=>a.correct).length}/${run.length}`}
+
+async function openExam(exam,mode){
+  clear();root.append(msg("Loading exam "+exam+"…"));
+  const {data,error}=await sb.from("questions").select("*").eq("exam",exam).order("seq");
+  if(error||!data?.length){clear();root.append(msg("Couldn't load questions. Please refresh.",true));return}
+  const prior=mode==="practice"?latestByQ(exam,"practice"):{};
+  state.run={exam,mode,qs:data,ans:{},flag:{},prior};
+  let start=0;if(mode==="practice"){const f=data.findIndex(q=>!prior[q.id]);start=f<0?0:f}
+  state.run.start=Date.now();showQ(start)}
+function showQ(k){
+  const R=state.run,q=R.qs[k];R.cur=k;clear();
+  const back=h("button","link","← All exams");back.onclick=()=>{if(R.mode==="exam"&&Object.keys(R.ans).length&&!confirm("Leave this exam? Your answers in exam mode won't be saved."))return;showDashboard()};root.append(back);
+  const m=h("div","meta");m.append(h("span",null,`Exam ${R.exam} · ${R.mode==="exam"?"Exam mode":"Practice"} · Question ${k+1} of ${R.qs.length}`),h("span",null,`${q.topic} · ${q.diff}`));root.append(m);
+  root.append(h("p","qtext",q.q));const box=h("div","opts");root.append(box);
+  const prior=R.prior[q.id];
+  const btns=q.o.map((t,i)=>{const b=h("button","opt");b.type="button";b.textContent=L[i]+") "+t;box.append(b);return b});
+  const reveal=(choice)=>{btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("right");if(i===choice&&choice!==q.a)b.classList.add("wrong");b.append(h("small",null,q.why[i]))});
+    const s=h("div","sol");s.append(h("h3",null,choice===q.a?"Correct.":`Not quite. The answer is ${L[q.a]}.`),h("div",null,q.ex));root.insertBefore(s,nav);
+    if(q.vizp){const v=h("div","viz");root.insertBefore(v,nav);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
+    const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.insertBefore(r,nav)};
+  if(R.mode==="practice"){
+    btns.forEach((b,i)=>b.onclick=async()=>{reveal(i);const correct=i===q.a;R.prior[q.id]={correct};
+      const {error}=await sb.from("attempts").insert({question_id:q.id,exam:R.exam,mode:"practice",choice:i,correct});
+      state.attempts.push({question_id:q.id,exam:R.exam,mode:"practice",correct,created_at:new Date().toISOString()});
+      paintGrid();if(error)root.insertBefore(msg("Your answer couldn't be saved. Check your connection.",true),nav)});
+    if(prior){const p=h("p","fine",`You answered this before (${prior.correct?"correct":"incorrect"}). Answer again to update.`);root.insertBefore(p,box)}
+  }else{
+    if(R.ans[k]!=null)btns[R.ans[k]].classList.add("sel");
+    btns.forEach((b,i)=>b.onclick=()=>{R.ans[k]=i;btns.forEach(x=>x.classList.remove("sel"));b.classList.add("sel");paintGrid()});
+  }
+  const nav=h("div","navrow");const left=h("span");const right=h("span");
+  const prev=h("button","b2","Previous");prev.disabled=k===0;prev.onclick=()=>showQ(k-1);left.append(prev);
+  if(R.mode==="exam"){const fl=h("button","b2",R.flag[k]?"Unflag":"Flag");fl.style.marginLeft="8px";fl.onclick=()=>{R.flag[k]=!R.flag[k];showQ(k)};left.append(fl)}
+  if(k<R.qs.length-1){const nx=h("button","b1","Next");nx.onclick=()=>showQ(k+1);right.append(nx)}
+  if(R.mode==="exam"){const sub=h("button","b1","Submit exam");sub.style.marginLeft="8px";sub.onclick=submitExam;right.append(sub)}
+  nav.append(left,right);root.append(nav);
+  const g=h("div","grid150");root.append(g);R.grid=g;paintGrid()}
+function paintGrid(){const R=state.run,g=R.grid;g.innerHTML="";R.qs.forEach((q,i)=>{const b=h("button",null,String(i+1));b.type="button";
+  if(R.mode==="practice"){const p=R.prior[q.id];if(p)b.className=p.correct?"ok":"no"}else{if(R.ans[i]!=null)b.className="done";if(R.flag[i])b.classList.add("flag")}
+  if(i===R.cur)b.classList.add("cur");b.setAttribute("aria-label","Question "+(i+1));b.onclick=()=>showQ(i);g.append(b)})}
+async function submitExam(){
+  const R=state.run;const n=Object.keys(R.ans).length;
+  if(!confirm(n<R.qs.length?`You've answered ${n} of ${R.qs.length}. Submit anyway?`:"Submit your exam?"))return;
+  const ts=new Date().toISOString();
+  const rows=R.qs.map((q,i)=>R.ans[i]==null?null:{question_id:q.id,exam:R.exam,mode:"exam",choice:R.ans[i],correct:R.ans[i]===q.a,created_at:ts}).filter(Boolean);
+  if(rows.length){const {error}=await sb.from("attempts").insert(rows);if(error)alert("Your results couldn't be saved, but here is your score.");else state.attempts.push(...rows)}
+  const mins=Math.round((Date.now()-R.start)/60000);
+  clear();root.append(h("h1",null,`Exam ${R.exam} results`));
+  const ok=rows.filter(r=>r.correct).length;root.append(h("p",null,`${ok} of ${R.qs.length} correct (${Math.round(100*ok/R.qs.length)}%) · ${mins} minutes`));
+  const t=h("table","dom");t.innerHTML="<tr><th>Domain</th><th>Correct</th><th>%</th></tr>";
+  Object.keys(DOMAINS).forEach(d=>{const qi=R.qs.map((q,i)=>[q,i]).filter(([q])=>q.code.split(".")[0]===d);if(!qi.length)return;const c=qi.filter(([q,i])=>R.ans[i]===q.a).length;
+    const tr=h("tr");tr.append(h("td",null,DOMAINS[d]),h("td",null,`${c}/${qi.length}`),h("td",null,Math.round(100*c/qi.length)+"%"));t.append(tr)});root.append(t);
+  const rv=h("button","b1","Review answers");rv.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700";rv.onclick=()=>{R.mode="review";showReview(0)};
+  const d=h("button","b2","Back to exams");d.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700;margin-left:8px";d.onclick=showDashboard;root.append(rv,d)}
+function showReview(k){const R=state.run,q=R.qs[k];R.cur=k;clear();
+  const back=h("button","link","← All exams");back.onclick=showDashboard;root.append(back);
+  root.append(h("div","meta",`Review · Question ${k+1} of ${R.qs.length} · ${q.topic}`),h("p","qtext",q.q));const box=h("div","opts");root.append(box);
+  q.o.forEach((t,i)=>{const b=h("button","opt");b.disabled=true;b.textContent=L[i]+") "+t;if(i===q.a)b.classList.add("right");if(i===R.ans[k]&&i!==q.a)b.classList.add("wrong");b.append(h("small",null,q.why[i]));box.append(b)});
+  const s=h("div","sol");s.append(h("h3",null,R.ans[k]==null?`Not answered. The answer is ${L[q.a]}.`:R.ans[k]===q.a?"Correct.":`Your answer: ${L[R.ans[k]]}. The answer is ${L[q.a]}.`),h("div",null,q.ex));root.append(s);
+  if(q.vizp){const v=h("div","viz");root.append(v);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
+  const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.append(r);
+  const nav=h("div","navrow");const p=h("button","b2","Previous");p.disabled=k===0;p.onclick=()=>showReview(k-1);const n=h("button","b1","Next");n.disabled=k===R.qs.length-1;n.onclick=()=>showReview(k+1);nav.append(p,n);root.append(nav);
+  const g=h("div","grid150");R.qs.forEach((qq,i)=>{const b=h("button",R.ans[i]===qq.a?"ok":"no",String(i+1));if(i===k)b.classList.add("cur");b.onclick=()=>showReview(i);g.append(b)});root.append(g)}
+init();
+</script>
+</body>
+</html>
