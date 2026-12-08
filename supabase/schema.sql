@@ -78,26 +78,3 @@ grant select on public.exam_summary to authenticated;
 -- 6. One-time purchase details (added for the $199 model)
 alter table public.subscriptions add column if not exists stripe_payment_intent_id text;
 alter table public.subscriptions add column if not exists amount_paid int;
-
--- 7. Reviews (written and moderated only through the server functions)
-create table if not exists public.reviews (
-  id bigserial primary key,
-  user_id uuid not null unique references auth.users(id) on delete cascade,
-  rating int not null check (rating between 1 and 5),
-  display_name text not null,
-  body text not null,
-  status text not null default 'pending' check (status in ('pending','published','rejected')),
-  reject_reason text,
-  rebate_status text not null default 'none' check (rebate_status in ('none','issued','failed')),
-  refund_id text,
-  created_at timestamptz not null default now(),
-  published_at timestamptz
-);
-alter table public.reviews enable row level security;
-drop policy if exists "read own review" on public.reviews;
-create policy "read own review" on public.reviews for select using (auth.uid() = user_id);
-
-create or replace view public.public_reviews with (security_invoker = false) as
-  select id, rating, display_name, body, published_at from public.reviews
-  where status = 'published' order by published_at desc;
-grant select on public.public_reviews to anon, authenticated;
