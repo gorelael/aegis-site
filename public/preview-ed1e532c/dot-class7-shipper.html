@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5.2 -5.2 10.4 10.4%27%3E%3Ccircle r=%275%27 fill=%27%23ffd400%27/%3E%3Ccircle r=%271%27 fill=%27%238a1f7a%27/%3E%3C/svg%3E">
 </head>
 <body style="margin:0">
-<title>DOT Class 7 Shipper</title>
+<title>DOT Hazmat Shipper Training: Radioactive Materials</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
@@ -134,10 +134,10 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
 
 <header class="hero g"><div class="wrap">
   <div>
-    <span class="kick">Class 7 · Broad scope and research shippers</span>
-    <h1>Ship Class 7 with the numbers worked out</h1>
-    <p>For RSOs, lab staff and anyone who signs as shipper. Classify against A₁ and A₂, find the transport index with a meter at one meter, label and placard correctly, catch the shipping paper errors inspectors find, and load it right for truck, rail, aircraft or vessel.</p>
-    <div class="facts"><div><b>110 min</b><span>self-paced, 8 modules</span></div><div><b>All modes</b><span>highway, rail, air, vessel</span></div><div><b>Record</b><span>ready for employer certification</span></div></div>
+    <span class="kick">Radioactive materials · Hospitals, nuclear medicine and research</span>
+    <h1>Ship radioactive material with the numbers worked out</h1>
+    <p>For RSOs, nuclear medicine and hot lab staff, research labs and anyone who signs as shipper. Classify against A₁ and A₂, find the transport index with a meter at one meter, label and placard correctly, catch the shipping paper errors inspectors find, and load it right for truck, rail, aircraft or vessel. Includes a nuclear medicine module on pig and generator returns.</p>
+    <div class="facts"><div><b>125 min</b><span>self-paced, 9 modules</span></div><div><b>All modes</b><span>highway, rail, air, vessel</span></div><div><b>Record</b><span>ready for employer certification</span></div></div>
   </div>
   <div class="scene"><svg id="hero" viewBox="0 0 600 410" role="img" aria-label="A Type A package with a Yellow-II label and a survey meter held one meter away"></svg></div>
 </div></header>
@@ -195,6 +195,18 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
   </section>
 
   <section id="m4" hidden>
+    <h2>Nuclear medicine: returns and the hot lab dock</h2>
+    <p class="lede">Most nuclear medicine shipping is going back, not going out: unit-dose pigs, generators and empty boxes returned to the radiopharmacy. A pig that ships as empty packaging, UN2908, must actually meet the empty-packaging rules. Do the steps in the order you would at the bench.</p>
+    <div class="lab">
+      <div class="steps" id="steps"></div>
+      <div class="bench"><div class="pkgview"><svg id="pig" viewBox="0 0 400 300" role="img" aria-label="Empty package return preview"></svg></div><div id="pigFb"></div></div>
+    </div>
+    <p class="cite" style="margin-top:12px">49 CFR 173.428: unimpaired and closed, internal contamination no more than 100 times the 173.443(a) limits, old labels removed or covered, EMPTY label applied, prepared per 173.422 with the UN number marked. A used Mo-99/Tc-99m generator still holds Mo-99 and is not empty packaging: return it as the radiopharmacy instructs, usually as a labeled Type A package.</p>
+    <h3 style="margin-top:22px">On the dock</h3>
+    <div id="ncases"></div>
+  </section>
+
+  <section id="m5" hidden>
     <h2>Same package, every mode</h2>
     <p class="lede">The package rules are the same; the carrier limits are not. Pick a mode, describe the load, and check it against that mode's rules.</p>
     <div class="lab">
@@ -216,21 +228,21 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
     </tbody></table></div>
   </section>
 
-  <section id="m5" hidden>
+  <section id="m6" hidden>
     <h2>Security awareness</h2>
     <p class="lede">Every hazmat employee needs security awareness. In-depth security training applies when your shipments fall under a security plan, such as highway route controlled quantities (49 CFR 172.800).</p>
     <div id="scases"></div>
   </section>
 
-  <section id="m6" hidden>
+  <section id="m7" hidden>
     <h2>Test</h2>
-    <p class="lede">Twelve questions; 9 correct to pass.</p>
+    <p class="lede">Fifteen questions; 12 correct to pass.</p>
     <form id="quiz"></form>
     <div class="seg" style="margin-top:12px"><button class="btn main" id="grade" type="button">Submit answers</button><button class="btn" id="retry" type="button" hidden>Try again</button></div>
     <div id="score"></div>
   </section>
 
-  <section id="m7" hidden>
+  <section id="m8" hidden>
     <h2>Your training record</h2>
     <p class="lede">49 CFR 172.704(d) lists what your employer must keep. Pass the test, enter your details, and you get the record to print and give to your employer to certify. Aegis keeps a copy of your completion.</p>
     <div id="recArea" style="margin-top:18px"></div>
@@ -239,7 +251,7 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
   </main>
 </div></div>
 
-<footer class="g"><div class="wrap"><p style="margin:0"><b>Aegis Health Physics</b> · Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT) · info@aegishealthphysics.com</p><p class="note" style="margin:0">Version 1.0, December 2026. Covers 49 CFR for all modes with an ICAO/IATA and IMDG overview; air shippers' employers must still assess competency every 24 months. Not an IATA-accredited course.</p></div></footer>
+<footer class="g"><div class="wrap"><p style="margin:0"><b>Aegis Health Physics</b> · Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT) · info@aegishealthphysics.com</p><p class="note" style="margin:0">Version 1.1, December 2026. Covers 49 CFR for all modes, with a nuclear medicine returns module with an ICAO/IATA and IMDG overview; air shippers' employers must still assess competency every 24 months. Not an IATA-accredited course.</p></div></footer>
 
 <script src="aegis-config.js"></script>
 <script src="aegis-cert.js"></script>
@@ -275,12 +287,12 @@ s+=`<g transform="translate(490,170)"><rect x="0" y="0" width="70" height="100" 
 s+=`<text x="423" y="390" font-size="16" text-anchor="middle" fill="#d9d1de" font-family="Archivo,Arial,sans-serif">0.32 mrem/h at 1 m → TI 0.4</text>`;
 h.innerHTML=s}
 
-const mods=[['Classify','15 min'],['Label and TI','15 min'],['Shipping paper','15 min'],['Placards','10 min'],['Every mode','20 min'],['Security','10 min'],['Test','20 min'],['Training record','5 min']];
-const done=new Set();try{JSON.parse(localStorage.getItem('aegisDotC7')||'[]').forEach(x=>done.add(x))}catch(e){}
+const mods=[['Classify','15 min'],['Label and TI','15 min'],['Shipping paper','15 min'],['Placards','10 min'],['Nuclear medicine returns','15 min'],['Every mode','20 min'],['Security','10 min'],['Test','20 min'],['Training record','5 min']];
+const done=new Set();try{JSON.parse(localStorage.getItem('aegisDotRam')||'[]').forEach(x=>done.add(x))}catch(e){}
 let cur=0;
-function mark1(i){done.add(i);try{localStorage.setItem('aegisDotC7',JSON.stringify([...done]))}catch(e){}rail()}
+function mark1(i){done.add(i);try{localStorage.setItem('aegisDotRam',JSON.stringify([...done]))}catch(e){}rail()}
 function rail(){$('rail').innerHTML=mods.map((m,i)=>`<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}"><i>${done.has(i)?'✓':i+1}</i><span>${m[0]}<small>${m[1]}</small></span></button></li>`).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
-function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();if(i===1)lab();if(i===4)modes();if(i===7)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
+function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();if(i===1)lab();if(i===5)modes();if(i===8)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
 $('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true)};
 const segs=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)};
 
@@ -322,9 +334,9 @@ $('paper').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const i=+b.d
 $('pcheck').onclick=()=>{const errs=PAPER.map((p,i)=>p[2]?i:-1).filter(i=>i>=0),f=errs.filter(i=>flag.has(i)).length,x=[...flag].filter(i=>!errs.includes(i)).length,ok=f===3&&!x;paper(true);$('pfb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'All three found.':`${f} of 3 found${x?`, ${x} flagged that were correct`:''}.`}</b><ul>${errs.map(i=>`<li>${PAPER[i][3]}</li>`).join('')}</ul></div>`;if(ok)mark1(2)};
 $('preset').onclick=()=>{flag.clear();paper(false);$('pfb').innerHTML=''};
 
-/* modules 4 and 5: cases */
+/* modules 4, 5 and 7: cases */
 function cases(el,list,modIdx){const got=new Set();el.innerHTML=list.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${seed(c.slice(1,4),i*5+3).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`;if(ok)got.add(box.dataset.c);if(got.size===list.length)mark1(modIdx)}}
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`;if(ok)got.add(box.dataset.c);if(got.size===list.length)(typeof modIdx==='function'?modIdx():mark1(modIdx))}}
 function seed(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
 cases($('pcases'),[
  ['One Yellow-III package of Co-60 sources goes on a delivery van.',['RADIOACTIVE placards on all four sides of the vehicle',1],['No placard; one package is under the weight threshold',0],['A placard on the front only',0],'Yellow-III means a placard at any quantity (49 CFR 172.504, Table 1).'],
@@ -333,11 +345,11 @@ cases($('pcases'),[
 cases($('scases'),[
  ['Someone calls asking which days your lab ships its Cs-137 sources and on which carrier.',['Give no details; report the call to the RSO or security',1],['Answer, since the schedule is not secret',0],['Ask them to email the question',0]],
  ['At pickup, the courier\'s badge does not match the name on the pickup confirmation.',['Hold the package and verify with the carrier before release',1],['Release it; the truck has the right logo',0],['Release it and note the name',0]],
- ['Your shipment is a highway route controlled quantity.',['A security plan and in-depth security training apply, plus preferred routes',1],['Security awareness alone is enough',0],['Only the carrier needs security training',0],'49 CFR 172.800 and 172.704(a)(5).']],5);
+ ['Your shipment is a highway route controlled quantity.',['A security plan and in-depth security training apply, plus preferred routes',1],['Security awareness alone is enough',0],['Only the carrier needs security training',0],'49 CFR 172.800 and 172.704(a)(5).']],6);
 
 /* every mode */
 let mode='hwy';const t4=new Set();
-segs('mode',v=>{mode=v;t4.add(v);modes();if(t4.size>=3)mark1(4)});
+segs('mode',v=>{mode=v;t4.add(v);modes();if(t4.size>=3)mark1(5)});
 ['mti','mn','mmed','mbm'].forEach(id=>$(id).addEventListener('input',modes));
 const PIC={hwy:`<rect x="70" y="50" width="190" height="80" rx="6" fill="var(--kraft)"/><path d="M260 70h50l30 30v30h-80z" fill="var(--ink)"/><rect x="270" y="78" width="34" height="22" fill="var(--card)"/><circle cx="110" cy="134" r="16" fill="var(--ink)"/><circle cx="300" cy="134" r="16" fill="var(--ink)"/>`,
  rail:`<rect x="50" y="46" width="300" height="78" rx="4" fill="var(--kraft)"/><rect x="40" y="124" width="320" height="8" fill="var(--ink)"/><circle cx="90" cy="140" r="12" fill="var(--ink)"/><circle cx="125" cy="140" r="12" fill="var(--ink)"/><circle cx="275" cy="140" r="12" fill="var(--ink)"/><circle cx="310" cy="140" r="12" fill="var(--ink)"/><line x1="20" x2="380" y1="154" y2="154" stroke="var(--soft)" stroke-width="3"/>`,
@@ -354,7 +366,25 @@ function modes(){const ti=Math.max(0,+$('mti').value||0),n=Math.max(1,Math.round
  $('mpic').innerHTML=PIC[mode];
  $('mout').innerHTML=`<div class="verdict ${ok?'ok':'bad'}"><b>${ok?'Acceptable for this mode':'Not acceptable as loaded'}</b><ul style="margin:6px 0 0;padding-left:18px">${c.map(x=>`<li style="color:${x[0]?'inherit':'var(--bad)'}">${x[1]}</li>`).join('')}</ul></div>`}
 
-/* module 6: test */
+/* module 5: nuclear medicine returns */
+const ST=[['Survey the inside of the pig and box; contamination within 100 times the 173.443(a) limits','survey'],['Close the pig and box securely; packaging undamaged','close'],['Remove or cover every old Radioactive label','cover'],['Apply the EMPTY label','empty'],['Mark the outside UN2908','un']];
+let order=[3,0,4,2,1],k=0;const nmDone=new Set();const nmCheck=t=>{nmDone.add(t);if(nmDone.size===2)mark1(4)};
+function pig(){let s=`<rect x="0" y="262" width="400" height="38" fill="var(--line)" opacity=".5"/>`;
+ const covered=k>2,emp=k>3,un=k>4,closed=k>1;
+ s+=box(60,110,220,152,44,(covered?`<rect x="90" y="124" width="104" height="104" fill="#e9e3d6" stroke="#bfb49c"/><text x="142" y="182" font-size="12" text-anchor="middle" fill="#7a6f5c" font-family="Archivo,Arial,sans-serif">label covered</text>`:lbl(radLabel('II','Tc-99m','—','—'),88,120,110))+(emp?lbl(emptyLabel,96,128,96):'')+(un?mark(232,250,'UN2908',20):''));
+ if(!closed)s+=`<polygon points="104,110 148,84 210,84 166,110" fill="var(--kraftl)" stroke="var(--kraftd)" transform="rotate(-18 104 110)"/>`;
+ s+=`<g transform="translate(320,170)"><rect x="-26" y="0" width="52" height="70" rx="8" fill="#8d8a93"/><ellipse cx="0" cy="0" rx="26" ry="8" fill="#b3b0b8"/>${k>0?'<text x="0" y="40" font-size="11" text-anchor="middle" fill="#fff" font-family="Archivo,Arial,sans-serif" font-weight="700">surveyed</text>':''}</g>`;
+ $('pig').innerHTML=s}
+function steps(){$('steps').innerHTML=order.map(i=>{const d=i<k;return `<button class="step ${d?'done':''}" data-i="${i}" ${d?'disabled':''}><i>${d?i+1:'·'}</i><span>${ST[i][0]}</span></button>`}).join('')}
+$('steps').onclick=e=>{const b=e.target.closest('.step');if(!b||b.disabled)return;const i=+b.dataset.i;if(i===k){k++;$('pigFb').innerHTML=k===5?`<div class="fb good"><b>Ready to return.</b> Survey first, because a pig that fails the contamination check is not empty packaging. Cover the old labels before the EMPTY label goes on, so the package never shows both. Training and incident reporting still apply.</div>`:'';if(k===5)nmCheck('pig')}else{$('pigFb').innerHTML=`<div class="fb bad"><b>Not yet.</b> ${k===0?'Start by proving it is empty: survey and wipe.':'Something has to happen before that step.'}</div>`}steps();pig()};
+cases($('ncases'),[
+ ['A box arrives at the hot lab dock crushed and wet at one corner.',['Isolate it, do not open it, keep people back and call radiation safety',1],['Open it to see whether the vial broke',0],['Accept it and log the damage later',0],'Damage or leakage may be reportable under 49 CFR 171.15 and 171.16, and 10 CFR 20.1906 sets the receipt survey.'],
+ ['A pig in the returns bin reads 2 mrem/h on contact.',['Pull it from the return: it is not empty; let it decay or ship it with the right classification',1],['Ship it as UN2908 anyway; pigs are always empty packaging',0],['Wrap it in more tape',0],'Empty packaging is a status the pig has to earn, not a default.'],
+ ['A unit dose of Tc-99m comes back unused in its pig, and the radiopharmacy wants it returned.',['Classify it like any other shipment: check the activity against the excepted limit and the surface reading against 0.5 mrem/h, then mark it UN2910 or label it as Type A',1],['Ship it as UN2908 because it is a return',0],['Return it with the courier with no markings; the pharmacy knows what it is',0],'A pig with activity inside is a radioactive shipment, not empty packaging. Module 1 does the math.'],
+ ['A driver you have never seen asks to pick up the returns cart, and his name is not on the courier schedule.',['Do not release the packages; verify with the courier company and tell your supervisor',1],['Release them, since returns are low risk',0],['Have him sign the log and let him take them',0],'Security awareness applies to every hazmat employee, returns included.']
+],()=>nmCheck('cases'));
+
+/* module 7: test */
 const Q=[['A normal form Type A package may contain up to:','A₂',['A₁','10⁻³ A₂','10 A₂']],
 ['A special form (sealed) source is compared with:','A₁',['A₂','10⁻⁴ A₂','Its decay constant']],
 ['The transport index is:','The highest dose rate at 1 m in mrem/h, rounded up to the first decimal',['The surface dose rate in mrem/h','The activity in mCi divided by 10','The highest dose rate at 2 m']],
@@ -366,18 +396,21 @@ const Q=[['A normal form Type A package may contain up to:','A₂',['A₁','10�
 ['The emergency response telephone number must be:','Monitored at all times while the material is in transport',['The RSO\'s business line','The carrier\'s number','Optional for Type A']],
 ['Normal form material above A₂ must ship in:','A certified Type B package',['Two Type A packages','An excepted package','A Type A package with extra shielding']],
 ['A security plan is required for:','Certain shipments, including highway route controlled quantities',['Every Class 7 shipment','Only air shipments','No Class 7 shipments']],
-['Training records must be kept for:','The preceding 3 years of training and 90 days after the job ends',['1 year','5 years','Only until the next training']]];
+['Training records must be kept for:','The preceding 3 years of training and 90 days after the job ends',['1 year','5 years','Only until the next training']],
+['Empty Class 7 packaging being returned is marked:','UN2908',['UN2910','UN2915','No UN number is needed']],
+['Internal contamination in empty packaging may not exceed:','100 times the 173.443(a) limits',['The 173.443(a) limits exactly','10 times the 173.443(a) limits','There is no limit once it is empty']],
+['The highest surface dose rate allowed on an excepted package is:','0.5 mrem/h',['5 mrem/h','2 mrem/h','50 mrem/h']]];
 function quiz(){$('quiz').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b><ol>${seed([q[1],...q[2]],i*7+11).map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${o}</label></li>`).join('')}</ol></div>`).join('');$('score').innerHTML='';$('retry').hidden=true}
-let score=0,passed=false;try{score=+(localStorage.getItem('aegisDotC7Score')||0);passed=score>=9}catch(e){}
-$('grade').onclick=()=>{let c=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=9;try{localStorage.setItem('aegisDotC7Score',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of 12 correct.</b> ${passed?'Passed. Go to the training record.':'Below the 9 needed. Correct answers are outlined; review and try again.'}</div>`;$('retry').hidden=passed;if(passed)mark1(6)};
+let score=0,passed=false;try{score=+(localStorage.getItem('aegisDotRamScore')||0);passed=score>=12}catch(e){}
+$('grade').onclick=()=>{let c=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=12;try{localStorage.setItem('aegisDotRamScore',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of 15 correct.</b> ${passed?'Passed. Go to the training record.':'Below the 12 needed. Correct answers are outlined; review and try again.'}</div>`;$('retry').hidden=passed;if(passed)mark1(7)};
 $('retry').onclick=quiz;
 
 /* record */
-const COURSE='DOT Hazmat Training: Class 7 Shipper, version 1.0 (December 2026). General awareness; function-specific classification (173.425, 173.431, 173.435), labeling and transport index (172.403), shipping papers (172.202, 172.203(d), 172.604), placarding (172.504); highway, rail, air and vessel requirements (177.842, 174.700, 175.700, 176.704, ICAO/IATA and IMDG overview); safety; security awareness and in-depth security overview.';
+const COURSE='DOT Hazmat Shipper Training: Radioactive Materials, version 1.1 (December 2026). General awareness; function-specific classification (173.425, 173.431, 173.435), excepted and empty packaging and nuclear medicine returns (173.421, 173.422, 173.428), labeling and transport index (172.403), shipping papers (172.202, 172.203(d), 172.604), placarding (172.504); highway, rail, air and vessel requirements (177.842, 174.700, 175.700, 176.704, ICAO/IATA and IMDG overview); safety; security awareness and in-depth security overview.';
 function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass the test first.</b> The training record is issued after a passing score.</div>';return}
-AegisComplete({mount:'recArea',course:'DOT Hazmat Training: Class 7 Shipper',courseId:'AEGIS-DOT-C7',version:'1.0',score,total:12,dot:true,materials:COURSE,functions:['Classifies, labels and offers Class 7 packages','Signs shipping papers as shipper','Receives and opens Class 7 packages','Supervises shipping staff'],onDone:()=>mark1(7)})}
+AegisComplete({mount:'recArea',course:'DOT Hazmat Shipper Training: Radioactive Materials',courseId:'AEGIS-DOT-RAM',version:'1.1',score,total:15,dot:true,materials:COURSE,functions:['Classifies, labels and offers Class 7 packages','Prepares and returns excepted and empty packages','Signs shipping papers as shipper','Receives and opens Class 7 packages','Supervises shipping staff'],onDone:()=>mark1(8)})}
 
-rail();cls();lab();paper(false);quiz();go(0);
+rail();cls();lab();paper(false);steps();pig();quiz();go(0);
 }
 </script>
 
