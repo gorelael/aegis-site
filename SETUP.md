@@ -11,7 +11,7 @@ How it works:
 - [x] Supabase: confirm email off, min password 8, Site URL and redirect URL set
 - [x] Supabase URL, publishable key and secret key saved in Proton Pass
 - [ ] **Next: Step 11, create the Stripe account (test mode)**, then product, key, webhook, receipts
-- [x] Netlify: repo linked, environment variables added
+- [x] Netlify: repo linked, environment variables added (commits must be authored as gorelael: the free plan blocks other Git contributors)
 - [ ] Netlify: enable forms
 - [ ] Test purchase with card 4242 4242 4242 4242
 - Queued after paywall: charts only on conceptual questions; clarify the "take away" feature and use it as a selling point
