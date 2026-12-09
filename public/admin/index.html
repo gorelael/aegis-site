@@ -93,6 +93,10 @@ function render(d){
     <div class="tile"><div class="v">${t.activeStudents30??0}</div><div class="k">Studied in last 30 days</div></div>
     <div class="tile"><div class="v">${(t.answered??0).toLocaleString()}</div><div class="k">Questions answered</div></div>
   </div>
+  <div class="panel"><h2>Course materials</h2><div class="links">${(d.materials||[]).map(m=>`<a href="${esc(m.url)}" target="_blank" rel="noopener"><b>${esc(m.name)}</b><small>${esc(m.note)}</small></a>`).join("")}</div></div>
+  <div class="panel"><h2>Free access</h2><p class="sub" style="margin:0 0 12px">Give or remove 12 months of study-app access without payment: for yourself, testers or partners. The person must have created an account first.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input id="ce" type="email" placeholder="Email (blank = you)" style="flex:1 1 240px;max-width:340px" aria-label="Email for free access">
+    <button class="btn" id="cg" style="padding:0 16px">Give free access</button><button class="btn" id="cr" style="padding:0 16px;background:#fff;color:var(--navy);border:2px solid var(--navy)">Remove access</button></div><div id="cout" style="margin-top:10px"></div></div>
   <div class="panel"><h2>Students</h2><input class="filter" id="q" placeholder="Filter by email" aria-label="Filter by email"><div class="tw" id="st"></div></div>
   <div class="panel"><h2>Recent payments</h2><div class="tw">${payTable(d.payments||[])}</div></div>
   <div class="panel"><h2>Under the hood</h2><div class="links">
@@ -103,6 +107,10 @@ function render(d){
     <a href="/api/health" target="_blank" rel="noopener"><b>Setup check</b><small>Are all the keys working?</small></a>
   </div><p class="sub" style="margin:12px 0 0">Course completions from the training courses arrive by email, not here.</p></div>`;
   document.getElementById("rf").onclick=e=>{e.preventDefault();load()};
+  const act=async a=>{const out=document.getElementById("cout");out.innerHTML='<p class="msg">Working…</p>';
+    const r=await fetch("/api/admin",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:JSON.stringify({action:a,email:document.getElementById("ce").value.trim()||undefined})});
+    const j=await r.json().catch(()=>({error:"No answer."}));out.innerHTML=`<p class="msg${r.ok?"":" err"}">${esc(j.message||j.error)}</p>`;if(r.ok)setTimeout(load,1500)};
+  document.getElementById("cg").onclick=()=>act("grant");document.getElementById("cr").onclick=()=>act("revoke");
   document.getElementById("q").oninput=drawStudents;drawStudents();
 }
 const cols=[["email","Email"],["joined","Joined"],["access","Access"],["accessUntil","Access until"],["answered","Answered","num"],["score","Score","num"],["lastStudied","Last studied"],["lastSignIn","Last sign-in"]];

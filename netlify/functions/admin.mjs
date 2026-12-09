@@ -13,7 +13,44 @@ export default async (req) => {
     return json({ error: "This account is not an administrator." }, 403);
 
   const db = admin();
+
+  // Actions: give or remove free study-app access (owner comp, testers, partners).
+  if (req.method === "POST") {
+    const body = await req.json().catch(() => ({}));
+    const email = String(body.email || user.email).trim().toLowerCase();
+    let target = null;
+    for (let page = 1; page <= 10 && !target; page++) {
+      const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 });
+      if (error) return json({ error: error.message }, 500);
+      target = data.users.find((u) => (u.email || "").toLowerCase() === email);
+      if (data.users.length < 1000) break;
+    }
+    if (!target) return json({ error: `No account found for ${email}. They need to create one at /app first.` }, 404);
+    if (body.action === "grant") {
+      const until = new Date(Date.now() + (Number(body.days) || 365) * 864e5).toISOString();
+      const { error } = await db.from("subscriptions").upsert({ user_id: target.id, status: "active", current_period_end: until, amount_paid: 0, updated_at: new Date().toISOString() });
+      if (error) return json({ error: error.message }, 500);
+      return json({ ok: true, message: `Free access given to ${email} until ${until.slice(0, 10)}.` });
+    }
+    if (body.action === "revoke") {
+      const { error } = await db.from("subscriptions").update({ status: "revoked", updated_at: new Date().toISOString() }).eq("user_id", target.id);
+      if (error) return json({ error: error.message }, 500);
+      return json({ ok: true, message: `Access removed for ${email}.` });
+    }
+    return json({ error: "Unknown action." }, 400);
+  }
+
   const out = { generatedAt: new Date().toISOString(), problems: [] };
+  // Links to every course and tool, shown only to administrators.
+  const pv = "/preview-ed1e532c/";
+  out.materials = [
+    { name: "Training course catalog (preview)", url: pv, note: "All courses, unlisted" },
+    { name: "Radiation Safety for Hospital Ancillary Staff", url: pv + "ancillary-staff.html", note: "Course 1" },
+    { name: "Radiopharmaceutical Therapy Safety for Clinical Staff", url: pv + "rpt-safety.html", note: "Course 2" },
+    { name: "DOT Hazmat Shipper Training: Radioactive Materials", url: pv + "dot-class7-shipper.html", note: "DOT course" },
+    { name: "CHP Part I study app", url: "/app/", note: "If locked, use Give free access below" },
+    { name: "CHP free sample (10 questions)", url: "/chp/sample/", note: "Public" },
+  ];
 
   // Accounts
   let users = [];
