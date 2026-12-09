@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5.2 -5.2 10.4 10.4%27%3E%3Ccircle r=%275%27 fill=%27%23ffd400%27/%3E%3Ccircle r=%271%27 fill=%27%238a1f7a%27/%3E%3C/svg%3E">
+</head>
+<body style="margin:0">
+<title>DOT Class 7 Shipper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning sold as compliance training; must look like a paid product
+   IDEA the shipping dock: a meter held at one meter, real DOT labels, a shipping paper on a clipboard
+   PICTURE a Type A box with its Yellow-II label and a survey meter at 1 m in the hero; in the course, live labels and an A2 scale
+   COLOUR ink #15111a hero, warning yellow #ffd400, radiation magenta #8a1f7a, white body; green/red verdicts
+   TYPE Archivo condensed 800 for display, Archivo for text
+   LAYOUT dark hero: title left, package picture right; body: sticky module rail left, module right; phone: rail scrolls sideways above the module */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#15111a,#f2eef4);--soft:light-dark(#5a5361,#b8afbd);--line:light-dark(#e3dde6,#38303f);--card:light-dark(#f8f6f9,#1c1821);--yel:#ffd400;--mag:light-dark(#8a1f7a,#e07ad0);--magd:#8a1f7a;--ok:light-dark(#1d7a44,#5fd393);--bad:light-dark(#b3261e,#ff8a80);--night:#15111a;--kraft:light-dark(#c9a46a,#9c7c4c);--kraftd:light-dark(#a88449,#7a5f37);--kraftl:light-dark(#dcbd88,#b8975f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--yel);color:#15111a;padding-block:10px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:17px}
+.logo svg{width:28px;height:28px;color:var(--magd)}
+.top small{font-weight:700;font-size:14px}
+.hero{background:var(--night);color:#f4f0f6;padding-block:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{display:inline-block;background:var(--yel);color:#15111a;font-weight:800;font-size:14px;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+h1{font-weight:800;font-stretch:72%;font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-.01em;margin:0 0 16px}
+.hero p{font-size:18px;color:#d9d1de;max-width:46ch;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid #3a3242;padding-top:14px}
+.facts b{display:block;font-size:24px;font-weight:800;font-stretch:80%;color:var(--yel)}
+.facts span{font-size:14px;color:#b9b0bf}
+.scene{position:relative;aspect-ratio:5/3.4;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.body .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:clamp(24px,3vw,44px)}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rail button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font:600 15px Archivo,sans-serif;color:var(--ink);background:none;border:0;border-radius:8px;padding:10px;cursor:pointer;min-height:44px}
+.rail button:hover{background:var(--card)}
+.rail button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.rail i{width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.rail .done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.rail small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.meter{margin-top:16px;font-size:14px;color:var(--soft)}
+.track{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--mag);width:0;transition:width .4s}
+h2{font-weight:800;font-stretch:78%;font-size:clamp(30px,3.6vw,44px);line-height:1.02;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--soft)}
+.cite{font-size:14px;color:var(--soft)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.pkgview{height:300px;position:relative}
+.pkgview svg{position:absolute;inset:0;width:100%;height:100%}
+.verdict{border-radius:10px;padding:14px 16px;margin-top:12px;border-left:6px solid var(--line);background:var(--bg)}
+.verdict b{display:block;font-size:22px;font-weight:800;font-stretch:80%}
+.verdict.ok{border-color:var(--ok)}.verdict.ok b{color:var(--ok)}
+.verdict.bad{border-color:var(--bad)}.verdict.bad b{color:var(--bad)}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+select,input[type=number],input[type=text]{font:16px Archivo,sans-serif;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.btn,.opt{font:700 15px Archivo,sans-serif;min-height:44px;padding:10px 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--mag);border-color:var(--mag);color:var(--bg)}
+.btn:hover,.opt:hover{border-color:var(--mag)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--magd);margin-top:1px;flex:none}
+.math{font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-top:12px}
+.math b{white-space:nowrap}
+.labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.lblbtn{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;aspect-ratio:1}
+.lblbtn svg{width:100%;height:100%}
+.lblbtn.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.lblbtn.wrong{border-color:var(--bad)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;border-left:5px solid}
+.fb.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent)}
+.fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font:600 15px Archivo,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}
+.step i{width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800}
+.step.done{border-color:var(--ok)}.step.done i{background:var(--ok);color:#fff}
+.step:disabled{cursor:default}
+.case{border-top:1px solid var(--line);padding-block:16px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.q{border-top:1px solid var(--line);padding-block:14px}
+.q ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.q li label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.q li input{margin-top:4px;width:18px;height:18px;accent-color:var(--magd)}
+.q.miss li label.c,.q.ok li label.c{border-color:var(--ok);border-width:2px}
+.rec{border:2px solid var(--ink);border-radius:6px;padding:clamp(16px,3vw,28px);background:var(--bg)}
+.rec h3{font-stretch:80%;font-size:22px;font-weight:800}
+.rec dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:12px 0}
+.rec dt{color:var(--soft)}.rec dd{margin:0;font-weight:600}
+.sig{border-top:1px solid var(--ink);margin-top:28px;padding-top:6px;font-size:14px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.body .wrap{grid-template-columns:minmax(0,1fr)}.rail{position:static}.rail ol{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory;padding-bottom:4px}.rail li{flex:none;scroll-snap-align:start}.rail small{display:none}.lab{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.labels{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+.scale{position:relative;height:120px;margin:18px 4px 6px}
+.scale .band{position:absolute;top:34px;height:26px;border-radius:4px}
+.scale .tick{position:absolute;top:24px;bottom:30px;width:2px;background:var(--ink)}
+.scale .tl{position:absolute;top:66px;font-size:13px;transform:translateX(-50%);white-space:nowrap;color:var(--soft)}
+.scale .you{position:absolute;top:0;transform:translateX(-50%);font-weight:800;font-size:13px;white-space:nowrap}
+.scale .you::after{content:"";position:absolute;left:50%;top:18px;width:0;height:0;border:7px solid transparent;border-top-color:var(--mag);transform:translateX(-50%)}
+.tbl{margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:700}
+.scroll{overflow-x:auto}
+.paper{background:light-dark(#fffef8,#1e1a22);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,3vw,28px);box-shadow:0 1px 0 var(--line),0 6px 0 -3px var(--card),0 7px 0 -3px var(--line);font-family:"Courier New",monospace;font-size:15px}
+.paper h3{font-family:Archivo,sans-serif;font-stretch:80%;font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.pl{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:4px 14px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:2px dashed transparent;border-radius:6px;padding:6px 8px;cursor:pointer}
+.pl span{color:var(--soft);font-family:Archivo,sans-serif;font-size:14px}
+.pl:hover{border-color:var(--mag)}
+.pl.flag{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.pl.hit{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+@media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tre" viewBox="-5.2 -5.2 10.4 10.4"><circle r="1" fill="currentColor"/><path class="bl" fill="currentColor"/></symbol></svg>
+
+<div class="top g"><div class="wrap"><a class="logo" href="index.html" style="color:inherit;text-decoration:none"><svg><use href="#tre"/></svg>Aegis Health Physics</a><small>DOT hazmat training · 49 CFR 172.704</small></div></div>
+
+<header class="hero g"><div class="wrap">
+  <div>
+    <span class="kick">Class 7 · Broad scope and research shippers</span>
+    <h1>Ship Class 7 with the numbers worked out</h1>
+    <p>For RSOs, lab staff and anyone who signs as shipper. Classify against A₁ and A₂, find the transport index with a meter at one meter, label and placard correctly, catch the shipping paper errors inspectors find, and load it right for truck, rail, aircraft or vessel.</p>
+    <div class="facts"><div><b>110 min</b><span>self-paced, 8 modules</span></div><div><b>All modes</b><span>highway, rail, air, vessel</span></div><div><b>Record</b><span>ready for employer certification</span></div></div>
+  </div>
+  <div class="scene"><svg id="hero" viewBox="0 0 600 410" role="img" aria-label="A Type A package with a Yellow-II label and a survey meter held one meter away"></svg></div>
+</div></header>
+
+<div class="body g"><div class="wrap">
+  <nav class="rail" aria-label="Modules"><ol id="rail"></ol><div class="meter"><span id="pct">0% complete</span><div class="track"><i id="bar"></i></div></div></nav>
+  <main>
+
+  <section id="m0">
+    <h2>Classify the package</h2>
+    <p class="lede">The package type comes from the activity compared with A₁ (special form) or A₂ (normal form). Set your shipment and watch where it lands.</p>
+    <div class="lab">
+      <div class="bench">
+        <label class="f" for="nuc">Radionuclide</label><select id="nuc"></select>
+        <label class="f">Form</label><div class="seg" id="sf"><button data-v="n" aria-pressed="true">Normal form</button><button data-v="s" aria-pressed="false">Special form (sealed)</button></div>
+        <label class="f">Physical state</label><div class="seg" id="st"><button data-v="liquid" aria-pressed="true">Liquid</button><button data-v="solid" aria-pressed="false">Solid</button></div>
+        <label class="f" for="act">Activity (mCi)</label><input id="act" type="number" min="0" step="0.01" value="10">
+      </div>
+      <div class="bench">
+        <h3 id="cls"></h3>
+        <div class="scale" id="scale"></div>
+        <div id="clsv"></div>
+      </div>
+    </div>
+    <p class="cite" style="margin-top:12px">A₁ and A₂ from 49 CFR 173.435 (checked December 2026); limited quantity limits from 173.425 Table 4, including the separate tritiated water limits; Type A limits 173.431.</p>
+  </section>
+
+  <section id="m1" hidden>
+    <h2>Label it from the meter</h2>
+    <p class="lede">The transport index is the highest dose rate at one meter from the package in mrem/h, rounded up to the first decimal. The label is the higher category that either the TI or the surface reading calls for.</p>
+    <div class="lab">
+      <div class="bench">
+        <label class="f" for="surf">Highest surface reading (mrem/h)</label><input id="surf" type="number" min="0" step="0.1" value="12">
+        <label class="f" for="one">Highest reading at 1 meter (mrem/h)</label><input id="one" type="number" min="0" step="0.01" value="0.32">
+        <div class="tbl scroll"><table id="cat"><thead><tr><th>Label</th><th>TI</th><th>Surface (mrem/h)</th></tr></thead><tbody></tbody></table></div>
+        <div id="lfb"></div>
+      </div>
+      <div class="bench"><div class="pkgview"><svg id="lab" viewBox="-50 -50 100 100" role="img" aria-label="Radioactive label preview"></svg></div><p class="note" style="text-align:center;margin:8px 0 0">Contents and activity carry over from module 1. Two labels, on opposite sides.</p></div>
+    </div>
+  </section>
+
+  <section id="m2" hidden>
+    <h2>Find the errors on the shipping paper</h2>
+    <p class="lede">A Yellow-II Type A package of Lu-177 is ready to go. Three entries on this shipping paper would draw a violation. Tap each one.</p>
+    <div class="paper" id="paper"></div>
+    <div class="seg" style="margin-top:12px"><button class="btn main" id="pcheck" type="button">Check</button><button class="btn" id="preset" type="button">Reset</button></div>
+    <div id="pfb"></div>
+    <p class="cite" style="margin-top:12px">Description order 49 CFR 172.202; Class 7 entries 172.203(d); emergency response telephone number 172.604; shipper's certification 172.204.</p>
+  </section>
+
+  <section id="m3" hidden>
+    <h2>Placards and the vehicle</h2>
+    <p class="lede">Class 7 placarding turns on the label, not the weight: any package labeled Yellow-III puts a RADIOACTIVE placard on the vehicle.</p>
+    <div id="pcases"></div>
+  </section>
+
+  <section id="m4" hidden>
+    <h2>Same package, every mode</h2>
+    <p class="lede">The package rules are the same; the carrier limits are not. Pick a mode, describe the load, and check it against that mode's rules.</p>
+    <div class="lab">
+      <div class="bench">
+        <label class="f">Mode</label><div class="seg" id="mode"><button data-v="hwy" aria-pressed="true">Highway</button><button data-v="rail" aria-pressed="false">Rail</button><button data-v="pax" aria-pressed="false">Passenger aircraft</button><button data-v="cao" aria-pressed="false">Cargo aircraft</button><button data-v="ves" aria-pressed="false">Vessel</button></div>
+        <label class="f" for="mti">TI of each package</label><input id="mti" type="number" min="0" step="0.1" value="1.8">
+        <label class="f" for="mn">Number of packages</label><input id="mn" type="number" min="1" step="1" value="4">
+        <label class="check"><input type="checkbox" id="mmed" checked>For research, medical diagnosis or treatment</label>
+        <label class="check"><input type="checkbox" id="mbm">Type B(M) package</label>
+      </div>
+      <div class="bench"><div class="pkgview" style="height:170px"><svg id="mpic" viewBox="0 0 400 170" role="img" aria-label="Transport mode"></svg></div><div id="mout"></div></div>
+    </div>
+    <div class="tbl scroll"><table><thead><tr><th>Mode</th><th>Max TI per package</th><th>Max total TI</th><th>Governing rules</th><th>Training add-on</th></tr></thead><tbody>
+      <tr><td>Highway</td><td>10 (higher by exclusive use)</td><td>50 per vehicle</td><td>49 CFR 177.842</td><td>None beyond 172.704</td></tr>
+      <tr><td>Rail</td><td>10 (higher by exclusive use)</td><td>50 per car</td><td>49 CFR 174.700</td><td>None beyond 172.704</td></tr>
+      <tr><td>Passenger aircraft</td><td>3.0</td><td>50</td><td>49 CFR 175.700; ICAO TI / IATA DGR</td><td>ICAO/IATA, every 24 months</td></tr>
+      <tr><td>Cargo aircraft</td><td>10.0</td><td>200</td><td>49 CFR 175.700; ICAO TI / IATA DGR</td><td>ICAO/IATA, every 24 months</td></tr>
+      <tr><td>Vessel</td><td>—</td><td>50 per hold, 200 per vessel</td><td>49 CFR 176.704; IMDG Code</td><td>IMDG for international</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="m5" hidden>
+    <h2>Security awareness</h2>
+    <p class="lede">Every hazmat employee needs security awareness. In-depth security training applies when your shipments fall under a security plan, such as highway route controlled quantities (49 CFR 172.800).</p>
+    <div id="scases"></div>
+  </section>
+
+  <section id="m6" hidden>
+    <h2>Test</h2>
+    <p class="lede">Twelve questions; 9 correct to pass.</p>
+    <form id="quiz"></form>
+    <div class="seg" style="margin-top:12px"><button class="btn main" id="grade" type="button">Submit answers</button><button class="btn" id="retry" type="button" hidden>Try again</button></div>
+    <div id="score"></div>
+  </section>
+
+  <section id="m7" hidden>
+    <h2>Your training record</h2>
+    <p class="lede">49 CFR 172.704(d) lists what your employer must keep. Pass the test, enter your details, and you get the record to print and give to your employer to certify. Aegis keeps a copy of your completion.</p>
+    <div id="recArea" style="margin-top:18px"></div>
+  </section>
+
+  </main>
+</div></div>
+
+<footer class="g"><div class="wrap"><p style="margin:0"><b>Aegis Health Physics</b> · Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT) · info@aegishealthphysics.com</p><p class="note" style="margin:0">Version 1.0, December 2026. Covers 49 CFR for all modes with an ICAO/IATA and IMDG overview; air shippers' employers must still assess competency every 24 months. Not an IATA-accredited course.</p></div></footer>
+
+<script src="aegis-config.js"></script>
+<script src="aegis-cert.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let bd='';for(const a of [90,210,330]){const r=x=>x*Math.PI/180,a1=r(a-30),a2=r(a+30),i=1.5,o=5;bd+=`M${i*Math.cos(a1)} ${i*Math.sin(a1)}L${o*Math.cos(a1)} ${o*Math.sin(a1)}A${o} ${o} 0 0 1 ${o*Math.cos(a2)} ${o*Math.sin(a2)}L${i*Math.cos(a2)} ${i*Math.sin(a2)}A${i} ${i} 0 0 0 ${i*Math.cos(a1)} ${i*Math.sin(a1)}Z`}
+document.querySelector('#tre .bl').setAttribute('d',bd);
+
+/* drawn DOT labels, viewBox -50 -50 100 100 */
+const D='0,-48 48,0 0,48 -48,0',Di='0,-43.5 43.5,0 0,43.5 -43.5,0';
+function radLabel(cat,c,a,ti){const y=cat!=='I',bars=cat==='I'?1:cat==='II'?2:3;let s=`<polygon points="${D}" fill="#fff" stroke="#15111a" stroke-width="1.2"/>`;
+ if(y)s+=`<polygon points="0,-48 48,0 -48,0" fill="#ffd400"/>`;
+ s+=`<polygon points="${Di}" fill="none" stroke="#15111a" stroke-width=".8"/><g transform="translate(0,-19) scale(2.6)" color="#15111a"><use href="#tre" x="-5.2" y="-5.2" width="10.4" height="10.4"/></g>`;
+ s+=`<text x="0" y="7" font-size="7.2" font-weight="900" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">RADIOACTIVE</text>`;
+ s+=`<text x="-21" y="14" font-size="3.6" fill="#15111a" font-family="Archivo,Arial,sans-serif">CONTENTS ${esc(c||'')}</text><text x="-21" y="19.5" font-size="3.6" fill="#15111a" font-family="Archivo,Arial,sans-serif">ACTIVITY ${esc(a||'')}</text>`;
+ const bw=3.4,gap=2.2,tw=bars*bw+(bars-1)*gap,x0=(y?-10:0)-tw/2;for(let k=0;k<bars;k++)s+=`<rect x="${x0+k*(bw+gap)}" y="23" width="${bw}" height="11" fill="#d3122b"/>`;
+ if(y)s+=`<rect x="4" y="22.5" width="15" height="12" fill="#fff" stroke="#15111a" stroke-width=".7"/><text x="11.5" y="27" font-size="3" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">TI</text><text x="11.5" y="32.8" font-size="5" font-weight="800" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">${esc(ti??'')}</text>`;
+ s+=`<text x="0" y="43" font-size="6" font-weight="800" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">7</text>`;return s}
+function otherLabel(top,bot,txt,num,ink,ty){return `<polygon points="${D}" fill="${bot}" stroke="#15111a" stroke-width="1.2"/><polygon points="0,-48 48,0 -48,0" fill="${top}"/><polygon points="${Di}" fill="none" stroke="${ink}" stroke-width=".8"/><text x="0" y="${ty??4}" font-size="6.4" font-weight="900" text-anchor="middle" fill="${ink}" font-family="Archivo,Arial,sans-serif">${txt}</text><text x="0" y="40" font-size="8" font-weight="800" text-anchor="middle" fill="${ink}" font-family="Archivo,Arial,sans-serif">${num}</text>`}
+const emptyLabel=`<polygon points="${D}" fill="#fff" stroke="#15111a" stroke-width="1.2"/><polygon points="${Di}" fill="none" stroke="#15111a" stroke-width=".8"/><text x="0" y="6" font-size="15" font-weight="900" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">EMPTY</text>`;
+const lbl=(inner,x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="-50 -50 100 100">${inner}</svg>`;
+function box(x,y,w,h,d,inner){return `<g><polygon points="${x},${y} ${x+d},${y-d*.6} ${x+w+d},${y-d*.6} ${x+w},${y}" fill="var(--kraftl)"/><polygon points="${x+w},${y} ${x+w+d},${y-d*.6} ${x+w+d},${y+h-d*.6} ${x+w},${y+h}" fill="var(--kraftd)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--kraft)"/><line x1="${x}" x2="${x+w}" y1="${y+h*.12}" y2="${y+h*.12}" stroke="var(--kraftd)" stroke-width="3" opacity=".5"/>${inner||''}</g>`}
+const mark=(x,y,t,s)=>`<text x="${x}" y="${y}" font-size="${s||16}" font-weight="800" font-family="Archivo,Arial,sans-serif" fill="#15111a" text-anchor="middle">${t}</text>`;
+
+
+/* hero scene */
+{const h=$('hero');let s=`<rect x="0" y="352" width="600" height="58" fill="#221c28"/><line x1="0" x2="600" y1="352" y2="352" stroke="#3a3242" stroke-width="2"/>`;
+s+=box(60,170,230,182,56,lbl(radLabel('II','Lu-177','7.4 GBq','0.4'),92,184,140)+mark(176,342,'UN2915',16));
+s+=`<line x1="346" x2="500" y1="300" y2="300" stroke="#ffd400" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M346 292v16M500 292v16" stroke="#ffd400" stroke-width="2.5"/><text x="423" y="290" font-size="20" font-weight="800" text-anchor="middle" fill="#ffd400" font-family="Archivo,Arial,sans-serif">1 m</text>`;
+s+=`<g transform="translate(490,170)"><rect x="0" y="0" width="70" height="100" rx="10" fill="#ffd400"/><rect x="9" y="12" width="52" height="32" rx="3" fill="#15111a"/><text x="35" y="35" font-size="17" font-weight="800" text-anchor="middle" fill="#7CFFB2" font-family="Archivo,Arial,sans-serif">0.32</text><text x="35" y="64" font-size="11" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif" font-weight="700">mrem/h</text><rect x="26" y="100" width="18" height="40" fill="#6b6472"/><rect x="-60" y="122" width="70" height="14" rx="6" fill="#6b6472"/><circle cx="-62" cy="129" r="11" fill="#8d8a93"/></g>`;
+s+=`<text x="423" y="390" font-size="16" text-anchor="middle" fill="#d9d1de" font-family="Archivo,Arial,sans-serif">0.32 mrem/h at 1 m → TI 0.4</text>`;
+h.innerHTML=s}
+
+const mods=[['Classify','15 min'],['Label and TI','15 min'],['Shipping paper','15 min'],['Placards','10 min'],['Every mode','20 min'],['Security','10 min'],['Test','20 min'],['Training record','5 min']];
+const done=new Set();try{JSON.parse(localStorage.getItem('aegisDotC7')||'[]').forEach(x=>done.add(x))}catch(e){}
+let cur=0;
+function mark1(i){done.add(i);try{localStorage.setItem('aegisDotC7',JSON.stringify([...done]))}catch(e){}rail()}
+function rail(){$('rail').innerHTML=mods.map((m,i)=>`<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}"><i>${done.has(i)?'✓':i+1}</i><span>${m[0]}<small>${m[1]}</small></span></button></li>`).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
+function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();if(i===1)lab();if(i===4)modes();if(i===7)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
+$('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true)};
+const segs=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)};
+
+/* module 1: classify */
+const NUC=[['P-32',0.5,0.5],['H-3',40,40],['C-14',40,3],['S-35',40,3],['I-125',20,3],['I-131',3,0.7],['F-18',1,0.6],['Lu-177',30,0.7],['Cs-137',2,0.6],['Co-60',0.4,0.4],['Am-241',10,0.001]];
+$('nuc').innerHTML=NUC.map((n,i)=>`<option value="${i}">${n[0]}  (A₁ ${n[1]}, A₂ ${n[2]} TBq)</option>`).join('');
+let sf='n',stt='liquid',CLS={};
+segs('sf',v=>{sf=v;cls();t1.add('sf')});segs('st',v=>{stt=v;cls();t1.add('st')});
+const toMci=tbq=>tbq/3.7e-5;
+const fmtCi=v=>v>=1000?(v/1000).toPrecision(3)+' Ci':v>=1?v.toPrecision(3)+' mCi':(v*1000).toPrecision(3)+' µCi';
+const fmtBq=mci=>{const b=mci*3.7e7;return b>=1e12?(b/1e12).toPrecision(3)+' TBq':b>=1e9?(b/1e9).toPrecision(3)+' GBq':b>=1e6?(b/1e6).toPrecision(3)+' MBq':(b/1e3).toPrecision(3)+' kBq'};
+function cls(){const n=NUC[+$('nuc').value],act=Math.max(0,+$('act').value||0),A=sf==='s'?n[1]:n[2],Aname=sf==='s'?'A₁':'A₂';
+ const h3w=n[0]==='H-3'&&sf==='n'&&stt==='liquid',exF=sf==='s'?1e-3:(stt==='liquid'?1e-4:1e-3),exLim=h3w?toMci(0.037):toMci(exF*A),aLim=toMci(A);
+ let v,c,un;if(act<=exLim){v='Excepted package';c='ok';un='UN2910'}else if(act<=aLim){v='Type A package';c='ok';un=sf==='s'?'UN3332':'UN2915'}else{v='Type B package required';c='bad';un='UN2916 (B(U))'}
+ CLS={n:n[0],act,un,v};
+ $('cls').textContent=`${n[0]}, ${act} mCi, ${sf==='s'?'special':'normal'} form`;
+ const lo=Math.log10(exLim/100),hi=Math.log10(aLim*100),P=x=>Math.min(100,Math.max(0,(Math.log10(Math.max(x,1e-12))-lo)/(hi-lo)*100));
+ $('scale').innerHTML=`<div class="band" style="left:0;width:${P(exLim)}%;background:color-mix(in srgb,var(--ok) 35%,transparent)"></div><div class="band" style="left:${P(exLim)}%;width:${P(aLim)-P(exLim)}%;background:color-mix(in srgb,var(--yel) 60%,transparent)"></div><div class="band" style="left:${P(aLim)}%;right:0;background:color-mix(in srgb,var(--bad) 30%,transparent)"></div><div class="tick" style="left:${P(exLim)}%"></div><div class="tick" style="left:${P(aLim)}%"></div><div class="tl" style="left:${P(exLim)}%">Excepted ≤ ${fmtCi(exLim)}</div><div class="tl" style="left:${Math.min(88,P(aLim))}%;top:88px">${Aname} = ${fmtCi(aLim)}</div><div class="you" style="left:${P(act)}%">You: ${fmtCi(act)}</div>`;
+ $('clsv').innerHTML=`<div class="verdict ${c}"><b>${v}, ${un}</b>${c==='bad'?`Activity is ${(act/aLim).toFixed(1)} times ${Aname}. A Type B package needs a certified design and its certificate holder's instructions; stop and involve the RSO.`:v.startsWith('Excepted')?'No labels; UN number on the outside, Radioactive on the inner packaging. Survey still has to show 0.5 mrem/h or less at the surface.'+(h3w?' Tritiated water uses its own Table 4 limits by concentration; the most restrictive, 0.037 TBq (1 Ci), is applied here.':''):`Activity is ${(act/aLim*100).toPrecision(2)}% of ${Aname}. Use a DOT Specification 7A Type A package, two labels, and shipping papers.`}</div><div class="math">Activity on the label and shipping paper in SI units: <b>${fmtBq(act)}</b> (${act} mCi may follow in parentheses).</div>`;
+ return true}
+const t1=new Set();['nuc','act'].forEach(id=>$(id).addEventListener('input',()=>{t1.add(id);cls();if(t1.size>=2)mark1(0)}));
+
+/* module 2: label and TI */
+const CAT=[['White-I','0','0.5 or less'],['Yellow-II','over 0 to 1','over 0.5 to 50'],['Yellow-III','over 1 to 10','over 50 to 200'],['Yellow-III, exclusive use','over 10','over 200 to 1,000']];
+function lab(){const s=Math.max(0,+$('surf').value||0),o=Math.max(0,+$('one').value||0);let ti=o<=0.05?0:Math.ceil(o*10-1e-9)/10;
+ let ci=ti===0&&s<=0.5?0:ti<=1&&s<=50?1:ti<=10&&s<=200?2:s<=1000?3:4;
+ const byTi=ti===0?0:ti<=1?1:ti<=10?2:3,byS=s<=0.5?0:s<=50?1:s<=200?2:s<=1000?3:4;
+ $('cat').tBodies[0].innerHTML=CAT.map((c,i)=>`<tr class="${i===ci?'on':''}"><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
+ const roman=ci===0?'I':ci===1?'II':'III';
+ $('lab').innerHTML=ci>3?'':radLabel(roman,CLS.n||'',CLS.act?fmtBq(CLS.act):'',ci===0?'':ti.toFixed(1));
+ $('lfb').innerHTML=ci>3?`<div class="verdict bad"><b>Not permitted</b>A surface reading over 1,000 mrem/h cannot be shipped this way.</div>`:`<div class="verdict ok"><b>TI ${ti.toFixed(1)} → ${CAT[ci][0]}</b>${byTi!==byS?`The ${byS>byTi?'surface reading':'TI'} sets the category here, because it calls for the higher one. `:''}${ci>=2?'Vehicle must display RADIOACTIVE placards.':'No placard for this package alone.'}${ci===3?' Exclusive use shipment required.':''}${o>0&&o<=0.05?' A TI of 0.05 or less may be taken as zero.':''}</div>`;return ci}
+const t2=new Set();['surf','one'].forEach(id=>$(id).addEventListener('input',()=>{t2.add(id);lab();if(t2.size>=2)mark1(1)}));
+
+/* module 3: shipping paper */
+const PAPER=[['Basic description','UN2915, Radioactive material, Type A package, non-special form, non fissile or fissile-excepted, 7',0],['Radionuclide','Lu-177',0],['Physical and chemical form','Liquid; lutetium chloride in dilute HCl',0],['Activity','200 mCi',1,'Activity must be in SI units: 7.4 GBq, with (200 mCi) allowed after it. 172.203(d)'],['Label category','RADIOACTIVE YELLOW-II',0],['Transport index','(blank)',1,'Every Yellow-II and Yellow-III package needs its TI on the shipping paper. 172.203(d)'],['Emergency response telephone','Call the RSO during business hours',1,'Must be a number monitored at all times the material is in transport, by someone who knows the hazards and response. 172.604'],['Shipper certification','This is to certify that the above-named materials are properly classified, described, packaged, marked and labeled, and are in proper condition for transportation according to the applicable regulations of the Department of Transportation.',0],['Consignee','University radiopharmacy, receiving dock',0]];
+const flag=new Set();
+function paper(chk){$('paper').innerHTML=`<h3>Shipping paper</h3>`+PAPER.map((p,i)=>`<button type="button" class="pl ${chk?(p[2]?'hit':(flag.has(i)?'flag':'')):(flag.has(i)?'flag':'')}" data-i="${i}"><span>${p[0]}</span>${esc(p[1])}</button>`).join('')}
+$('paper').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const i=+b.dataset.i;flag.has(i)?flag.delete(i):flag.add(i);paper(false);$('pfb').innerHTML=''};
+$('pcheck').onclick=()=>{const errs=PAPER.map((p,i)=>p[2]?i:-1).filter(i=>i>=0),f=errs.filter(i=>flag.has(i)).length,x=[...flag].filter(i=>!errs.includes(i)).length,ok=f===3&&!x;paper(true);$('pfb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'All three found.':`${f} of 3 found${x?`, ${x} flagged that were correct`:''}.`}</b><ul>${errs.map(i=>`<li>${PAPER[i][3]}</li>`).join('')}</ul></div>`;if(ok)mark1(2)};
+$('preset').onclick=()=>{flag.clear();paper(false);$('pfb').innerHTML=''};
+
+/* modules 4 and 5: cases */
+function cases(el,list,modIdx){const got=new Set();el.innerHTML=list.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${seed(c.slice(1,4),i*5+3).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`;if(ok)got.add(box.dataset.c);if(got.size===list.length)mark1(modIdx)}}
+function seed(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
+cases($('pcases'),[
+ ['One Yellow-III package of Co-60 sources goes on a delivery van.',['RADIOACTIVE placards on all four sides of the vehicle',1],['No placard; one package is under the weight threshold',0],['A placard on the front only',0],'Yellow-III means a placard at any quantity (49 CFR 172.504, Table 1).'],
+ ['Five Yellow-II packages with TIs of 0.4 each share one vehicle.',['No Class 7 placard is required for Yellow-II packages',1],['Placards, because there are five packages',0],['Placards, because total TI exceeds 1',0],'Placarding follows the label category; the TI total matters for the vehicle limit of 50 in non-exclusive use.'],
+ ['A package reads 300 mrem/h on contact.',['It can only go as an exclusive use shipment, labeled Yellow-III',1],['Yellow-II is fine if the TI is low',0],['Ship it by regular courier with extra tape',0],'Over 200 mrem/h at the surface requires exclusive use, up to 1,000 mrem/h.']],3);
+cases($('scases'),[
+ ['Someone calls asking which days your lab ships its Cs-137 sources and on which carrier.',['Give no details; report the call to the RSO or security',1],['Answer, since the schedule is not secret',0],['Ask them to email the question',0]],
+ ['At pickup, the courier\'s badge does not match the name on the pickup confirmation.',['Hold the package and verify with the carrier before release',1],['Release it; the truck has the right logo',0],['Release it and note the name',0]],
+ ['Your shipment is a highway route controlled quantity.',['A security plan and in-depth security training apply, plus preferred routes',1],['Security awareness alone is enough',0],['Only the carrier needs security training',0],'49 CFR 172.800 and 172.704(a)(5).']],5);
+
+/* every mode */
+let mode='hwy';const t4=new Set();
+segs('mode',v=>{mode=v;t4.add(v);modes();if(t4.size>=3)mark1(4)});
+['mti','mn','mmed','mbm'].forEach(id=>$(id).addEventListener('input',modes));
+const PIC={hwy:`<rect x="70" y="50" width="190" height="80" rx="6" fill="var(--kraft)"/><path d="M260 70h50l30 30v30h-80z" fill="var(--ink)"/><rect x="270" y="78" width="34" height="22" fill="var(--card)"/><circle cx="110" cy="134" r="16" fill="var(--ink)"/><circle cx="300" cy="134" r="16" fill="var(--ink)"/>`,
+ rail:`<rect x="50" y="46" width="300" height="78" rx="4" fill="var(--kraft)"/><rect x="40" y="124" width="320" height="8" fill="var(--ink)"/><circle cx="90" cy="140" r="12" fill="var(--ink)"/><circle cx="125" cy="140" r="12" fill="var(--ink)"/><circle cx="275" cy="140" r="12" fill="var(--ink)"/><circle cx="310" cy="140" r="12" fill="var(--ink)"/><line x1="20" x2="380" y1="154" y2="154" stroke="var(--soft)" stroke-width="3"/>`,
+ pax:`<path d="M40 92 L330 80 Q372 82 372 92 Q372 102 330 104 L40 100 Z" fill="var(--ink)"/><path d="M180 88 L230 30 L252 30 L224 90Z M180 96 L230 150 L252 150 L224 94Z M60 90 L46 60 L64 60 L86 90Z" fill="var(--ink)"/>${Array.from({length:12},(_,i)=>`<circle cx="${120+i*16}" cy="88" r="3" fill="var(--yel)"/>`).join('')}`,
+ cao:`<path d="M40 92 L330 80 Q372 82 372 92 Q372 102 330 104 L40 100 Z" fill="var(--ink)"/><path d="M180 88 L230 30 L252 30 L224 90Z M180 96 L230 150 L252 150 L224 94Z M60 90 L46 60 L64 60 L86 90Z" fill="var(--ink)"/><text x="290" y="96" font-size="11" font-weight="800" fill="var(--yel)" font-family="Archivo,Arial,sans-serif">CARGO</text>`,
+ ves:`<path d="M30 100 L370 100 L340 140 L60 140Z" fill="var(--ink)"/>${[0,1,2,3,4].map(i=>`<rect x="${70+i*52}" y="${64+(i%2)*6}" width="48" height="${36-(i%2)*6}" fill="${i%2?'var(--mag)':'var(--kraft)'}"/>`).join('')}<path d="M0 150 Q50 140 100 150 T200 150 T300 150 T400 150" fill="none" stroke="var(--soft)" stroke-width="3"/>`};
+function modes(){const ti=Math.max(0,+$('mti').value||0),n=Math.max(1,Math.round(+$('mn').value||1)),tot=+(ti*n).toFixed(1),med=$('mmed').checked,bm=$('mbm').checked;
+ const c=[];const add=(ok,t)=>c.push([ok,t]);
+ if(mode==='hwy'||mode==='rail'){add(ti<=10,`TI per package ${ti} ${ti<=10?'is within 10':'is over 10: exclusive use only'}`);add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50 per '+(mode==='hwy'?'vehicle':'car'):'is over 50: split the load or ship exclusive use'}`);add(true,ti>1?'Yellow-III packages aboard: RADIOACTIVE placards required':'No Yellow-III: no Class 7 placard');add(true,`Keep Yellow-II and Yellow-III packages away from occupied areas: at least 0.9 m, more as total TI rises (${mode==='hwy'?'177.842':'174.700'})`)}
+ if(mode==='pax'){add(med,med?'Purpose is research, medical diagnosis or treatment':'Passenger aircraft carry Class 7 only for research, medical diagnosis or treatment (excepted packages aside)');add(!bm,bm?'Type B(M) packages are forbidden on passenger aircraft':'Not Type B(M)');add(ti<=3,`TI per package ${ti} ${ti<=3?'is within 3.0':'is over 3.0'}`);add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50':'is over 50'}`);add(true,'Yellow packages go on the cargo compartment floor');add(true,'Shipper\'s Declaration for Dangerous Goods under ICAO/IATA; staff trained every 24 months')}
+ if(mode==='cao'){add(ti<=10,`TI per package ${ti} ${ti<=10?'is within 10.0':'is over 10.0'}`);add(tot<=200,`Total TI ${tot} ${tot<=200?'is within 200':'is over 200'}`);add(true,bm?'Type B(M) allowed on cargo aircraft if not vented':'Package type acceptable');add(true,'Shipper\'s Declaration for Dangerous Goods under ICAO/IATA; staff trained every 24 months')}
+ if(mode==='ves'){add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50 per hold':'is over 50 for one hold: spread across holds'}`);add(tot<=200,`Total TI ${tot} ${tot<=200?'is within 200 per vessel':'is over 200 for the vessel'}`);add(true,'International voyages follow the IMDG Code; IMDG training can cover the function-specific part')}
+ const ok=c.every(x=>x[0]);
+ $('mpic').innerHTML=PIC[mode];
+ $('mout').innerHTML=`<div class="verdict ${ok?'ok':'bad'}"><b>${ok?'Acceptable for this mode':'Not acceptable as loaded'}</b><ul style="margin:6px 0 0;padding-left:18px">${c.map(x=>`<li style="color:${x[0]?'inherit':'var(--bad)'}">${x[1]}</li>`).join('')}</ul></div>`}
+
+/* module 6: test */
+const Q=[['A normal form Type A package may contain up to:','A₂',['A₁','10⁻³ A₂','10 A₂']],
+['A special form (sealed) source is compared with:','A₁',['A₂','10⁻⁴ A₂','Its decay constant']],
+['The transport index is:','The highest dose rate at 1 m in mrem/h, rounded up to the first decimal',['The surface dose rate in mrem/h','The activity in mCi divided by 10','The highest dose rate at 2 m']],
+['Surface 30 mrem/h and TI 0.6 calls for:','Yellow-II',['White-I','Yellow-III','Exclusive use only']],
+['The highest TI allowed for one package on a passenger aircraft is:','3.0',['1.0','10.0','50']],
+['Which label requires RADIOACTIVE placards on the vehicle?','Yellow-III',['White-I','Yellow-II','Any label over 10 packages']],
+['Activity on the shipping paper must be shown:','In SI units, with customary units allowed in parentheses',['In curies only','In counts per minute','In either unit, shipper\'s choice']],
+['On a passenger aircraft, Class 7 material (other than excepted packages) may be carried only:','For research, medical diagnosis or treatment',['If the TI is zero','On international flights','With a Type B(M) package']],
+['The emergency response telephone number must be:','Monitored at all times while the material is in transport',['The RSO\'s business line','The carrier\'s number','Optional for Type A']],
+['Normal form material above A₂ must ship in:','A certified Type B package',['Two Type A packages','An excepted package','A Type A package with extra shielding']],
+['A security plan is required for:','Certain shipments, including highway route controlled quantities',['Every Class 7 shipment','Only air shipments','No Class 7 shipments']],
+['Training records must be kept for:','The preceding 3 years of training and 90 days after the job ends',['1 year','5 years','Only until the next training']]];
+function quiz(){$('quiz').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b><ol>${seed([q[1],...q[2]],i*7+11).map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${o}</label></li>`).join('')}</ol></div>`).join('');$('score').innerHTML='';$('retry').hidden=true}
+let score=0,passed=false;try{score=+(localStorage.getItem('aegisDotC7Score')||0);passed=score>=9}catch(e){}
+$('grade').onclick=()=>{let c=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=9;try{localStorage.setItem('aegisDotC7Score',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of 12 correct.</b> ${passed?'Passed. Go to the training record.':'Below the 9 needed. Correct answers are outlined; review and try again.'}</div>`;$('retry').hidden=passed;if(passed)mark1(6)};
+$('retry').onclick=quiz;
+
+/* record */
+const COURSE='DOT Hazmat Training: Class 7 Shipper, version 1.0 (December 2026). General awareness; function-specific classification (173.425, 173.431, 173.435), labeling and transport index (172.403), shipping papers (172.202, 172.203(d), 172.604), placarding (172.504); highway, rail, air and vessel requirements (177.842, 174.700, 175.700, 176.704, ICAO/IATA and IMDG overview); safety; security awareness and in-depth security overview.';
+function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass the test first.</b> The training record is issued after a passing score.</div>';return}
+AegisComplete({mount:'recArea',course:'DOT Hazmat Training: Class 7 Shipper',courseId:'AEGIS-DOT-C7',version:'1.0',score,total:12,dot:true,materials:COURSE,functions:['Classifies, labels and offers Class 7 packages','Signs shipping papers as shipper','Receives and opens Class 7 packages','Supervises shipping staff'],onDone:()=>mark1(7)})}
+
+rail();cls();lab();paper(false);quiz();go(0);
+}
+</script>
+
+</body>
+</html>

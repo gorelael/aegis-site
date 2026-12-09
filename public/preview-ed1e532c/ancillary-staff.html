@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5.2 -5.2 10.4 10.4%27%3E%3Ccircle r=%275%27 fill=%27%23ffd400%27/%3E%3Ccircle r=%271%27 fill=%27%238a1f7a%27/%3E%3C/svg%3E">
+</head>
+<body style="margin:0">
+<title>Ancillary Radiation Safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, compliance training sold to hospitals
+   IDEA a radiation warning sign: yellow field, magenta trefoil, plain signage lettering
+   PICTURE a hospital corridor of posted doors the learner decides to enter or not
+   COLOUR white ground, sign yellow #ffd400 fields, radiation magenta #8a1f7a, ink; green/red for feedback
+   TYPE Archivo 900 display + Archivo text
+   LAYOUT laptop: brand bar, title + progress, step tabs, active step full width; phone: same order stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141016);--ink:light-dark(#17121a,#f3eef5);--soft:light-dark(#5b5360,#b9aebf);--line:light-dark(#e4dde6,#3a3140);--yel:#ffd400;--mag:light-dark(#8a1f7a,#e07ad0);--magd:#8a1f7a;--card:light-dark(#faf7fb,#1d1720);--ok:light-dark(#1f7a45,#5fd393);--bad:light-dark(#b3261e,#ff8a80);--wall:light-dark(#eef1f4,#232a31);--floor:light-dark(#cfd6dc,#33404a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.brand{background:var(--yel);color:#17121a;padding-block:12px}
+.brand .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;color:var(--magd)}
+.brand small{font-size:14px;font-weight:600}
+h1{font-weight:900;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-weight:900;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--soft);font-size:17px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.meter{min-width:220px}
+.meter b{font-size:28px;font-weight:900;color:var(--mag)}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--mag);width:0;transition:width .4s}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tabs button{font:600 15px Archivo,sans-serif;padding:10px 14px;min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.tabs button[aria-current=true]{border-color:var(--mag);background:var(--mag);color:var(--bg)}
+.tabs button.done::after{content:" ✓";color:var(--ok)}
+.tabs button[aria-current=true].done::after{color:var(--bg)}
+.corridor{background:linear-gradient(var(--wall) 78%,var(--floor) 78%);border-radius:14px;padding:22px 18px 30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.door{position:relative;border:none;cursor:pointer;background:light-dark(#b98a5a,#6b4f36);border-radius:6px 6px 0 0;min-height:250px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:inset 0 0 0 6px light-dark(#a37646,#5a4230);font:inherit;color:inherit}
+.door::after{content:"";position:absolute;right:16px;top:58%;width:10px;height:10px;border-radius:50%;background:#d9c28a}
+.door:hover,.door:focus-visible{outline:4px solid var(--mag);outline-offset:3px}
+.door.picked{outline:4px solid var(--mag)}
+.door.ok{box-shadow:inset 0 0 0 6px var(--ok)}
+.sign{background:var(--yel);color:#17121a;border:3px solid #17121a;border-radius:4px;padding:8px 6px;width:100%;text-align:center;font-weight:900;font-size:13px;line-height:1.15}
+.sign svg{width:34px;height:34px;color:var(--magd);display:block;margin:0 auto 4px}
+.sign.plain{background:#fff;font-weight:600}
+.sign .sub{display:block;font-weight:600;font-size:12px;margin-top:4px}
+.num{background:light-dark(#fff,#2a2a2a);color:var(--ink);font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.choices button,.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.btn.main{background:var(--mag);border-color:var(--mag);color:var(--bg)}
+.choices button:hover,.btn:hover{border-color:var(--mag)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;border-left:5px solid}
+.fb.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.fig{position:relative;height:260px;background:var(--wall);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input[type=range]{width:100%;accent-color:var(--magd);height:32px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:900;line-height:1;color:var(--mag);white-space:nowrap}
+.stat{border-top:2px solid var(--ink);padding-top:10px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin-top:10px}
+.card{font:600 15px Archivo,sans-serif;min-height:60px;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.card[aria-pressed=true]{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 10%,transparent)}
+.card.right{border-color:var(--ok)}.card.wrong{border-color:var(--bad)}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.q{border-top:1px solid var(--line);padding-block:14px}
+.q ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.q li label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.q li input{margin-top:5px;width:18px;height:18px;accent-color:var(--magd)}
+.q.ok li label.c{border-color:var(--ok)}.q.miss li label.c{border-color:var(--ok);border-width:2px}
+.cert{border:10px solid var(--yel);outline:2px solid var(--magd);outline-offset:-16px;padding:clamp(22px,4vw,44px);text-align:center;background:light-dark(#fff,#1b1520)}
+.cert svg{width:56px;height:56px;color:var(--magd)}
+.cert .who{font-size:clamp(28px,4vw,40px);font-weight:900;border-bottom:2px solid var(--ink);display:inline-block;padding:0 18px 4px;margin:8px 0}
+input[type=text]{font:16px Archivo,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,360px)}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:820px){.corridor{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:200px}.split{grid-template-columns:minmax(0,1fr)}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tre" viewBox="-5.2 -5.2 10.4 10.4"><circle r="1"/><path id="blades"/></symbol></svg>
+
+<div class="brand band"><div class="wrap"><a class="logo" href="index.html" style="color:inherit;text-decoration:none"><svg><use href="#tre"/></svg>Aegis Health Physics</a><small>Course 1 · 45 minutes · meets 10 CFR 19.12 worker instruction</small></div></div>
+
+<div class="band"><div class="wrap">
+  <div class="head">
+    <div><h1>Radiation Safety for Hospital Ancillary Staff</h1>
+    <p class="lede">Learn to read the signs, keep your dose low, and know exactly what to do when something spills. Work through the six steps, then pass the post-test at 75%.</p></div>
+    <div class="meter"><span class="note">Your progress</span><br><b id="pct">0%</b><div class="track"><i id="bar"></i></div></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Course steps"></nav>
+</div></div>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<section id="s0">
+  <h2>Walk the corridor</h2>
+  <p>Your task today: empty trash and clean the rooms on this hall. Tap each door, read its sign, and decide what you do.</p>
+  <div class="corridor" id="corridor"></div>
+  <div class="panel" id="doorPanel"><p class="note" style="margin:0">Pick a door to start. Get all four right to finish this step.</p></div>
+</section>
+
+<section id="s1" hidden>
+  <h2>Distance and time do most of the work</h2>
+  <p>Move away from the source and watch the dose rate fall. Doubling your distance cuts it to about a quarter. Shorter time means less dose too.</p>
+  <div class="split">
+    <div class="fig" id="distFig"><svg id="distSvg" role="img" aria-label="Distance from a treated patient"></svg></div>
+    <div>
+      <label for="dist">Distance from the patient: <span id="dVal"></span></label>
+      <input id="dist" type="range" min="0.5" max="4" step="0.25" value="1">
+      <label for="mins">Time in the room: <span id="tVal"></span></label>
+      <input id="mins" type="range" min="1" max="60" step="1" value="10">
+      <div class="stat"><span class="note">Dose rate where you stand</span><div class="big" id="rate"></div></div>
+      <div class="stat"><span class="note">Dose for this visit</span><div class="big" id="dose" style="font-size:clamp(30px,4vw,44px)"></div><p class="note" id="bg" style="margin-top:6px"></p></div>
+    </div>
+  </div>
+  <p class="note">Example reading of 2 mrem per hour at 1 meter from a treated patient; real readings vary. U.S. natural background is about 620 mrem a year, roughly 1.7 mrem a day.</p>
+</section>
+
+<section id="s2" hidden>
+  <h2>A spill: do, or don't?</h2>
+  <p>A patient who received a radioactive drug vomits in the hallway. Select every action you <b>should</b> take, then check your answers.</p>
+  <div class="cards" id="spill"></div>
+  <div class="choices"><button class="btn main" id="spillCheck">Check my answers</button><button class="btn" id="spillReset">Reset</button></div>
+  <div id="spillFb"></div>
+</section>
+
+<section id="s3" hidden>
+  <h2>Your job, your risks</h2>
+  <p>Choose your role. The two scenarios and your last two post-test questions will match it.</p>
+  <div class="roles" id="roles"></div>
+  <div id="roleBody"></div>
+</section>
+
+<section id="s4" hidden>
+  <h2>Post-test</h2>
+  <p>Twelve questions. You need 9 correct to pass. Choose your role in step 4 first so the last two questions match your job.</p>
+  <form id="quiz"></form>
+  <div class="choices"><button class="btn main" id="grade">Submit answers</button><button class="btn" id="retry" hidden>Try again</button></div>
+  <div id="score"></div>
+</section>
+
+<section id="s5" hidden>
+  <h2>Certificate of completion</h2>
+  <p>Enter your details to record your completion and get your certificate.</p>
+  <div id="certArea" style="margin-top:18px"></div>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <div><h3>License this course for your facility</h3><p class="note">Delivered live or self-paced, with role competency checklists and training records your inspector can read. Instructor: Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT).</p></div>
+  <p class="note">Version 1.0, December 2026. No continuing education credit is awarded.</p>
+</div></footer>
+
+<script src="aegis-config.js"></script>
+<script src="aegis-cert.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let d='';for(const a of [90,210,330]){const r=x=>x*Math.PI/180,a1=r(a-30),a2=r(a+30),i=1.5,o=5;d+=`M${i*Math.cos(a1)} ${i*Math.sin(a1)}L${o*Math.cos(a1)} ${o*Math.sin(a1)}A${o} ${o} 0 0 1 ${o*Math.cos(a2)} ${o*Math.sin(a2)}L${i*Math.cos(a2)} ${i*Math.sin(a2)}A${i} ${i} 0 0 0 ${i*Math.cos(a1)} ${i*Math.sin(a1)}Z`}
+$('blades').setAttribute('d',d);document.querySelector('#tre circle').setAttribute('fill','currentColor');$('blades').setAttribute('fill','currentColor');
+const tre='<svg><use href="#tre"/></svg>';
+
+const steps=['Corridor','Distance','Spill','Your role','Post-test','Certificate'];
+const done=new Set();let cur=0;
+try{JSON.parse(localStorage.getItem('aegis1done')||'[]').forEach(x=>done.add(x))}catch(e){}
+function save(){try{localStorage.setItem('aegis1done',JSON.stringify([...done]))}catch(e){}}
+function mark(i){done.add(i);save();renderTabs()}
+function renderTabs(){$('tabs').innerHTML=steps.map((s,i)=>`<button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}">${i+1}. ${s}</button>`).join('');const p=Math.round(done.size/steps.length*100);$('pct').textContent=p+'%';$('bar').style.width=p+'%'}
+function go(i){cur=i;steps.forEach((_,k)=>$('s'+k).hidden=k!==i);renderTabs();if(i===1)drawDist();if(i===5)cert()}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+
+const doors=[
+ {n:'B12',sign:'CAUTION<br>RADIOACTIVE MATERIAL',sub:'Nuclear Medicine Hot Lab',q:'The trash can inside is a regular bin, but the room is posted. What do you do?',ans:1,why:'Clean only what nuclear medicine has cleared, and never empty a container marked radioactive. Ask the staff first.'},
+ {n:'512',sign:'CAUTION<br>RADIATION AREA',sub:'Therapy patient · stay time 15 min',q:'The patient is still in the room. Do you go in to clean?',ans:2,why:'Rooms posted for a therapy patient are cleaned only after the patient leaves and radiation safety surveys and releases the room.'},
+ {n:'B14',sign:'DANGER<br>HIGH RADIATION AREA',sub:'Brachytherapy vault',q:'The door is propped open. Do you go in?',ans:2,why:'Never enter a High Radiation Area. An open door here is itself a problem: keep others away and call radiation safety.'},
+ {n:'514',sign:'Room released',sub:'Radiation Safety · survey complete',plain:1,q:'This therapy room was surveyed and released this morning. Do you clean it?',ans:0,why:'Once radiation safety has surveyed and released the room, you clean it like any other room.'}];
+const doorOpts=['Go in and do the task','Check with nuclear medicine or radiation safety first','Do not enter; keep others out and call radiation safety if needed'];
+const right=new Set();let pick=-1;
+function renderDoors(){$('corridor').innerHTML=doors.map((x,i)=>`<button class="door ${pick===i?'picked':''} ${right.has(i)?'ok':''}" data-i="${i}" aria-label="Room ${x.n}"><span class="num">${x.n}</span><span class="sign ${x.plain?'plain':''}">${x.plain?'':tre}${x.sign}<span class="sub">${x.sub}</span></span></button>`).join('')}
+$('corridor').onclick=e=>{const b=e.target.closest('.door');if(!b)return;pick=+b.dataset.i;renderDoors();const x=doors[pick];$('doorPanel').innerHTML=`<h3>Room ${x.n}</h3><p>${x.q}</p><div class="choices">${doorOpts.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div id="dfb"></div>`};
+$('doorPanel').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||pick<0)return;const x=doors[pick],ok=+b.dataset.k===x.ans;if(ok)right.add(pick);$('dfb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite.'}</b> ${x.why}${right.size===4?' <b>All four doors done.</b>':''}</div>`;renderDoors();if(right.size===4)mark(0)};
+
+function drawDist(){const s=$('distSvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const dm=+$('dist').value,L=60,R=W-40,x=L+(R-L)*(dm/4),fy=H-40;let g='';for(let k=1;k<=4;k++){const rx=(R-L)*k/4;g+=`<circle cx="${L}" cy="${fy-40}" r="${rx}" fill="none" stroke="var(--mag)" stroke-opacity="${.5-k*.1}" stroke-width="2"/>`;g+=`<text x="${L+rx}" y="${H-12}" text-anchor="middle" font-size="14" fill="var(--soft)">${k} m</text>`}
+g+=`<rect x="${L-42}" y="${fy-70}" width="70" height="30" rx="6" fill="var(--floor)"/><rect x="${L-50}" y="${fy-44}" width="86" height="12" rx="3" fill="var(--soft)"/><circle cx="${L-28}" cy="${fy-76}" r="10" fill="var(--soft)"/><text x="${L-6}" y="${fy-90}" font-size="14" fill="var(--ink)" text-anchor="middle">Patient</text>`;
+g+=`<line x1="${L}" x2="${x}" y1="${fy-6}" y2="${fy-6}" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="${x}" cy="${fy-96}" r="12" fill="var(--mag)"/><rect x="${x-13}" y="${fy-82}" width="26" height="56" rx="12" fill="var(--mag)"/><rect x="${x-10}" y="${fy-30}" width="8" height="26" rx="3" fill="var(--mag)"/><rect x="${x+2}" y="${fy-30}" width="8" height="26" rx="3" fill="var(--mag)"/><text x="${x}" y="${fy-116}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">You</text>`;
+s.innerHTML=`<g style="paint-order:stroke;stroke-linejoin:round">${g}</g>`}
+function calc(){const dm=+$('dist').value,m=+$('mins').value,r=2/dm**2,dose=r*m/60;$('dVal').textContent=dm+' m';$('tVal').textContent=m+' min';$('rate').textContent=r.toFixed(r<1?2:1)+' mrem/h';$('dose').textContent=dose.toFixed(dose<.1?3:2)+' mrem';$('bg').textContent=`About ${Math.max(1,Math.round(dose/1.7*100))}% of one day of natural background.`;drawDist();if(dm>=2)mark(1)}
+$('dist').oninput=calc;$('mins').oninput=calc;const ro=new ResizeObserver(drawDist);ro.observe($('distFig'));
+
+const spill=[['Stop and keep people from walking through it',1],['Cover it with absorbent pads or paper towels while wearing gloves',1],['Call the posted radiation safety number',1],['Stay nearby to point responders to the spot',1],['Mop it up quickly before anyone sees',0],['Put the used towels in the regular trash',0],['Walk away and finish your route',0],['Move the patient yourself to another room',0]];
+let order=spill.map((_,i)=>i);{let sd=7;for(let i=order.length-1;i>0;i--){sd=sd*16807%2147483647;const j=sd%(i+1);[order[i],order[j]]=[order[j],order[i]]}}
+const sel=new Set();
+function renderSpill(chk){$('spill').innerHTML=order.map(i=>`<button class="card ${chk?(spill[i][1]?'right':(sel.has(i)?'wrong':'')):''}" aria-pressed="${sel.has(i)}" data-i="${i}">${spill[i][0]}</button>`).join('')}
+$('spill').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);renderSpill(false);$('spillFb').innerHTML=''};
+$('spillCheck').onclick=()=>{renderSpill(true);const miss=spill.filter((x,i)=>x[1]&&!sel.has(i)).length,extra=spill.filter((x,i)=>!x[1]&&sel.has(i)).length,ok=!miss&&!extra;$('spillFb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'All correct.':`${miss} missed, ${extra} that make it worse.`}</b> Green outlines are the right actions. You never clean up a radioactive spill yourself: contain it, keep people out, call, and wait.</div>`;if(ok)mark(2)};
+$('spillReset').onclick=()=>{sel.clear();renderSpill(false);$('spillFb').innerHTML=''};
+
+const roles={evs:{t:'Environmental services',s:[['Linen from a therapy room should be:','Held in the room until radiation safety surveys it',['Bagged and sent straight to the laundry','Washed in the room sink']],['Before wiping a hot lab bench you:','Clean only the areas nuclear medicine has marked as cleared',['Clean every surface you can reach','Skip the room entirely']]]},
+sec:{t:'Security',s:[['You find a damaged source container after hours. You:','Secure the area, do not touch it, and call radiation safety',['Carry it back to the lab','Photograph it and leave']],['An injured person is also contaminated. First:','Get them medical care; radiation rarely makes the scene unsafe',['Decontaminate them before any care','Wait for radiation safety before helping']]]},
+fac:{t:'Facilities',s:[['Before working on a drain line in a radioactive use lab you need:','A radiation safety work permit and a pre-work survey',['Nothing beyond your normal lockout','Only the lab manager\'s verbal okay']],['Drilling into a shielded wall requires:','Radiation safety approval first',['A masonry bit','Notice to the floor nurse']]]},
+rec:{t:'Receiving',s:[['A Yellow-III label means:','The package has a measurable dose rate outside, given by the transport index',['The package is empty','The package is not radioactive']],['A wet, crushed radioactive package should be:','Isolated, left unopened, and reported',['Opened to check the contents','Delivered as usual']]]}};
+let role=null;try{role=localStorage.getItem('aegis1role')}catch(e){}
+function shuf(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderRoles(){$('roles').innerHTML=Object.entries(roles).map(([k,v])=>`<button class="card" aria-pressed="${role===k}" data-k="${k}">${v.t}</button>`).join('');if(!role){$('roleBody').innerHTML='';return}
+$('roleBody').innerHTML=roles[role].s.map((q,i)=>{const opts=shuf([q[1],...q[2]],i+3);return `<div class="panel"><h3>Scenario ${i+1}</h3><p>${esc(q[0])}</p><div class="choices" data-q="${i}">${opts.map(o=>`<button data-c="${o===q[1]?1:0}">${esc(o)}</button>`).join('')}</div><div class="rfb"></div></div>`}).join('')}
+$('roles').onclick=e=>{const b=e.target.closest('.card');if(!b)return;role=b.dataset.k;try{localStorage.setItem('aegis1role',role)}catch(x){}renderRoles();renderQuiz()};
+const rgot=new Set();
+$('roleBody').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;const box=b.parentElement,ok=b.dataset.c==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite.'}</b> ${ok?'That is the safe call.':'Try another answer.'}</div>`;if(ok)rgot.add(role+box.dataset.q);if(rgot.has(role+'0')&&rgot.has(role+'1'))mark(3)};
+
+const core=[['You double your distance from a radioactive source. The dose rate becomes about:','One quarter',['One half','The same','Double']],
+['A door sign reads "Caution: Radiation Area." You should:','Enter only if your task is approved and you know the stay time',['Enter if the door is open','Never enter for any reason','Knock and go in']],
+['A patient treated with a radioactive drug vomits in the hallway. Your first action:','Cover it, keep people away, and call radiation safety',['Mop it up quickly','Ignore it','Move the patient']],
+['Which statement is true?','Contamination is radioactive material where it does not belong, such as on skin or linen',['Standing near a treated patient makes you radioactive','Gloves offer no protection','Radiation can be seen']],
+['Most ancillary staff do not wear radiation badges because:','Their expected dose is close to natural background',['Badges are too expensive','The law forbids it','Badges only measure x-ray']],
+['The three basic protective actions are:','Time, distance, shielding',['Gloves, gowns, masks','Report, record, review','Speed, lead, luck']],
+['Trash labeled with the radioactive symbol should be:','Left for radiation safety to survey and release',['Emptied with regular trash','Recycled','Burned']],
+['Average natural background dose in the U.S. is about:','620 mrem a year',['6 mrem a year','62 mrem a year','6,200 mrem a year']],
+['After hours, a radiation emergency is reported to:','The posted after-hours radiation safety number',['No one until morning','A coworker','The patient\'s family']],
+['A room posted for a therapy patient may be cleaned:','After the patient leaves and radiation safety releases it',['Any time','Only on weekends','Never']]];
+function qset(){return core.concat(role?roles[role].s.map(x=>[x[0],x[1],x[2]]):[])}
+function renderQuiz(){const qs=qset();$('quiz').innerHTML=qs.map((q,i)=>{const opts=shuf([q[1],...q[2]],i*7+11);return `<div class="q" id="q${i}"><b>${i+1}. ${esc(q[0])}</b><ol>${opts.map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${esc(o)}</label></li>`).join('')}</ol></div>`}).join('')+(role?'':'<p class="note">Choose your role in step 4 to add your two role questions.</p>');$('score').innerHTML='';$('retry').hidden=true}
+let passed=false,lastScore=0;try{passed=localStorage.getItem('aegis1pass')==='1';lastScore=+(localStorage.getItem('aegis1score')||0)}catch(e){}
+$('quiz').onsubmit=e=>e.preventDefault();
+$('grade').onclick=()=>{const qs=qset();let c=0;qs.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});const need=Math.ceil(qs.length*.75),p=c>=need&&qs.length===12;lastScore=c;$('score').innerHTML=`<div class="fb ${p?'good':'bad'}"><b>${c} of ${qs.length} correct.</b> ${p?'You passed. Go to step 6 for your certificate.':qs.length<12?'Pick your role in step 4, then retake with all 12 questions.':`You need ${need} to pass. Correct answers are outlined in green; review them and try again.`}</div>`;$('retry').hidden=p;if(p){passed=true;try{localStorage.setItem('aegis1pass','1');localStorage.setItem('aegis1score',c)}catch(x){}mark(4)}};
+$('retry').onclick=()=>{renderQuiz();window.scrollTo({top:$('s4').offsetTop-20})};
+
+function cert(){if(!passed){$('certArea').innerHTML='<div class="panel"><p style="margin:0">Pass the post-test in step 5 to unlock your certificate.</p></div>';return}
+AegisComplete({mount:'certArea',course:'Radiation Safety for Hospital Ancillary Staff',courseId:'AEGIS-C1',version:'1.0',score:lastScore,total:12,detail:role?roles[role].t+' module':'',note:'Your supervisor or the radiation safety officer signs your role competency check before this goes in your training record.',onDone:()=>mark(5)})}
+
+renderDoors();renderSpill(false);renderRoles();renderQuiz();calc();go(0);
+}
+</script>
+
+</body>
+</html>

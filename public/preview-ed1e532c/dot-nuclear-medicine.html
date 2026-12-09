@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5.2 -5.2 10.4 10.4%27%3E%3Ccircle r=%275%27 fill=%27%23ffd400%27/%3E%3Ccircle r=%271%27 fill=%27%238a1f7a%27/%3E%3C/svg%3E">
+</head>
+<body style="margin:0">
+<title>DOT Nuclear Medicine Returns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning sold as compliance training; must look like a paid product
+   IDEA the shipping dock: real DOT labels, boxes, markings and a survey reading decide every answer
+   PICTURE a returns cart of drawn packages in the hero; in the course, a live package that changes as the learner decides
+   COLOUR ink #15111a hero, warning yellow #ffd400, radiation magenta #8a1f7a, white body; green/red verdicts
+   TYPE Archivo condensed 800 for display, Archivo for text
+   LAYOUT dark hero: title left, cart picture right; body: sticky module rail left, module right; phone: rail scrolls sideways above the module */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#15111a,#f2eef4);--soft:light-dark(#5a5361,#b8afbd);--line:light-dark(#e3dde6,#38303f);--card:light-dark(#f8f6f9,#1c1821);--yel:#ffd400;--mag:light-dark(#8a1f7a,#e07ad0);--magd:#8a1f7a;--ok:light-dark(#1d7a44,#5fd393);--bad:light-dark(#b3261e,#ff8a80);--night:#15111a;--kraft:light-dark(#c9a46a,#9c7c4c);--kraftd:light-dark(#a88449,#7a5f37);--kraftl:light-dark(#dcbd88,#b8975f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--yel);color:#15111a;padding-block:10px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:17px}
+.logo svg{width:28px;height:28px;color:var(--magd)}
+.top small{font-weight:700;font-size:14px}
+.hero{background:var(--night);color:#f4f0f6;padding-block:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{display:inline-block;background:var(--yel);color:#15111a;font-weight:800;font-size:14px;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+h1{font-weight:800;font-stretch:72%;font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-.01em;margin:0 0 16px}
+.hero p{font-size:18px;color:#d9d1de;max-width:46ch;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid #3a3242;padding-top:14px}
+.facts b{display:block;font-size:24px;font-weight:800;font-stretch:80%;color:var(--yel)}
+.facts span{font-size:14px;color:#b9b0bf}
+.scene{position:relative;aspect-ratio:5/3.4;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.body .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:clamp(24px,3vw,44px)}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rail button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font:600 15px Archivo,sans-serif;color:var(--ink);background:none;border:0;border-radius:8px;padding:10px;cursor:pointer;min-height:44px}
+.rail button:hover{background:var(--card)}
+.rail button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.rail i{width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.rail .done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.rail small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.meter{margin-top:16px;font-size:14px;color:var(--soft)}
+.track{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--mag);width:0;transition:width .4s}
+h2{font-weight:800;font-stretch:78%;font-size:clamp(30px,3.6vw,44px);line-height:1.02;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--soft)}
+.cite{font-size:14px;color:var(--soft)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.pkgview{height:300px;position:relative}
+.pkgview svg{position:absolute;inset:0;width:100%;height:100%}
+.verdict{border-radius:10px;padding:14px 16px;margin-top:12px;border-left:6px solid var(--line);background:var(--bg)}
+.verdict b{display:block;font-size:22px;font-weight:800;font-stretch:80%}
+.verdict.ok{border-color:var(--ok)}.verdict.ok b{color:var(--ok)}
+.verdict.bad{border-color:var(--bad)}.verdict.bad b{color:var(--bad)}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+select,input[type=number],input[type=text]{font:16px Archivo,sans-serif;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.btn,.opt{font:700 15px Archivo,sans-serif;min-height:44px;padding:10px 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--mag);border-color:var(--mag);color:var(--bg)}
+.btn:hover,.opt:hover{border-color:var(--mag)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--magd);margin-top:1px;flex:none}
+.math{font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-top:12px}
+.math b{white-space:nowrap}
+.labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.lblbtn{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;aspect-ratio:1}
+.lblbtn svg{width:100%;height:100%}
+.lblbtn.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.lblbtn.wrong{border-color:var(--bad)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;border-left:5px solid}
+.fb.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent)}
+.fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font:600 15px Archivo,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}
+.step i{width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800}
+.step.done{border-color:var(--ok)}.step.done i{background:var(--ok);color:#fff}
+.step:disabled{cursor:default}
+.case{border-top:1px solid var(--line);padding-block:16px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.q{border-top:1px solid var(--line);padding-block:14px}
+.q ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.q li label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.q li input{margin-top:4px;width:18px;height:18px;accent-color:var(--magd)}
+.q.miss li label.c,.q.ok li label.c{border-color:var(--ok);border-width:2px}
+.rec{border:2px solid var(--ink);border-radius:6px;padding:clamp(16px,3vw,28px);background:var(--bg)}
+.rec h3{font-stretch:80%;font-size:22px;font-weight:800}
+.rec dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:12px 0}
+.rec dt{color:var(--soft)}.rec dd{margin:0;font-weight:600}
+.sig{border-top:1px solid var(--ink);margin-top:28px;padding-top:6px;font-size:14px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.body .wrap{grid-template-columns:minmax(0,1fr)}.rail{position:static}.rail ol{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory;padding-bottom:4px}.rail li{flex:none;scroll-snap-align:start}.rail small{display:none}.lab{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.labels{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tre" viewBox="-5.2 -5.2 10.4 10.4"><circle r="1" fill="currentColor"/><path class="bl" fill="currentColor"/></symbol></svg>
+
+<div class="top g"><div class="wrap"><a class="logo" href="index.html" style="color:inherit;text-decoration:none"><svg><use href="#tre"/></svg>Aegis Health Physics</a><small>DOT hazmat training · 49 CFR 172.704</small></div></div>
+
+<header class="hero g"><div class="wrap">
+  <div>
+    <span class="kick">Class 7 · Nuclear medicine</span>
+    <h1>Returns and excepted packages, done right the first time</h1>
+    <p>For technologists and staff who send back lead pigs, empty packaging and small-activity packages. Every answer here is decided the way it is on the dock: by the label, the activity and the survey meter.</p>
+    <div class="facts"><div><b>60 min</b><span>self-paced, 6 modules</span></div><div><b>Every 3 yr</b><span>recurrent training required</span></div><div><b>Record</b><span>ready for employer certification</span></div></div>
+  </div>
+  <div class="scene"><svg id="hero" viewBox="0 0 600 410" role="img" aria-label="A returns cart carrying an excepted package, an empty-labeled box and a Yellow-II package"></svg></div>
+</div></header>
+
+<div class="body g"><div class="wrap">
+  <nav class="rail" aria-label="Modules"><ol id="rail"></ol><div class="meter"><span id="pct">0% complete</span><div class="track"><i id="bar"></i></div></div></nav>
+  <main id="main">
+
+  <section id="m0">
+    <h2>Find the Class 7 package</h2>
+    <p class="lede">General awareness starts with recognition. Four packages are on the dock. Tap the one that is radioactive.</p>
+    <div class="labels" id="pick"></div>
+    <div id="pickFb"></div>
+    <p class="cite" style="margin-top:14px">Class 7 labels: 49 CFR 172.436–172.440. In nuclear medicine you will mostly see White-I and Yellow-II on incoming Type A packages, and no label at all on excepted packages.</p>
+  </section>
+
+  <section id="m1" hidden>
+    <h2>Is it an excepted package?</h2>
+    <p class="lede">A package can ship as excepted (UN2910) only if all three tests pass. Set the contents and the survey results; the package and verdict update as you go.</p>
+    <div class="lab">
+      <div class="bench">
+        <label class="f" for="nuc">Radionuclide</label><select id="nuc"></select>
+        <label class="f">Physical form</label><div class="seg" id="form"><button data-v="liquid" aria-pressed="true">Liquid</button><button data-v="solid" aria-pressed="false">Solid</button></div>
+        <label class="f" for="act">Activity in the package (mCi)</label><input id="act" type="number" min="0" step="0.1" value="5">
+        <label class="f" for="surf">Highest surface reading (mrem/h)</label><input id="surf" type="number" min="0" step="0.05" value="0.3">
+        <label class="check"><input type="checkbox" id="wipe" checked>Wipe test below 4 Bq/cm² beta-gamma (240 dpm/cm²), 49 CFR 173.443</label>
+        <div class="math" id="math"></div>
+      </div>
+      <div class="bench"><div class="pkgview"><svg id="pkg" viewBox="0 0 400 300" role="img" aria-label="Package preview"></svg></div><div id="verdict"></div></div>
+    </div>
+    <p class="cite" style="margin-top:12px">Limits: 49 CFR 173.421 and Table 4 of 173.425 (liquids 10⁻⁴ A₂, solids 10⁻³ A₂ for limited quantity packages). A₂ values from 173.435 (checked December 2026); Mo-99 uses the 0.74 TBq domestic value in footnote (i).</p>
+  </section>
+
+  <section id="m2" hidden>
+    <h2>Send back an empty pig</h2>
+    <p class="lede">The unit-dose pig and its box go back to the radiopharmacy as empty packaging, UN2908. Do the steps in the order you would at the bench.</p>
+    <div class="lab">
+      <div class="steps" id="steps"></div>
+      <div class="bench"><div class="pkgview"><svg id="pig" viewBox="0 0 400 300" role="img" aria-label="Empty package return preview"></svg></div><div id="pigFb"></div></div>
+    </div>
+    <p class="cite" style="margin-top:12px">49 CFR 173.428: unimpaired and closed, internal contamination no more than 100 times the 173.443(a) limits, old labels removed or covered, EMPTY label applied, prepared per 173.422 with the UN number marked.</p>
+  </section>
+
+  <section id="m3" hidden>
+    <h2>Safety and security on the dock</h2>
+    <p class="lede">The safety and security awareness parts of 172.704. Choose what you would do.</p>
+    <div id="cases"></div>
+  </section>
+
+  <section id="m4" hidden>
+    <h2>Test</h2>
+    <p class="lede">Twelve questions. DOT requires that you are tested; your employer certifies you only for duties you can perform.</p>
+    <form id="quiz"></form>
+    <div class="seg" style="margin-top:12px"><button class="btn main" id="grade" type="button">Submit answers</button><button class="btn" id="retry" type="button" hidden>Try again</button></div>
+    <div id="score"></div>
+  </section>
+
+  <section id="m5" hidden>
+    <h2>Your training record</h2>
+    <p class="lede">49 CFR 172.704(d) lists what your employer must keep. Pass the test, enter your details, and you get the record to print and give to your employer to certify. Aegis keeps a copy of your completion.</p>
+    <div id="recArea" style="margin-top:18px"></div>
+  </section>
+
+  </main>
+</div></div>
+
+<footer class="g"><div class="wrap"><p style="margin:0"><b>Aegis Health Physics</b> · Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT) · info@aegishealthphysics.com</p><p class="note" style="margin:0">Version 1.0, December 2026. Covers excepted and empty Class 7 packages; Type A shippers also need the Class 7 shipper course.</p></div></footer>
+
+<script src="aegis-config.js"></script>
+<script src="aegis-cert.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let bd='';for(const a of [90,210,330]){const r=x=>x*Math.PI/180,a1=r(a-30),a2=r(a+30),i=1.5,o=5;bd+=`M${i*Math.cos(a1)} ${i*Math.sin(a1)}L${o*Math.cos(a1)} ${o*Math.sin(a1)}A${o} ${o} 0 0 1 ${o*Math.cos(a2)} ${o*Math.sin(a2)}L${i*Math.cos(a2)} ${i*Math.sin(a2)}A${i} ${i} 0 0 0 ${i*Math.cos(a1)} ${i*Math.sin(a1)}Z`}
+document.querySelector('#tre .bl').setAttribute('d',bd);
+
+/* drawn DOT labels, viewBox -50 -50 100 100 */
+const D='0,-48 48,0 0,48 -48,0',Di='0,-43.5 43.5,0 0,43.5 -43.5,0';
+function radLabel(cat,c,a,ti){const y=cat!=='I',bars=cat==='I'?1:cat==='II'?2:3;let s=`<polygon points="${D}" fill="#fff" stroke="#15111a" stroke-width="1.2"/>`;
+ if(y)s+=`<polygon points="0,-48 48,0 -48,0" fill="#ffd400"/>`;
+ s+=`<polygon points="${Di}" fill="none" stroke="#15111a" stroke-width=".8"/><g transform="translate(0,-19) scale(2.6)" color="#15111a"><use href="#tre" x="-5.2" y="-5.2" width="10.4" height="10.4"/></g>`;
+ s+=`<text x="0" y="7" font-size="7.2" font-weight="900" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">RADIOACTIVE</text>`;
+ s+=`<text x="-21" y="14" font-size="3.6" fill="#15111a" font-family="Archivo,Arial,sans-serif">CONTENTS ${esc(c||'')}</text><text x="-21" y="19.5" font-size="3.6" fill="#15111a" font-family="Archivo,Arial,sans-serif">ACTIVITY ${esc(a||'')}</text>`;
+ const bw=3.4,gap=2.2,tw=bars*bw+(bars-1)*gap,x0=(y?-10:0)-tw/2;for(let k=0;k<bars;k++)s+=`<rect x="${x0+k*(bw+gap)}" y="23" width="${bw}" height="11" fill="#d3122b"/>`;
+ if(y)s+=`<rect x="4" y="22.5" width="15" height="12" fill="#fff" stroke="#15111a" stroke-width=".7"/><text x="11.5" y="27" font-size="3" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">TI</text><text x="11.5" y="32.8" font-size="5" font-weight="800" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">${esc(ti??'')}</text>`;
+ s+=`<text x="0" y="43" font-size="6" font-weight="800" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">7</text>`;return s}
+function otherLabel(top,bot,txt,num,ink,ty){return `<polygon points="${D}" fill="${bot}" stroke="#15111a" stroke-width="1.2"/><polygon points="0,-48 48,0 -48,0" fill="${top}"/><polygon points="${Di}" fill="none" stroke="${ink}" stroke-width=".8"/><text x="0" y="${ty??4}" font-size="6.4" font-weight="900" text-anchor="middle" fill="${ink}" font-family="Archivo,Arial,sans-serif">${txt}</text><text x="0" y="40" font-size="8" font-weight="800" text-anchor="middle" fill="${ink}" font-family="Archivo,Arial,sans-serif">${num}</text>`}
+const emptyLabel=`<polygon points="${D}" fill="#fff" stroke="#15111a" stroke-width="1.2"/><polygon points="${Di}" fill="none" stroke="#15111a" stroke-width=".8"/><text x="0" y="6" font-size="15" font-weight="900" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">EMPTY</text>`;
+const lbl=(inner,x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="-50 -50 100 100">${inner}</svg>`;
+function box(x,y,w,h,d,inner){return `<g><polygon points="${x},${y} ${x+d},${y-d*.6} ${x+w+d},${y-d*.6} ${x+w},${y}" fill="var(--kraftl)"/><polygon points="${x+w},${y} ${x+w+d},${y-d*.6} ${x+w+d},${y+h-d*.6} ${x+w},${y+h}" fill="var(--kraftd)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--kraft)"/><line x1="${x}" x2="${x+w}" y1="${y+h*.12}" y2="${y+h*.12}" stroke="var(--kraftd)" stroke-width="3" opacity=".5"/>${inner||''}</g>`}
+const mark=(x,y,t,s)=>`<text x="${x}" y="${y}" font-size="${s||16}" font-weight="800" font-family="Archivo,Arial,sans-serif" fill="#15111a" text-anchor="middle">${t}</text>`;
+
+/* hero scene */
+{const h=$('hero');let s=`<rect x="0" y="360" width="600" height="50" fill="#221c28"/><line x1="0" x2="600" y1="360" y2="360" stroke="#3a3242" stroke-width="2"/>`;
+for(let i=0;i<12;i++)s+=`<rect x="${i*52}" y="372" width="34" height="6" fill="#ffd400" opacity=".9" transform="skewX(-30)"/>`;
+s+=`<rect x="70" y="340" width="420" height="14" rx="4" fill="#6b6472"/><rect x="470" y="140" width="12" height="210" rx="5" fill="#6b6472"/><rect x="470" y="130" width="60" height="12" rx="5" fill="#6b6472"/>`;
+s+=[110,440].map(cx=>`<circle cx="${cx}" cy="366" r="20" fill="#0c0a0f" stroke="#6b6472" stroke-width="5"/><circle cx="${cx}" cy="366" r="5" fill="#6b6472"/>`).join('');
+s+=box(80,232,150,108,30,lbl(radLabel('II','Tc-99m','37 GBq','0.4'),105,240,96)+mark(155,328,'UN2915',13));
+s+=box(250,262,120,78,24,mark(310,296,'UN2910',17)+`<text x="310" y="318" font-size="11" font-family="Archivo,Arial,sans-serif" fill="#15111a" text-anchor="middle">Radioactive inside</text>`);
+s+=box(110,148,110,84,22,lbl(emptyLabel,126,152,74)+mark(194,224,'UN2908',11));
+s+=`<g><rect x="300" y="196" width="56" height="66" rx="8" fill="#8d8a93"/><ellipse cx="328" cy="196" rx="28" ry="9" fill="#b3b0b8"/><rect x="318" y="180" width="20" height="16" rx="4" fill="#6b6472"/><rect x="306" y="214" width="44" height="6" fill="#ffd400"/></g>`;
+s+=`<g transform="translate(400,250)"><rect x="0" y="0" width="58" height="84" rx="8" fill="#ffd400"/><rect x="8" y="10" width="42" height="26" rx="3" fill="#15111a"/><text x="29" y="28" font-size="13" font-weight="800" text-anchor="middle" fill="#7CFFB2" font-family="Archivo,Arial,sans-serif">0.3</text><text x="29" y="52" font-size="9" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif" font-weight="700">mrem/h</text><rect x="22" y="84" width="14" height="22" fill="#6b6472"/><circle cx="29" cy="112" r="10" fill="#6b6472"/></g>`;
+h.innerHTML=s}
+
+const mods=[['Recognize Class 7','5 min'],['Excepted or not','15 min'],['Empty pig return','10 min'],['Safety and security','10 min'],['Test','15 min'],['Training record','5 min']];
+const done=new Set();try{JSON.parse(localStorage.getItem('aegisDotNm')||'[]').forEach(x=>done.add(x))}catch(e){}
+let cur=0;
+function mark1(i){done.add(i);try{localStorage.setItem('aegisDotNm',JSON.stringify([...done]))}catch(e){}rail()}
+function rail(){$('rail').innerHTML=mods.map((m,i)=>`<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}"><i>${done.has(i)?'✓':i+1}</i><span>${m[0]}<small>${m[1]}</small></span></button></li>`).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
+function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();if(i===5)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
+$('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true)};
+
+/* module 1 */
+const picks=[[otherLabel('#d3122b','#d3122b','FLAMMABLE','3','#fff'),0,'Class 3, flammable liquid: red label.'],[radLabel('I','I-131','185 MBq'),1,'Class 7: the trefoil and the word RADIOACTIVE, with one, two or three red bars.'],[otherLabel('#fff','#15111a','CORROSIVE','8','#15111a',-6).replace(/(<text x="0" y="40"[^>]*fill=")#15111a/,'$1#fff'),0,'Class 8, corrosive: white top, black bottom.'],[otherLabel('#fff','#fff','INFECTIOUS','6','#15111a'),0,'Division 6.2, infectious substance: white label.']];
+$('pick').innerHTML=picks.map((p,i)=>`<button class="lblbtn" data-i="${i}" aria-label="Package label ${i+1}"><svg viewBox="-50 -50 100 100">${p[0]}</svg></button>`).join('');
+$('pick').onclick=e=>{const b=e.target.closest('.lblbtn');if(!b)return;const p=picks[+b.dataset.i];[...$('pick').children].forEach(x=>x.classList.remove('wrong'));b.classList.add(p[1]?'right':'wrong');$('pickFb').innerHTML=`<div class="fb ${p[1]?'good':'bad'}"><b>${p[1]?'Correct.':'Not this one.'}</b> ${p[2]}${p[1]?' Note what it does not tell you: an excepted package carries no label at all, only the UN number and RADIOACTIVE on the inner packaging.':''}</div>`;if(p[1])mark1(0)};
+
+/* module 2: excepted calculator */
+const NUC=[['Tc-99m',10,4],['I-131',3,0.7],['I-123',6,3],['F-18',1,0.6],['Mo-99 (domestic)',1,0.74],['Lu-177',30,0.7],['Ga-68',0.5,0.5],['Tl-201',10,4],['In-111',3,3]];
+$('nuc').innerHTML=NUC.map((n,i)=>`<option value="${i}">${n[0]}  (A₂ ${n[2]} TBq)</option>`).join('');
+let form='liquid';
+$('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;form=b.dataset.v;[...$('form').children].forEach(x=>x.setAttribute('aria-pressed',x===b));calc()};
+const fmtCi=v=>v>=100?v.toFixed(0):v>=10?v.toFixed(1):v>=1?v.toFixed(2):v.toFixed(3);
+function calc(){const n=NUC[+$('nuc').value],f=form==='liquid'?1e-4:1e-3,limTBq=f*n[2],limmCi=limTBq/3.7e-5,act=Math.max(0,+$('act').value||0),surf=Math.max(0,+$('surf').value||0),wipe=$('wipe').checked;
+ const okA=act<=limmCi,okS=surf<=0.5,ok=okA&&okS&&wipe;
+ $('math').innerHTML=`Limit for ${form} ${esc(n[0])} = ${form==='liquid'?'10⁻⁴':'10⁻³'} × ${n[2]} TBq = <b>${(limTBq*1000).toPrecision(3)} GBq (${fmtCi(limmCi)} mCi)</b>. Your package: <b>${act} mCi</b>, ${okA?'within':'over'} the limit.`;
+ const why=[];if(!okA)why.push(`activity is ${(act/limmCi).toFixed(1)} times the limited quantity limit`);if(!okS)why.push(`surface reading ${surf} mrem/h is above 0.5 mrem/h`);if(!wipe)why.push('removable contamination is not confirmed below the 173.443 limit');
+ $('verdict').innerHTML=ok?`<div class="verdict ok"><b>Excepted package, UN2910</b>Mark the outside UN2910 and the inner packaging Radioactive. No labels and, for ground transport of material that is not a hazardous substance or waste, no shipping papers.</div>`:`<div class="verdict bad"><b>Not excepted</b>Because ${why.join('; ')}. ${!wipe?'Decontaminate and wipe again before anything else.':'Ship it as a Type A package with labels and shipping papers, or let it decay and survey again.'}</div>`;
+ let s=`<rect x="0" y="262" width="400" height="38" fill="var(--line)" opacity=".5"/>`;
+ s+=box(70,108,210,154,46,ok?mark(175,206,'UN2910',30)+mark(175,236,'Radioactive (inner)',13):lbl(radLabel(surf<=0.5?'I':surf<=50?'II':'III',n[0],(act*37).toFixed(0)+' MBq',surf<=0.5?'':'?'),100,120,110)+mark(250,248,'UN2915',15));
+ s+=`<g transform="translate(320,120)"><circle r="34" fill="${ok?'var(--ok)':'var(--bad)'}"/><text y="10" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" font-family="Archivo,Arial,sans-serif">${ok?'✓':'!'}</text></g>`;
+ $('pkg').innerHTML=s;return ok}
+const touched=new Set();['nuc','act','surf','wipe'].forEach(id=>$(id).addEventListener('input',()=>{touched.add(id);const ok=calc();if(touched.size>=2&&ok)mark1(1)}));
+
+/* module 3: empty pig */
+const ST=[['Survey the inside of the pig and box; contamination within 100 times the 173.443(a) limits','survey'],['Close the pig and box securely; packaging undamaged','close'],['Remove or cover every old Radioactive label','cover'],['Apply the EMPTY label','empty'],['Mark the outside UN2908','un']];
+let order=[3,0,4,2,1],k=0;
+function pig(){let s=`<rect x="0" y="262" width="400" height="38" fill="var(--line)" opacity=".5"/>`;
+ const covered=k>2,emp=k>3,un=k>4,closed=k>1;
+ s+=box(60,110,220,152,44,(covered?`<rect x="90" y="124" width="104" height="104" fill="#e9e3d6" stroke="#bfb49c"/><text x="142" y="182" font-size="12" text-anchor="middle" fill="#7a6f5c" font-family="Archivo,Arial,sans-serif">label covered</text>`:lbl(radLabel('II','Tc-99m','—','—'),88,120,110))+(emp?lbl(emptyLabel,96,128,96):'')+(un?mark(232,250,'UN2908',20):''));
+ if(!closed)s+=`<polygon points="104,110 148,84 210,84 166,110" fill="var(--kraftl)" stroke="var(--kraftd)" transform="rotate(-18 104 110)"/>`;
+ s+=`<g transform="translate(320,170)"><rect x="-26" y="0" width="52" height="70" rx="8" fill="#8d8a93"/><ellipse cx="0" cy="0" rx="26" ry="8" fill="#b3b0b8"/>${k>0?'<text x="0" y="40" font-size="11" text-anchor="middle" fill="#fff" font-family="Archivo,Arial,sans-serif" font-weight="700">surveyed</text>':''}</g>`;
+ $('pig').innerHTML=s}
+function steps(){$('steps').innerHTML=order.map(i=>{const d=i<k;return `<button class="step ${d?'done':''}" data-i="${i}" ${d?'disabled':''}><i>${d?i+1:'·'}</i><span>${ST[i][0]}</span></button>`}).join('')}
+$('steps').onclick=e=>{const b=e.target.closest('.step');if(!b||b.disabled)return;const i=+b.dataset.i;if(i===k){k++;$('pigFb').innerHTML=k===5?`<div class="fb good"><b>Ready to return.</b> Survey first because a pig that fails the contamination check is not empty packaging. Labels covered before the EMPTY label so the package never shows both. Keep the 173.422 incident and training rules in mind: they still apply.</div>`:'';if(k===5)mark1(2)}else{$('pigFb').innerHTML=`<div class="fb bad"><b>Not yet.</b> ${k===0?'Start by proving it is empty: survey and wipe.':'Something has to happen before that step.'}</div>`}steps();pig()};
+
+/* module 4: cases */
+const CASES=[['A box arrives at the hot lab dock crushed and wet at one corner.',['Isolate it, do not open it, keep people back, and call radiation safety; damage and leakage may be reportable under 49 CFR 171.15 and 171.16',1],['Open it to see whether the vial broke',0],['Accept it and log the damage later',0]],
+['A driver you have never seen asks to pick up the returns cart, but his name is not on the courier schedule.',['Do not release the packages; verify with the courier company and tell your supervisor',1],['Release them, since returns are low risk',0],['Ask him to sign the log and let him take them',0]],
+['A pig in the returns bin reads 2 mrem/h on contact.',['Pull it from the return: it is not empty; decay it or ship it with the right classification',1],['Ship it as UN2908 anyway; pigs are always empty packaging',0],['Wrap it in more tape',0]]];
+$('cases').innerHTML=CASES.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${c.slice(1).sort((a,b)=>((a[0].length*7+i)%5)-((b[0].length*7+i)%5)).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
+const cg=new Set();
+$('cases').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not the safe call; try again.'}</b></div>`;if(ok)cg.add(box.dataset.c);if(cg.size===3)mark1(3)};
+
+/* module 5: test */
+const Q=[['The highest surface radiation level allowed on an excepted package is:','0.5 mrem/h',['5 mrem/h','50 mrem/h','2 mrem/h']],
+['An excepted package of limited quantity Class 7 material is marked:','UN2910',['UN2915','UN2908','UN3332']],
+['Empty Class 7 packaging being returned is marked:','UN2908',['UN2910','UN2911','No UN number is needed']],
+['Internal contamination in empty packaging may not exceed:','100 times the 173.443(a) limits',['The 173.443(a) limits exactly','10 times the 173.443(a) limits','There is no limit once it is empty']],
+['Before an empty package is returned, its old Radioactive labels must be:','Removed or covered, with an EMPTY label applied',['Left on so the receiver knows the history','Crossed out with one line','Moved to the bottom of the box']],
+['The word Radioactive on an excepted package must appear:','On the inner packaging, or on the packaging if there is no inner packaging',['On a Yellow-II label','Only on the shipping paper','Nowhere; excepted means no markings']],
+['The limited quantity limit for a liquid is:','10⁻⁴ times A₂',['10⁻³ times A₂','A₂','10⁻² times A₁']],
+['For liquid Tc-99m (A₂ = 4 TBq), the excepted package limit is about:','0.4 GBq (10.8 mCi)',['4 GBq (108 mCi)','40 MBq (1.08 mCi)','4 TBq (108 Ci)']],
+['Who certifies that you have been trained and tested?','Your hazmat employer',['The trainer','The U.S. DOT','The NRC']],
+['Hazmat recurrent training is required at least every:','3 years',['1 year','2 years','5 years']],
+['A new employee may prepare shipments before training if:','Directly supervised by a trained employee, and trained within 90 days',['They have read the package insert','The RSO is on site that day','Never; no exceptions']],
+['Which rules still apply to an excepted package?','Training, incident reporting and the UN number marking',['None; excepted means fully exempt','Labels and shipping papers','Placards on the vehicle']]];
+function seed(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
+function quiz(){$('quiz').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b><ol>${seed([q[1],...q[2]],i*7+11).map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${o}</label></li>`).join('')}</ol></div>`).join('');$('score').innerHTML='';$('retry').hidden=true}
+let score=0,passed=false;try{score=+(localStorage.getItem('aegisDotNmScore')||0);passed=score>=9}catch(e){}
+$('grade').onclick=()=>{let c=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=9;try{localStorage.setItem('aegisDotNmScore',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of 12 correct.</b> ${passed?'Passed. Go to the training record.':'Below the 9 needed. Correct answers are outlined; review and try again.'}</div>`;$('retry').hidden=passed;if(passed)mark1(4)};
+$('retry').onclick=quiz;
+
+/* record */
+const COURSE='DOT Hazmat Training: Nuclear Medicine Returns and Excepted Packages, version 1.0 (December 2026). General awareness, function-specific (49 CFR 173.421, 173.422, 173.425, 173.428), safety and security awareness.';
+function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass the test first.</b> The training record is issued after a passing score.</div>';return}
+AegisComplete({mount:'recArea',course:'DOT Hazmat Training: Nuclear Medicine Returns and Excepted Packages',courseId:'AEGIS-DOT-NM',version:'1.0',score,total:12,dot:true,materials:COURSE,functions:['Prepares and returns excepted and empty packages','Receives Class 7 packages','Supervises shipping staff'],onDone:()=>mark1(5)})}
+
+rail();calc();steps();pig();quiz();go(0);
+}
+</script>
+
+</body>
+</html>

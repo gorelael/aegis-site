@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5.2 -5.2 10.4 10.4%27%3E%3Ccircle r=%275%27 fill=%27%23ffd400%27/%3E%3Ccircle r=%271%27 fill=%27%238a1f7a%27/%3E%3C/svg%3E">
+</head>
+<body style="margin:0">
+<title>Aegis RSO Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a training provider's catalog shown to hospital buyers
+   IDEA a radiation warning sign: yellow field, magenta trefoil, signage lettering
+   PICTURE the two live courses as large posted-sign cards, each opening its interactive module
+   COLOUR white ground, sign yellow #ffd400 bands, radiation magenta #8a1f7a, ink
+   TYPE Archivo 900 + Archivo
+   LAYOUT yellow title band with promise and contact; two course cards side by side; pipeline list; why-Aegis strip; footer. Phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141016);--ink:light-dark(#17121a,#f3eef5);--soft:light-dark(#5b5360,#b9aebf);--line:light-dark(#e4dde6,#3a3140);--yel:#ffd400;--mag:light-dark(#8a1f7a,#e07ad0);--magd:#8a1f7a;--card:light-dark(#faf7fb,#1d1720)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--yel);color:#17121a;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,48px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;margin-bottom:22px}
+.logo svg,.big-tre{color:var(--magd)}
+.logo svg{width:32px;height:32px}
+.big-tre{width:clamp(110px,14vw,170px);height:clamp(110px,14vw,170px)}
+h1{font-weight:900;font-size:clamp(34px,5vw,56px);line-height:1.03;letter-spacing:-.02em;margin:0 0 12px;max-width:16ch}
+h2{font-weight:900;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+h3{font-size:22px;font-weight:900;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:66ch}
+.hero p{font-size:18px}
+.mail{font-weight:800;color:#17121a}
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.course{border:3px solid var(--ink);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.plate{background:var(--yel);color:#17121a;padding:16px 18px;border-bottom:3px solid var(--ink);display:flex;gap:14px;align-items:center}
+.plate svg{width:44px;height:44px;flex:none;color:var(--magd)}
+.plate b{font-weight:900;font-size:14px;display:block}
+.plate span{font-size:14px;font-weight:600}
+.body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:8px 0 12px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;font-weight:600}
+ul{margin:0 0 12px;padding-left:20px}li{margin:3px 0}
+.cta{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:800;text-decoration:none;border:2px solid var(--mag);background:var(--mag);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--mag)}
+.btn:hover{filter:brightness(1.1)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:color-mix(in srgb,var(--mag) 14%,transparent);color:var(--mag);margin-right:6px}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pipe div{border-top:3px solid var(--mag);padding-top:12px}
+.pipe h3{font-size:18px}
+.why{background:var(--card);border-block:1px solid var(--line)}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:20px}
+.points b{display:block;font-size:17px;margin-bottom:4px}
+.note{font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+@media(max-width:860px){.courses{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap{grid-template-columns:minmax(0,1fr)}.big-tre{display:none}}
+@media(max-width:480px){.points{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tre" viewBox="-5.2 -5.2 10.4 10.4"><circle r="1" fill="currentColor"/><path id="blades" fill="currentColor"/></symbol></svg>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <div class="logo"><svg><use href="#tre"/></svg>Aegis Health Physics</div>
+    <h1>Radiation safety training that people actually finish</h1>
+    <p>Interactive, role-based courses built by a medical health physicist and practicing radiation safety officer, kept current as the 2026 NRC rule changes take effect, and designed to stand up to an inspector's review of your training records.</p>
+    <p>Facility licensing and group pricing: <a class="mail" href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></p>
+  </div>
+  <svg class="big-tre" aria-hidden="true"><use href="#tre"/></svg>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>Available now</h2>
+  <div class="courses">
+    <article class="course">
+      <div class="plate"><svg><use href="#tre"/></svg><div><b>COURSE 1 · ANCILLARY STAFF</b><span>Meets 10 CFR 19.12 worker instruction</span></div></div>
+      <div class="body">
+        <h3>Radiation Safety for Hospital Ancillary Staff</h3>
+        <p>EVS, security, facilities and receiving staff learn the signs, the doors they can and cannot open, and what to do when something spills.</p>
+        <dl><dt>Audience</dt><dd>Environmental services, security, facilities, receiving</dd><dt>Length</dt><dd>45 minutes: 30-minute core plus a 15-minute role module</dd><dt>Format</dt><dd>Self-paced online or live in-service</dd><dt>Proof</dt><dd>Scored post-test, role competency checklist, certificate</dd></dl>
+        <ul><li>Corridor walk: decide at each posted door</li><li>Distance and time dose explorer</li><li>Spill response sort and role scenarios</li></ul>
+        <div class="cta"><a class="btn" href="ancillary-staff.html">Start the course</a><a class="btn alt" href="mailto:info@aegishealthphysics.com?subject=Course%201%20facility%20license">License for my facility</a></div>
+      </div>
+    </article>
+    <article class="course">
+      <div class="plate"><svg><use href="#tre"/></svg><div><b>COURSE 2 · THERAPY TEAMS</b><span>Built on recent NRC medical event reports</span></div></div>
+      <div class="body">
+        <h3>Safe Radiopharmaceutical Therapy</h3>
+        <p>Technologists and nurses practice the checks that prevent the errors behind recent Lu-177 and I-131 medical events.</p>
+        <dl><dt>Audience</dt><dd>Nuclear medicine technologists, oncology and infusion nurses</dd><dt>Length</dt><dd>90 minutes plus post-test</dd><dt>Format</dt><dd>Self-paced online, live, or live-virtual</dd><dt>Proof</dt><dd>Scored post-test and certificate</dd></dl>
+        <ul><li>Spot the error: directive, dose label, wristband</li><li>Timed infusion leak scenario</li><li>ED visits, blood draws and death after therapy</li></ul>
+        <div class="cta"><a class="btn" href="rpt-safety.html">Start the course</a><a class="btn alt" href="mailto:info@aegishealthphysics.com?subject=Course%202%20team%20enrollment">Enroll my team</a></div>
+      </div>
+    </article>
+    <article class="course">
+      <div class="plate"><svg><use href="#tre"/></svg><div><b>DOT · NUCLEAR MEDICINE</b><span>Meets 49 CFR 172.704 for returns and excepted packages</span></div></div>
+      <div class="body">
+        <h3>DOT Shipping for Nuclear Medicine Returns</h3>
+        <p>Built around the shipments nuclear medicine actually makes: lead pig and generator returns, empty packaging, and small excepted packages.</p>
+        <dl><dt>Audience</dt><dd>Technologists, hot lab and receiving staff</dd><dt>Length</dt><dd>60 minutes, 6 modules</dd><dt>Format</dt><dd>Self-paced online, works on a phone</dd><dt>Proof</dt><dd>Scored test and a DOT training record ready for the employer to sign</dd></dl>
+        <ul><li>Excepted-package calculator with a live package</li><li>Step-by-step empty pig return</li><li>Dock safety and security scenarios</li></ul>
+        <div class="cta"><a class="btn" href="dot-nuclear-medicine.html">Start the course</a><a class="btn alt" href="mailto:info@aegishealthphysics.com?subject=DOT%20nuclear%20medicine%20course">Enroll my team</a></div>
+      </div>
+    </article>
+    <article class="course">
+      <div class="plate"><svg><use href="#tre"/></svg><div><b>DOT · CLASS 7 SHIPPER</b><span>Meets 49 CFR 172.704 · highway, rail, air, vessel</span></div></div>
+      <div class="body">
+        <h3>DOT Class 7 Shipper Training</h3>
+        <p>For RSOs, research labs and anyone who signs as shipper, at broad scope and other licensees.</p>
+        <dl><dt>Audience</dt><dd>RSOs, lab staff, shippers and receivers</dd><dt>Length</dt><dd>110 minutes, 8 modules</dd><dt>Format</dt><dd>Self-paced online, works on a phone</dd><dt>Proof</dt><dd>Scored test and a DOT training record ready for the employer to sign</dd></dl>
+        <ul><li>A₁/A₂ classification and transport index with a live label</li><li>Find the errors on a shipping paper</li><li>Load checker for truck, rail, aircraft and vessel</li></ul>
+        <div class="cta"><a class="btn" href="dot-class7-shipper.html">Start the course</a><a class="btn alt" href="mailto:info@aegishealthphysics.com?subject=DOT%20Class%207%20shipper%20course">Enroll my team</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>In development</h2>
+  <div class="pipe">
+    <div><h3>Georgia x-ray operator</h3><p class="note">The 6-hour operator course Georgia requires for medical, dental and veterinary x-ray staff.</p></div>
+    <div><h3>Treat the patient first</h3><p class="note">First-receiver course for emergency departments receiving contaminated patients.</p></div>
+    <div><h3>ABHP Part I prep</h3><p class="note">Question bank for the Certified Health Physicist Part I exam, targeted for January 2027.</p></div>
+  </div>
+</div></section>
+
+<section class="why band"><div class="wrap">
+  <h2>Why Aegis</h2>
+  <div class="points">
+    <div><b>Built by a working medical health physicist</b><span class="note">Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT), a practicing RSO who runs these programs and faces these inspections himself.</span></div>
+    <div><b>Learners do the work</b><span class="note">They calculate the transport index, label the package and catch the shipping-paper error. No click-through slides.</span></div>
+    <div><b>Records that hold up</b><span class="note">Every course ends in a scored test and a training record built to the regulation, ready for the employer to sign.</span></div>
+    <div><b>Made for nuclear medicine</b><span class="note">Courses built around what nuclear medicine actually ships and treats, not a general hazmat course with one radioactive slide.</span></div>
+    <div><b>Anywhere, on any device</b><span class="note">Self-paced and phone-ready, so staff finish on their own shift without a classroom day.</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p style="margin:0"><b>Aegis Health Physics</b> · Knoxville, Tennessee · <a href="https://aegishealthphysics.com">aegishealthphysics.com</a> · info@aegishealthphysics.com</p>
+  <p class="note" style="margin:0">Version 1.0, December 2026. Each course ends in a scored test and a certificate. No continuing education credit is awarded at this time.</p>
+</div></footer>
+
+<script>
+{let d='';for(const a of [90,210,330]){const r=x=>x*Math.PI/180,a1=r(a-30),a2=r(a+30),i=1.5,o=5;d+=`M${i*Math.cos(a1)} ${i*Math.sin(a1)}L${o*Math.cos(a1)} ${o*Math.sin(a1)}A${o} ${o} 0 0 1 ${o*Math.cos(a2)} ${o*Math.sin(a2)}L${i*Math.cos(a2)} ${i*Math.sin(a2)}A${i} ${i} 0 0 0 ${i*Math.cos(a1)} ${i*Math.sin(a1)}Z`}document.getElementById('blades').setAttribute('d',d)}
+</script>
+
+</body>
+</html>
