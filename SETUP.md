@@ -5,6 +5,17 @@ How it works:
 - **Logins, questions and progress:** Supabase. Questions can only be read by an account with an active subscription.
 - **Billing:** a one-time $199 payment through Stripe Checkout, for 12 months of access. Start in test mode.
 
+## Progress (Dec 8, 2026)
+- [x] GitHub repo gorelael/aegis-site created, connected, code pushed
+- [x] Supabase project "aegis" created; schema run; 1,200 questions loaded and verified (150 per exam)
+- [x] Supabase: confirm email off, min password 8, Site URL and redirect URL set
+- [x] Supabase URL, publishable key and secret key saved in Proton Pass
+- [ ] **Next: Step 11, create the Stripe account (test mode)**, then product, key, webhook, receipts
+- [x] Netlify: repo linked, environment variables added
+- [ ] Netlify: enable forms
+- [ ] Test purchase with card 4242 4242 4242 4242
+- Queued after paywall: charts only on conceptual questions; clarify the "take away" feature and use it as a selling point
+
 ## Accounts (all free to start)
 1. **GitHub:** create a free account, then connect it in claude.ai Settings → Connectors so Claude can push the code to a private repo.
 2. **Supabase:** create a project. Region: US East.
