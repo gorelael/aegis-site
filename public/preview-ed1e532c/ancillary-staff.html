@@ -240,7 +240,7 @@ $('grade').onclick=()=>{const qs=qset();let c=0;qs.forEach((_,i)=>{const v=docum
 $('retry').onclick=()=>{renderQuiz();window.scrollTo({top:$('s4').offsetTop-20})};
 
 function cert(){if(!passed){$('certArea').innerHTML='<div class="panel"><p style="margin:0">Pass the post-test in step 5 to unlock your certificate.</p></div>';return}
-AegisComplete({mount:'certArea',course:'Radiation Safety for Hospital Ancillary Staff',courseId:'AEGIS-C1',version:'1.0',score:lastScore,total:12,detail:role?roles[role].t+' module':'',note:'Your supervisor or the radiation safety officer signs your role competency check before this goes in your training record.',onDone:()=>mark(5)})}
+AegisComplete({mount:'certArea',course:'Radiation Safety for Hospital Ancillary Staff',courseId:'AEGIS-C1',version:'1.0',score:lastScore,total:12,detail:role?roles[role].t+' module':'',modules:['Radiation areas, signs and postings', 'Time, distance and shielding', 'Spills and contamination: what to do and not do', 'Role-specific risks and duties'],statement:'Online training was successfully completed and tested, covering instruction to workers under 10 CFR 19.12 and equivalent Agreement State requirements for individuals working in or near restricted areas.',note:'Your supervisor or the radiation safety officer signs your role competency check before this goes in your training record.',onDone:()=>mark(5)})}
 
 renderDoors();renderSpill(false);renderRoles();renderQuiz();calc();go(0);
 }

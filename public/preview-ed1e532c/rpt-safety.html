@@ -241,7 +241,7 @@ $('grade').onclick=()=>{let c=0;Q.forEach((_,i)=>{const v=document.querySelector
 $('retry').onclick=()=>{renderQuiz();window.scrollTo({top:$('s4').offsetTop-20})};
 
 function cert(){if(!passed){$('certArea').innerHTML='<div class="panel"><p style="margin:0">Pass the post-test in step 5 to unlock your certificate.</p></div>';return}
-AegisComplete({mount:'certArea',course:'Radiopharmaceutical Therapy Safety for Clinical Staff',courseId:'AEGIS-C2',version:'1.0',score:lastScore,total:12,detail:'',note:'',onDone:()=>mark(5)})}
+AegisComplete({mount:'certArea',course:'Radiopharmaceutical Therapy Safety for Clinical Staff',courseId:'AEGIS-C2',version:'1.0',score:lastScore,total:12,detail:'',modules:['Therapy radiopharmaceuticals and their hazards', 'Verifying the written directive and dose', 'Safety during administration', 'Returning and readmitted therapy patients'],statement:'Online training was successfully completed and tested, covering safety precautions for radiopharmaceutical therapy under 10 CFR 35.310 and 19.12 and equivalent Agreement State requirements.',note:'',onDone:()=>mark(5)})}
 
 renderDocs(false);renderInf();renderQuiz();upd();go(0);
 }

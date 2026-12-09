@@ -4,19 +4,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5.2 -5.2 10.4 10.4%27%3E%3Ccircle r=%275%27 fill=%27%23ffd400%27/%3E%3Ccircle r=%271%27 fill=%27%238a1f7a%27/%3E%3C/svg%3E">
-</head>
-<body style="margin:0">
 <title>DOT Hazmat Shipper Training: Radioactive Materials</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5.2 -5.2 10.4 10.4%27%3E%3Ccircle r=%275%27 fill=%27%23ffd400%27/%3E%3Ccircle r=%271%27 fill=%27%238a1f7a%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning sold as compliance training; must look like a paid product
-   IDEA the shipping dock: a meter held at one meter, real DOT labels, a shipping paper on a clipboard
-   PICTURE a Type A box with its Yellow-II label and a survey meter at 1 m in the hero; in the course, live labels and an A2 scale
-   COLOUR ink #15111a hero, warning yellow #ffd400, radiation magenta #8a1f7a, white body; green/red verdicts
-   TYPE Archivo condensed 800 for display, Archivo for text
-   LAYOUT dark hero: title left, package picture right; body: sticky module rail left, module right; phone: rail scrolls sideways above the module */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#15111a,#f2eef4);--soft:light-dark(#5a5361,#b8afbd);--line:light-dark(#e3dde6,#38303f);--card:light-dark(#f8f6f9,#1c1821);--yel:#ffd400;--mag:light-dark(#8a1f7a,#e07ad0);--magd:#8a1f7a;--ok:light-dark(#1d7a44,#5fd393);--bad:light-dark(#b3261e,#ff8a80);--night:#15111a;--kraft:light-dark(#c9a46a,#9c7c4c);--kraftd:light-dark(#a88449,#7a5f37);--kraftl:light-dark(#dcbd88,#b8975f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -126,18 +118,37 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
 .pl.flag{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
 .pl.hit{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
 @media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr)}}
+.mnum{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mag);margin:0 0 6px}
+.lesson{margin-top:18px;font-size:16.5px}
+.lesson h3{font-size:20px;font-weight:800;font-stretch:85%;margin:26px 0 8px;padding-top:4px}
+.lesson h3:first-child{margin-top:4px}
+.lesson ul,.lesson ol{margin:0 0 14px;padding-left:22px;max-width:70ch}
+.lesson li{margin:0 0 6px}
+.lesson table{margin:6px 0 16px}
+.lesson td{vertical-align:top}
+.key{border-left:6px solid var(--yel);background:var(--card);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0 16px;max-width:76ch}
+.key>b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.key ul{margin:0;padding-left:20px}
+h3.practice{margin-top:34px;padding-top:18px;border-top:2px solid var(--line);font-size:20px;font-weight:800;font-stretch:85%}
+h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spacing:.08em;color:var(--mag);margin-bottom:2px}
+.kc{margin-top:30px;padding:18px 20px;border:2px solid var(--ink);border-radius:12px}
+.kc>h3{font-size:20px;font-weight:800;font-stretch:85%;margin:0 0 4px}
+.kc .case:first-of-type{border-top:0}
+.opt.picked-ok{border-color:var(--ok)}.opt.picked-bad{border-color:var(--bad)}
+.track-body{margin-top:8px}
 </style>
-
+</head>
+<body style="margin:0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tre" viewBox="-5.2 -5.2 10.4 10.4"><circle r="1" fill="currentColor"/><path class="bl" fill="currentColor"/></symbol></svg>
 
-<div class="top g"><div class="wrap"><a class="logo" href="index.html" style="color:inherit;text-decoration:none"><svg><use href="#tre"/></svg>Aegis Health Physics</a><small>DOT hazmat training · 49 CFR 172.704</small></div></div>
+<div class="top g"><div class="wrap"><a class="logo" href="index.html" style="color:inherit;text-decoration:none"><svg><use href="#tre"/></svg>Aegis Health Physics</a><small>DOT hazmat training · 49 CFR 172, Subpart H</small></div></div>
 
 <header class="hero g"><div class="wrap">
   <div>
-    <span class="kick">Radioactive materials · Hospitals, nuclear medicine and research</span>
-    <h1>Ship radioactive material with the numbers worked out</h1>
-    <p>For RSOs, nuclear medicine and hot lab staff, research labs and anyone who signs as shipper. Classify against A₁ and A₂, find the transport index with a meter at one meter, label and placard correctly, catch the shipping paper errors inspectors find, and load it right for truck, rail, aircraft or vessel. Includes a nuclear medicine module on pig and generator returns.</p>
-    <div class="facts"><div><b>125 min</b><span>self-paced, 9 modules</span></div><div><b>All modes</b><span>highway, rail, air, vessel</span></div><div><b>Record</b><span>ready for employer certification</span></div></div>
+    <span class="kick">Radioactive materials · Highway and air</span>
+    <h1>DOT Hazmat Shipper Training: Radioactive Materials</h1>
+    <p>Required training for anyone who prepares, offers, transports or receives Class 7 shipments, under 49 CFR 172.704. Ten modules teach the rules in full, with practice after each lesson, then a role track for nuclear medicine, radiopharmacy, couriers or research labs.</p>
+    <div class="facts"><div><b>About 2 hours</b><span>self-paced, 10 modules</span></div><div><b>Highway + air</b><span>49 CFR, with ICAO and IATA</span></div><div><b>Record</b><span>ready for your employer to sign</span></div></div>
   </div>
   <div class="scene"><svg id="hero" viewBox="0 0 600 410" role="img" aria-label="A Type A package with a Yellow-II label and a survey meter held one meter away"></svg></div>
 </div></header>
@@ -147,8 +158,202 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
   <main>
 
   <section id="m0">
-    <h2>Classify the package</h2>
-    <p class="lede">The package type comes from the activity compared with A₁ (special form) or A₂ (normal form). Set your shipment and watch where it lands.</p>
+    <p class="mnum">Module 1 · General awareness</p>
+    <h2>The rules and who writes them</h2>
+    <p class="lede">Shipping radioactive material is governed by transport law, not only by your radioactive materials license. This module covers who sets the rules, who must be trained, and what happens when training is missing.</p>
+    <div class="lesson">
+      <h3>Why transport is regulated separately</h3>
+      <p>Inside your facility, your license and your radiation protection program control the material. Once a package is offered to a carrier, it enters public space: loading docks, delivery vans, aircraft holds and sorting hubs, handled by people with no radiation training. Transport rules exist so the package itself protects those people. It does that through package design, activity limits, radiation limits, and communication: labels, markings and papers.</p>
+      <h3>Who regulates what</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Body</th><th>Rules</th><th>What it covers for you</th></tr></thead>
+        <tbody>
+          <tr><td>U.S. DOT, Pipeline and Hazardous Materials Safety Administration (PHMSA)</td><td>49 CFR Parts 171–180, the Hazardous Materials Regulations (HMR)</td><td>Classification, packaging, marking, labeling, papers, placards, carrier rules and training, for every mode</td></tr>
+          <tr><td>U.S. Nuclear Regulatory Commission and Agreement States</td><td>10 CFR Part 71; 10 CFR 20.1906</td><td>Licensee duties: Type B and fissile package approval, and surveys when you receive packages</td></tr>
+          <tr><td>International Atomic Energy Agency (IAEA)</td><td>SSR-6, Regulations for the Safe Transport of Radioactive Material</td><td>The model rules that DOT, NRC, ICAO and the IMDG Code are all built on</td></tr>
+          <tr><td>ICAO and IATA</td><td>ICAO Technical Instructions; IATA Dangerous Goods Regulations (DGR)</td><td>Air shipments; most airlines and couriers require the IATA DGR</td></tr>
+          <tr><td>International Maritime Organization</td><td>IMDG Code</td><td>International vessel shipments</td></tr>
+        </tbody></table></div>
+      <p>The U.S. Postal Service has its own rules, in Publication 52, and accepts only small excepted quantities. Do not mail radioactive material without checking them.</p>
+      <h3>Hazmat employees and employers</h3>
+      <p>A <b>hazmat employee</b> is anyone who, in the course of their job, directly affects hazardous materials transportation safety. That includes the person who classifies or packages the material, fills in the shipping paper, labels the box, signs as shipper, loads or drives the vehicle, or receives and handles packages in transport. The job title does not matter. A nuclear medicine technologist who prepares a pig for return is a hazmat employee for that task. A <b>hazmat employer</b> is anyone who employs hazmat employees, and the employer carries the duty to train, test, certify and keep records.</p>
+      <h3>The five parts of required training (49 CFR 172.704)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Part</th><th>What it covers</th><th>This course</th></tr></thead>
+        <tbody>
+          <tr><td>General awareness</td><td>The HMR and how to recognize and identify hazardous materials</td><td>Modules 1 and 2</td></tr>
+          <tr><td>Function-specific</td><td>The rules for the tasks you actually perform</td><td>Modules 3 to 7 and module 10</td></tr>
+          <tr><td>Safety</td><td>Emergency response information, protecting yourself, and avoiding accidents</td><td>Module 8</td></tr>
+          <tr><td>Security awareness</td><td>Recognizing and responding to security threats</td><td>Module 9</td></tr>
+          <tr><td>In-depth security</td><td>Your company's security plan, if one is required</td><td>Overview in module 9; plan-specific training comes from your employer</td></tr>
+        </tbody></table></div>
+      <div class="key"><b>Deadlines and records</b>
+        <ul>
+          <li>A new hazmat employee, or one who changes jobs, may work only under direct supervision of a trained employee until trained, and must finish training within <b>90 days</b>.</li>
+          <li>Ground (DOT) training must be repeated at least every <b>3 years</b>. Air training under the ICAO Technical Instructions and the IATA DGR is expected within <b>24 months</b> of the previous training.</li>
+          <li>The employer keeps a record of training from the preceding three years, for as long as the person works as a hazmat employee and for 90 days after. It shows the employee's name, completion date, a description or location of the materials, the trainer's name and address, and certification that the employee was trained and tested.</li>
+        </ul>
+      </div>
+      <h3>What a violation costs</h3>
+      <p>PHMSA can assess civil penalties of up to $102,348 per violation per day, and up to $238,809 where a violation causes death, serious illness or severe injury. The minimum penalty for a training violation is $617. These are the amounts in effect for 2025 and 2026. Each untrained employee, and each day, can count as a separate violation.</p>
+      <h3>The nine hazard classes</h3>
+      <p>Hazardous materials are sorted into nine classes. Radioactive material is <b>Class 7</b>. You will mostly ship Class 7, but you need to recognize the others, because they turn up in the same building and sometimes in the same package.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Class</th><th>Hazard</th><th>Where you might see it</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Explosives</td><td>Rare in healthcare</td></tr>
+          <tr><td>2</td><td>Gases</td><td>Xe-133 is a gas, but it ships as Class 7; compressed gas cylinders</td></tr>
+          <tr><td>3</td><td>Flammable liquids</td><td>Solvents, scintillation cocktail</td></tr>
+          <tr><td>4</td><td>Flammable solids</td><td>Some reagents</td></tr>
+          <tr><td>5</td><td>Oxidizers and organic peroxides</td><td>Some reagents</td></tr>
+          <tr><td>6</td><td>Toxic and infectious substances</td><td>Patient specimens: Division 6.2, or UN3373 Category B</td></tr>
+          <tr><td>7</td><td>Radioactive material</td><td>Radiopharmaceuticals, sealed sources, research isotopes</td></tr>
+          <tr><td>8</td><td>Corrosives</td><td>Acids, such as the dilute HCl that carries some radionuclides</td></tr>
+          <tr><td>9</td><td>Miscellaneous</td><td>Dry ice (UN1845), lithium batteries</td></tr>
+        </tbody></table></div>
+      <h3>Reading the Hazardous Materials Table (172.101)</h3>
+      <p>Every regulated material has an entry in the Hazardous Materials Table. The entry gives its <b>proper shipping name</b>, class, UN number, required labels and the sections that govern packaging. For Class 7, the proper shipping name describes the package as well as the material. Choosing the package type is how you choose the entry.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>UN number</th><th>Proper shipping name (shortened)</th></tr></thead>
+        <tbody>
+          <tr><td>UN2908</td><td>Radioactive material, excepted package – empty packaging</td></tr>
+          <tr><td>UN2909</td><td>Radioactive material, excepted package – articles manufactured from natural or depleted uranium or natural thorium</td></tr>
+          <tr><td>UN2910</td><td>Radioactive material, excepted package – limited quantity of material</td></tr>
+          <tr><td>UN2911</td><td>Radioactive material, excepted package – instruments or articles</td></tr>
+          <tr><td>UN2912</td><td>Radioactive material, low specific activity (LSA-I), non fissile or fissile-excepted</td></tr>
+          <tr><td>UN2913</td><td>Radioactive material, surface contaminated objects (SCO-I, SCO-II or SCO-III), non fissile or fissile-excepted</td></tr>
+          <tr><td>UN2915</td><td>Radioactive material, Type A package, non-special form, non fissile or fissile-excepted</td></tr>
+          <tr><td>UN3332</td><td>Radioactive material, Type A package, special form, non fissile or fissile-excepted</td></tr>
+          <tr><td>UN2916</td><td>Radioactive material, Type B(U) package, non fissile or fissile-excepted</td></tr>
+          <tr><td>UN2917</td><td>Radioactive material, Type B(M) package, non fissile or fissile-excepted</td></tr>
+        </tbody></table></div>
+      <p>Medical and most research material is "non fissile or fissile-excepted." Fissile entries apply to uranium-233, uranium-235, plutonium-239 and plutonium-241 above the excepted amounts. Those shipments are rare outside fuel cycle and national laboratory work.</p>
+      <h3>Other rules that can apply</h3>
+      <ul>
+        <li><b>Special permits</b> (49 CFR Part 107) let a shipper do something the HMR do not allow. If you ship under one, a copy must be kept and its conditions followed exactly.</li>
+        <li><b>Your carrier's rules.</b> Carriers may refuse Class 7, or accept only certain packages or routes. These rules come on top of the regulations, not instead of them.</li>
+        <li><b>Your license.</b> You may ship only to a consignee who is licensed to receive that nuclide and quantity. Your RSO verifies the consignee's license before the first shipment (10 CFR 30.41).</li>
+      </ul>
+      <p class="cite">Sources: 49 CFR 171.8 definitions; 172.704; 49 U.S.C. 5123 civil penalty amounts as adjusted for inflation.</p>
+    </div>
+    <div class="kc" data-m="0"></div>
+  </section>
+
+  <section id="m1" hidden>
+    <p class="mnum">Module 2 · General awareness</p>
+    <h2>Class 7 basics</h2>
+    <p class="lede">Before you can classify a package, you need the core ideas: when material counts as radioactive for transport, the units, the A<sub>1</sub> and A<sub>2</sub> values, the transport index, and the radiation and contamination limits that apply to every package.</p>
+    <div class="lesson">
+      <h3>When material is "radioactive" for transport</h3>
+      <p>For transport, material is radioactive only if both its <b>activity concentration</b> and the <b>total activity in the consignment</b> exceed the exempt values for that radionuclide in 49 CFR 173.436. Below either value it is not Class 7. Diagnostic and therapeutic radiopharmaceuticals, sealed sources and most research stock solutions are well above both, so they are Class 7.</p>
+      <h3>Units</h3>
+      <p>Transport rules use SI units. Labels and shipping papers must show activity in becquerels, and you may add curies in parentheses after the SI value.</p>
+      <div class="key"><b>Conversions to know</b>
+        <ul>
+          <li>1 mCi = 37 MBq &nbsp;·&nbsp; 1 Ci = 37 GBq &nbsp;·&nbsp; 1 TBq = 27.03 Ci</li>
+          <li>1 mSv/h = 100 mrem/h &nbsp;·&nbsp; 0.005 mSv/h = 0.5 mrem/h</li>
+          <li>Example: 200 mCi of Lu-177 = 7.4 GBq. Write "7.4 GBq (200 mCi)."</li>
+        </ul>
+      </div>
+      <h3>Special form and normal form</h3>
+      <p><b>Special form</b> material is either a solid that will not disperse or a sealed capsule that has passed impact, percussion, bending and heat tests. Examples are many calibration and brachytherapy sealed sources. You need the special form certificate to call it special form. Everything else is <b>normal form</b>: liquids, powders, and unsealed solids. Most radiopharmaceuticals are normal form.</p>
+      <h3>A<sub>1</sub> and A<sub>2</sub></h3>
+      <p>Each radionuclide has two activity values in 49 CFR 173.435. A<sub>1</sub> applies to special form material and A<sub>2</sub> to normal form. They are the most activity of that nuclide a Type A package may hold. A package that bursts in an accident should not expose anyone beyond safe limits. A<sub>2</sub> is lower, because spilled loose material can be inhaled or ingested. A<sub>1</sub> and A<sub>2</sub> also set the limits for excepted packages, as a fraction of these values.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Nuclide</th><th>A<sub>1</sub> (TBq)</th><th>A<sub>2</sub> (TBq)</th><th>A<sub>2</sub> in curies</th></tr></thead>
+        <tbody>
+          <tr><td>F-18</td><td>1</td><td>0.6</td><td>16.2 Ci</td></tr>
+          <tr><td>Tc-99m</td><td>10</td><td>4</td><td>108 Ci</td></tr>
+          <tr><td>I-131</td><td>3</td><td>0.7</td><td>18.9 Ci</td></tr>
+          <tr><td>Lu-177</td><td>30</td><td>0.7</td><td>18.9 Ci</td></tr>
+          <tr><td>Mo-99 (domestic)</td><td>1</td><td>0.74</td><td>20 Ci</td></tr>
+          <tr><td>Cs-137</td><td>2</td><td>0.6</td><td>16.2 Ci</td></tr>
+          <tr><td>P-32</td><td>0.5</td><td>0.5</td><td>13.5 Ci</td></tr>
+        </tbody></table></div>
+      <p><b>Mixtures.</b> When a package holds more than one radionuclide, add up each nuclide's activity divided by its own A<sub>2</sub>. The package fits in Type A if that sum is 1 or less (173.433).</p>
+      <h3>Transport index</h3>
+      <p>The <b>transport index (TI)</b> is a single number that tells carriers how much radiation a package gives off. It is the maximum dose rate at 1 meter from the package surface in mrem/h, rounded <b>up</b> to the first decimal place. 0.32 mrem/h at 1 m gives TI 0.4. A measured value of 0.05 or less may be taken as zero. Carriers add the TIs to limit the total in one vehicle or aircraft and to keep people away from it.</p>
+      <div class="key"><b>Worked example: transport index</b>
+        <ul>
+          <li>Readings at 1 m from each face of a box: 0.21, 0.34, 0.18 and 0.29 mrem/h.</li>
+          <li>Take the highest: 0.34 mrem/h. Round up to the first decimal: <b>TI 0.4</b>.</li>
+          <li>Readings in µSv/h? Divide by 10 to get mrem/h first. 3.4 µSv/h = 0.34 mrem/h.</li>
+        </ul>
+      </div>
+      <h3>Activity changes with time</h3>
+      <p>Short-lived nuclides decay noticeably between packing and delivery. Report the activity at the time of shipment, or the maximum activity during transport, which for a decaying nuclide is the activity at the time of shipment. Tc-99m has a half-life of 6.01 hours. A dose calibrated at 37 MBq (1 mCi) for 10 a.m. holds about 59 MBq (1.6 mCi) at a 6 a.m. dispatch, and the paper must show the 6 a.m. figure. Generators work the other way: Tc-99m grows in from Mo-99, so use the supplier's stated maximum.</p>
+      <h3>LSA and SCO</h3>
+      <p><b>Low specific activity (LSA)</b> material has its activity spread thinly through it, such as contaminated soil, resins or concrete rubble. <b>Surface contaminated objects (SCO)</b> are solid non-radioactive objects with radioactive material on their surfaces, such as contaminated tools or decommissioned equipment. Both may ship in industrial packages, and sometimes unpackaged, under exclusive use. They are common in decommissioning and waste work, and rare in day-to-day medical shipping.</p>
+      <h3>Limits every package must meet</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Limit</th><th>Value</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Surface dose rate, non-exclusive use</td><td>2 mSv/h (200 mrem/h)</td><td>173.441(a)</td></tr>
+          <tr><td>Transport index, non-exclusive use</td><td>10</td><td>173.441(a)</td></tr>
+          <tr><td>Surface, exclusive use in a closed vehicle</td><td>10 mSv/h (1,000 mrem/h)</td><td>173.441(b)</td></tr>
+          <tr><td>Removable contamination, beta, gamma and low-toxicity alpha</td><td>4 Bq/cm² (240 dpm/cm²)</td><td>173.443(a)</td></tr>
+          <tr><td>Removable contamination, all other alpha</td><td>0.4 Bq/cm² (24 dpm/cm²)</td><td>173.443(a)</td></tr>
+        </tbody></table></div>
+      <p><b>Exclusive use</b> means one shipper has sole use of the vehicle, and all loading and unloading is done under that shipper's or the consignee's direction. It permits higher dose rates, with extra limits on the vehicle itself.</p>
+      <p class="cite">Sources: 49 CFR 173.403 definitions; 173.433; 173.435 (values checked December 2026); 173.436; 173.441; 173.443.</p>
+    </div>
+    <div class="kc" data-m="1"></div>
+  </section>
+
+  <section id="m2" hidden>
+    <p class="mnum">Module 3 · Function-specific</p>
+    <h2>Choosing the package</h2>
+    <p class="lede">Package type follows from what you are shipping and how much. The more activity, the tougher the package must be.</p>
+    <div class="lesson">
+      <h3>The package hierarchy</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Package</th><th>Used for</th><th>Typical example</th><th>UN number</th></tr></thead>
+        <tbody>
+          <tr><td>Excepted</td><td>Very small quantities, instruments and articles, and empty packaging</td><td>A low-activity research vial; an empty pig being returned</td><td>UN2910, UN2911, UN2908</td></tr>
+          <tr><td>Industrial (IP-1, 2, 3)</td><td>Low specific activity (LSA) material and surface contaminated objects (SCO)</td><td>Decommissioning waste, contaminated equipment</td><td>UN2912, UN3321, UN3322, UN2913</td></tr>
+          <tr><td>Type A</td><td>Up to A<sub>1</sub> (special form) or A<sub>2</sub> (normal form)</td><td>Unit doses, therapy doses, generators</td><td>UN2915 (normal form), UN3332 (special form)</td></tr>
+          <tr><td>Type B(U) or B(M)</td><td>Above A<sub>1</sub> or A<sub>2</sub></td><td>Large sources, irradiator sources</td><td>UN2916, UN2917</td></tr>
+        </tbody></table></div>
+      <h3>Excepted packages, limited quantity (173.421)</h3>
+      <p>The activity must be no more than the Table 4 limits in 173.425. For normal form, that is 10<sup>−4</sup> A<sub>2</sub> for liquids and 10<sup>−3</sup> A<sub>2</sub> for solids, and tritiated water has its own limits. The package must also meet all of these conditions:</p>
+      <ul>
+        <li>Radiation at any point on the outside surface no more than 0.005 mSv/h (0.5 mrem/h).</li>
+        <li>Removable contamination on the outside within the 173.443(a) limits.</li>
+        <li>"Radioactive" marked on the inner packaging, or on the packaging itself if there is no inner packaging.</li>
+        <li>The UN number, UN2910, marked on the outside (173.422).</li>
+        <li>No fissile material, unless excepted.</li>
+      </ul>
+      <p>Excepted packages need no labels. They need no shipping paper either, unless the material is also a hazardous substance or hazardous waste. Air shipments carry extra paperwork; see module 7.</p>
+      <h3>Type A packages</h3>
+      <p>Type A packages must withstand normal transport conditions: a water spray test, a free drop, stacking under compression, and a penetration test, with tougher tests for liquids and gases. In the U.S. they are built to the <b>DOT Specification 7A</b> design. The shipper must keep the test documentation for the package design on file (173.415). You may not modify a 7A package from its tested configuration. Use the inner containers, absorbent and closures exactly as the design specifies.</p>
+      <h3>Type B packages</h3>
+      <p>Type B packages survive severe accident conditions: a 9 m drop, a puncture test, a 30-minute 800 °C fire, and immersion. Each design holds an NRC Certificate of Compliance. Before you ship in one, your licensee must be registered with the NRC as a user of that package. You must follow its certificate exactly, and must keep a copy of the certificate and the operating instructions. If your activity is above A<sub>2</sub>, stop and involve the RSO.</p>
+      <h3>Every package</h3>
+      <p>Every Class 7 package must meet the general design requirements in 173.410: easy to handle and decontaminate, a closure that cannot open unintentionally, and materials compatible with the contents. Type A packages also need a tamper-evident seal and a smallest outside dimension of at least 10 cm (4 inches) (173.412).</p>
+      <h3>Worked examples</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Shipment</th><th>Comparison</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Lu-177 therapy dose, 7.4 GBq (200 mCi), liquid</td><td>A<sub>2</sub> = 0.7 TBq; excepted limit for liquids = 10<sup>−4</sup> × 0.7 TBq = 70 MBq. 7.4 GBq is above 70 MBq and below 700 GBq.</td><td>Type A, UN2915</td></tr>
+          <tr><td>I-125 research stock, 37 MBq (1 mCi), liquid</td><td>A<sub>2</sub> = 3 TBq; excepted limit = 300 MBq. 37 MBq is below it.</td><td>Excepted, UN2910, if the surface reads 0.5 mrem/h or less</td></tr>
+          <tr><td>Cs-137 sealed source, 3.7 TBq (100 Ci), special form</td><td>A<sub>1</sub> = 2 TBq. 3.7 TBq is above A<sub>1</sub>.</td><td>Type B</td></tr>
+          <tr><td>F-18 FDG, 18.5 GBq (500 mCi) multi-dose vial</td><td>A<sub>2</sub> = 0.6 TBq = 600 GBq. 18.5 GBq is about 3% of A<sub>2</sub>.</td><td>Type A, UN2915</td></tr>
+        </tbody></table></div>
+      <h3>Instruments and articles (173.424)</h3>
+      <p>Devices with radioactive material built in may qualify as excepted packages, UN2911. Examples include some static eliminators, check sources inside instruments, and certain gauges. The activity in each item and in the whole package must fall within Table 4 of 173.425, and the radiation level 10 cm from any unpackaged item must be 0.1 mSv/h (10 mrem/h) or less. Check the manufacturer's transport guidance before relying on this exception.</p>
+      <div class="key"><b>Before you choose, confirm</b>
+        <ul>
+          <li>The radionuclide and its A<sub>1</sub> or A<sub>2</sub>, and whether you hold a current special form certificate.</li>
+          <li>The physical state: liquid, solid or gas. It changes the excepted limit.</li>
+          <li>The activity at the time of shipment, decay-corrected.</li>
+          <li>The consignee's license authorizes the nuclide and the amount.</li>
+          <li>The carrier accepts the package type, and the mode, if it is air.</li>
+        </ul>
+      </div>
+      <p class="cite">Sources: 49 CFR 173.410, 173.412, 173.415, 173.421, 173.422, 173.425, 173.431; 10 CFR 71.17.</p>
+    </div>
+    <h3 class="practice">Practice: classify a shipment</h3>
+    <p>Choose a radionuclide, form and activity, and see which package it needs.</p>
     <div class="lab">
       <div class="bench">
         <label class="f" for="nuc">Radionuclide</label><select id="nuc"></select>
@@ -162,12 +367,56 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
         <div id="clsv"></div>
       </div>
     </div>
-    <p class="cite" style="margin-top:12px">A₁ and A₂ from 49 CFR 173.435 (checked December 2026); limited quantity limits from 173.425 Table 4, including the separate tritiated water limits; Type A limits 173.431.</p>
+    <div class="kc" data-m="2"></div>
   </section>
 
-  <section id="m1" hidden>
-    <h2>Label it from the meter</h2>
-    <p class="lede">The transport index is the highest dose rate at one meter from the package in mrem/h, rounded up to the first decimal. The label is the higher category that either the TI or the surface reading calls for.</p>
+  <section id="m3" hidden>
+    <p class="mnum">Module 4 · Function-specific</p>
+    <h2>Marking and labeling</h2>
+    <p class="lede">Markings say what is inside. Labels say how much radiation comes off the package. Both must be right before a carrier will accept it.</p>
+    <div class="lesson">
+      <h3>Markings (172.301, 172.310)</h3>
+      <ul>
+        <li><b>Proper shipping name and UN number</b> on the outside, for example "UN2915, Radioactive material, Type A package." Excepted packages show the UN number only.</li>
+        <li><b>"TYPE A"</b> on a Type A package, or <b>"TYPE B(U)"</b> or <b>"TYPE B(M)"</b> with the certificate identification on a Type B package. The package design normally carries these marks already. Check them.</li>
+        <li><b>Gross mass</b> on any package over 50 kg (110 lb).</li>
+        <li><b>Consignor's or consignee's name and address</b>, unless an exception in 172.301(d) applies.</li>
+        <li>Markings must be durable, in English, and not obscured by labels or tape.</li>
+      </ul>
+      <h3>Choosing the label (172.403)</h3>
+      <p>Measure two things: the highest dose rate on the surface, and the highest dose rate at 1 m, which gives the TI. Each points to a category. <b>Use the higher of the two.</b></p>
+      <div class="scroll"><table>
+        <thead><tr><th>Label</th><th>Transport index</th><th>Maximum surface dose rate</th></tr></thead>
+        <tbody>
+          <tr><td>RADIOACTIVE WHITE-I</td><td>0</td><td>0.005 mSv/h (0.5 mrem/h)</td></tr>
+          <tr><td>RADIOACTIVE YELLOW-II</td><td>More than 0, up to 1</td><td>More than 0.5, up to 50 mrem/h</td></tr>
+          <tr><td>RADIOACTIVE YELLOW-III</td><td>More than 1, up to 10</td><td>More than 50, up to 200 mrem/h</td></tr>
+          <tr><td>YELLOW-III, exclusive use only</td><td>More than 10</td><td>More than 200, up to 1,000 mrem/h</td></tr>
+        </tbody></table></div>
+      <p>Example: a package reading 12 mrem/h on contact and 0.32 mrem/h at 1 m. The TI is 0.4, which points to Yellow-II, and 12 mrem/h also points to Yellow-II. Label it Yellow-II. If the same package read 60 mrem/h on contact, the surface reading would make it Yellow-III, even with a TI of 0.4.</p>
+      <h3>Filling in the label</h3>
+      <ul>
+        <li><b>Contents:</b> the radionuclide names, as listed in 173.435, such as "Lu-177."</li>
+        <li><b>Activity:</b> the maximum activity during transport, in SI units, with curies allowed in parentheses.</li>
+        <li><b>Transport index:</b> on Yellow-II and Yellow-III labels only.</li>
+        <li><b>Two labels, on opposite sides</b> of the package, not on the bottom.</li>
+        <li>Fissile material also needs a FISSILE label showing the criticality safety index.</li>
+      </ul>
+      <h3>Overpacks</h3>
+      <p>An overpack is an outer container that holds several packages for convenience, such as a tote holding several unit doses. Label the overpack too. The contents may read "mixed" if the packages hold different nuclides, the activity and TI are the totals, and the category comes from the overpack's own TI and surface reading. Mark it "OVERPACK" unless the markings and labels inside can be seen.</p>
+      <h3>Errors inspectors find most often</h3>
+      <ul>
+        <li>One label instead of two, or both labels on the same side.</li>
+        <li>Activity in curies only, or the TI left blank on a Yellow label.</li>
+        <li>Old labels left on a reused box, so the package shows two different stories.</li>
+        <li>Label category chosen from the TI alone when the surface reading called for a higher one.</li>
+        <li>Markings covered by tape, shipping labels or a courier's barcode.</li>
+        <li>A Type A package without its "TYPE A" mark, or a reused 7A box whose mark has worn off.</li>
+      </ul>
+      <p class="cite">Sources: 49 CFR 172.301, 172.310, 172.403, 172.406, 172.436–172.441.</p>
+    </div>
+    <h3 class="practice">Practice: label it from the meter</h3>
+    <p>Enter two readings and watch the label build itself. The contents and activity carry over from the module 3 practice.</p>
     <div class="lab">
       <div class="bench">
         <label class="f" for="surf">Highest surface reading (mrem/h)</label><input id="surf" type="number" min="0" step="0.1" value="12">
@@ -175,40 +424,146 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
         <div class="tbl scroll"><table id="cat"><thead><tr><th>Label</th><th>TI</th><th>Surface (mrem/h)</th></tr></thead><tbody></tbody></table></div>
         <div id="lfb"></div>
       </div>
-      <div class="bench"><div class="pkgview"><svg id="lab" viewBox="-50 -50 100 100" role="img" aria-label="Radioactive label preview"></svg></div><p class="note" style="text-align:center;margin:8px 0 0">Contents and activity carry over from module 1. Two labels, on opposite sides.</p></div>
+      <div class="bench"><div class="pkgview"><svg id="lab" viewBox="-50 -50 100 100" role="img" aria-label="Radioactive label preview"></svg></div></div>
     </div>
-  </section>
-
-  <section id="m2" hidden>
-    <h2>Find the errors on the shipping paper</h2>
-    <p class="lede">A Yellow-II Type A package of Lu-177 is ready to go. Three entries on this shipping paper would draw a violation. Tap each one.</p>
-    <div class="paper" id="paper"></div>
-    <div class="seg" style="margin-top:12px"><button class="btn main" id="pcheck" type="button">Check</button><button class="btn" id="preset" type="button">Reset</button></div>
-    <div id="pfb"></div>
-    <p class="cite" style="margin-top:12px">Description order 49 CFR 172.202; Class 7 entries 172.203(d); emergency response telephone number 172.604; shipper's certification 172.204.</p>
-  </section>
-
-  <section id="m3" hidden>
-    <h2>Placards and the vehicle</h2>
-    <p class="lede">Class 7 placarding turns on the label, not the weight: any package labeled Yellow-III puts a RADIOACTIVE placard on the vehicle.</p>
-    <div id="pcases"></div>
+    <div class="kc" data-m="3"></div>
   </section>
 
   <section id="m4" hidden>
-    <h2>Nuclear medicine: returns and the hot lab dock</h2>
-    <p class="lede">Most nuclear medicine shipping is going back, not going out: unit-dose pigs, generators and empty boxes returned to the radiopharmacy. A pig that ships as empty packaging, UN2908, must actually meet the empty-packaging rules. Do the steps in the order you would at the bench.</p>
-    <div class="lab">
-      <div class="steps" id="steps"></div>
-      <div class="bench"><div class="pkgview"><svg id="pig" viewBox="0 0 400 300" role="img" aria-label="Empty package return preview"></svg></div><div id="pigFb"></div></div>
+    <p class="mnum">Module 5 · Function-specific and safety</p>
+    <h2>Shipping papers and emergency response</h2>
+    <p class="lede">The shipping paper is how a firefighter at a crash scene learns what is in the truck. Its order and content are set by regulation.</p>
+    <div class="lesson">
+      <h3>The basic description, in order (172.202)</h3>
+      <ol>
+        <li>UN number: UN2915</li>
+        <li>Proper shipping name: Radioactive material, Type A package, non-special form, non fissile or fissile-excepted</li>
+        <li>Hazard class: 7</li>
+      </ol>
+      <p>Write them in that sequence with nothing in between. Use the exact proper shipping name from the Hazardous Materials Table (172.101).</p>
+      <h3>Additional entries for Class 7 (172.203(d))</h3>
+      <ul>
+        <li>The name of each radionuclide.</li>
+        <li>The physical and chemical form, or "special form" for special form material.</li>
+        <li>The activity in SI units (Bq, MBq, GBq), with curies allowed in parentheses.</li>
+        <li>The label category: RADIOACTIVE WHITE-I, YELLOW-II or YELLOW-III.</li>
+        <li>The transport index, for Yellow-II and Yellow-III.</li>
+        <li>For fissile material, the criticality safety index.</li>
+        <li>For Type B and certain other packages, the certificate identification.</li>
+        <li>"Exclusive use shipment" or "Highway route controlled quantity," when either applies.</li>
+      </ul>
+      <div class="key"><b>A complete entry, in practice</b>
+        <ul>
+          <li>UN2915, Radioactive material, Type A package, non-special form, non fissile or fissile-excepted, 7</li>
+          <li>Lu-177, liquid (lutetium chloride in 0.05 M HCl), 7.4 GBq (200 mCi)</li>
+          <li>RADIOACTIVE YELLOW-II, Transport Index 0.4</li>
+          <li>1 package. Emergency contact: 24-hour number, monitored at all times</li>
+        </ul>
+      </div>
+      <h3>Shipper's certification (172.204)</h3>
+      <p>The person offering the package signs a statement that the material is properly classified, described, packaged, marked and labeled, and in proper condition for transportation. Your signature is a legal statement. Sign only if you prepared the package or checked it yourself.</p>
+      <h3>Emergency response information (172.602, 172.604)</h3>
+      <ul>
+        <li>Emergency response information must travel with the shipment, either on the paper or attached to it. A page from the Emergency Response Guidebook is acceptable. Guides 161 to 166 cover radioactive material.</li>
+        <li>An <b>emergency response telephone number</b> must appear on the paper. It must be monitored at all times while the material is in transport, by a person who knows the hazards and the response, or who has immediate access to someone who does. A business-hours office line does not meet the rule.</li>
+      </ul>
+      <h3>Keeping and carrying the paper</h3>
+      <ul>
+        <li>Keep a copy for <b>2 years</b> from the date the carrier accepted the shipment, or 3 years for hazardous waste (172.201(e)).</li>
+        <li>On the road, the driver keeps the paper within reach while at the controls. When the driver leaves the cab, the paper goes on the driver's seat or in the door pocket (177.817(e)).</li>
+      </ul>
+      <p class="cite">Sources: 49 CFR 172.101, 172.201, 172.202, 172.203(d), 172.204, 172.602, 172.604, 177.817.</p>
     </div>
-    <p class="cite" style="margin-top:12px">49 CFR 173.428: unimpaired and closed, internal contamination no more than 100 times the 173.443(a) limits, old labels removed or covered, EMPTY label applied, prepared per 173.422 with the UN number marked. A used Mo-99/Tc-99m generator still holds Mo-99 and is not empty packaging: return it as the radiopharmacy instructs, usually as a labeled Type A package.</p>
-    <h3 style="margin-top:22px">On the dock</h3>
-    <div id="ncases"></div>
+    <h3 class="practice">Practice: find the errors</h3>
+    <p>A Yellow-II Type A package of Lu-177 is ready to go. Three entries on this paper would draw a violation. Tap each one, then check.</p>
+    <div class="paper" id="paper"></div>
+    <div class="seg" style="margin-top:12px"><button class="btn main" id="pcheck" type="button">Check</button><button class="btn" id="preset" type="button">Reset</button></div>
+    <div id="pfb"></div>
+    <div class="kc" data-m="4"></div>
   </section>
 
   <section id="m5" hidden>
-    <h2>Same package, every mode</h2>
-    <p class="lede">The package rules are the same; the carrier limits are not. Pick a mode, describe the load, and check it against that mode's rules.</p>
+    <p class="mnum">Module 6 · Function-specific</p>
+    <h2>Highway, rail and vessel</h2>
+    <p class="lede">Most medical and research shipments go by road. The carrier rules limit how much radiation goes in one vehicle and how close it sits to people.</p>
+    <div class="lesson">
+      <h3>Placards (172.504)</h3>
+      <p>For Class 7, placarding depends on the <b>label</b>, not the weight. The 1,001-pound exception for other classes does not apply. A vehicle needs RADIOACTIVE placards on all four sides when it carries:</p>
+      <ul>
+        <li>any package labeled Yellow-III,</li>
+        <li>an exclusive use shipment of LSA or SCO material, or other shipments required to go exclusive use, or</li>
+        <li>unpackaged LSA-I or SCO-I material.</li>
+      </ul>
+      <p>White-I and Yellow-II packages alone do not require placards.</p>
+      <h3>How much in one vehicle (177.842)</h3>
+      <ul>
+        <li>The total TI of all packages in a non-exclusive use vehicle may not exceed <b>50</b>.</li>
+        <li>Packages must be blocked and braced so they cannot move during normal transport.</li>
+        <li>People should not stay in a vehicle carrying Class 7 any longer than necessary.</li>
+      </ul>
+      <h3>Distance from people (177.842(b))</h3>
+      <p>Yellow-II and Yellow-III packages must be kept a minimum distance from any space a person may occupy, such as the cab, based on the <b>total TI</b> aboard.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Total TI</th><th>Minimum distance to persons or the cab partition</th></tr></thead>
+        <tbody>
+          <tr><td>0.1 to 1.0</td><td>0.3 m (1 ft)</td></tr><tr><td>1.1 to 5.0</td><td>0.6 m (2 ft)</td></tr><tr><td>5.1 to 10.0</td><td>0.9 m (3 ft)</td></tr><tr><td>10.1 to 20.0</td><td>1.2 m (4 ft)</td></tr>
+          <tr><td>20.1 to 30.0</td><td>1.5 m (5 ft)</td></tr><tr><td>30.1 to 40.0</td><td>1.8 m (6 ft)</td></tr><tr><td>40.1 to 50.0</td><td>2.1 m (7 ft)</td></tr>
+        </tbody></table></div>
+      <p>The same table also sets distances from undeveloped film. In storage during transport, each group of Yellow packages is limited to a total TI of 50, with groups at least 6 m (20 ft) apart.</p>
+      <h3>Exclusive use vehicles (173.441(b))</h3>
+      <p>When a shipment exceeds the normal limits, it may go exclusive use. The vehicle's outer surface must stay at 2 mSv/h (200 mrem/h) or less, readings 2 m from the vehicle sides at 0.1 mSv/h (10 mrem/h) or less, and any normally occupied space, such as the cab, at 0.02 mSv/h (2 mrem/h) or less.</p>
+      <h3>Highway route controlled quantities</h3>
+      <p>Very large quantities, above 3,000 times A<sub>1</sub> or A<sub>2</sub> or 1,000 TBq, are highway route controlled quantities. They require preferred routes, a written route plan, driver training, and a security plan. Medical shipments rarely reach this level, but large irradiator and teletherapy sources can.</p>
+      <h3>Vehicle surveys (177.843)</h3>
+      <p>Vehicles used for exclusive use Class 7 shipments must be surveyed after each use. They may not carry another such shipment until every accessible surface reads 0.005 mSv/h (0.5 mrem/h) or less and removable contamination is within the 173.443(a) limits. If a package leaks in any vehicle, treat it as an incident (171.15, 177.854). Keep the vehicle out of service until radiation safety has surveyed it and released it.</p>
+      <h3>Rail and vessel</h3>
+      <p>Rail follows almost the same limits: a total TI of 50 per car and the same distance table (174.700). Vessel shipments limit each hold to a total TI of 50 and the whole vessel to 200 (176.704). International voyages follow the IMDG Code.</p>
+      <p class="cite">Sources: 49 CFR 172.504, 173.403, 173.441, 174.700, 176.704, 177.842; 49 CFR 397.101 for route controls.</p>
+    </div>
+    <h3 class="practice">Practice: placards and the vehicle</h3>
+    <div id="pcases"></div>
+    <div class="kc" data-m="5"></div>
+  </section>
+
+  <section id="m6" hidden>
+    <p class="mnum">Module 7 · Function-specific</p>
+    <h2>Air transport</h2>
+    <p class="lede">Air shipments add a second rulebook. Same-day couriers often move radiopharmaceuticals and research samples by air, and airlines are strict about the paperwork.</p>
+    <div class="lesson">
+      <h3>Which rules apply</h3>
+      <p>U.S. air shipments follow 49 CFR Part 175. DOT also allows shipments prepared under the <b>ICAO Technical Instructions</b> (171.22–171.24). In practice, airlines and express carriers require the <b>IATA Dangerous Goods Regulations</b>, which follow the ICAO Technical Instructions and add airline and country rules, called <b>operator and state variations</b>. A carrier may refuse Class 7 completely, so check before you prepare the package.</p>
+      <h3>Passenger and cargo aircraft (175.700)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>Passenger aircraft</th><th>Cargo aircraft only</th></tr></thead>
+        <tbody>
+          <tr><td>Purpose</td><td>Only for research, medical diagnosis or treatment, apart from excepted packages</td><td>Any lawful purpose</td></tr>
+          <tr><td>Maximum TI per package</td><td>3.0</td><td>10.0</td></tr>
+          <tr><td>Maximum total TI per aircraft</td><td>50</td><td>200</td></tr>
+          <tr><td>Type B(M)</td><td>Forbidden</td><td>Allowed unless vented</td></tr>
+          <tr><td>Stowage</td><td>Yellow-II and Yellow-III on the floor of the cargo compartment, at the separation distances in 175.701</td><td>Separation distances in 175.702</td></tr>
+        </tbody></table></div>
+      <p>A package that may go only on cargo aircraft also needs the <b>CARGO AIRCRAFT ONLY</b> label. Vented Type B(M) packages, packages that need external cooling, and liquid pyrophoric radioactive material may not go by air at all.</p>
+      <h3>The Shipper's Declaration for Dangerous Goods</h3>
+      <p>Air shipments of Type A and Type B packages need a <b>Shipper's Declaration for Dangerous Goods</b>, the IATA form, instead of an ordinary shipping paper. It carries the same Class 7 entries: UN number, proper shipping name, class, radionuclide, form, activity, category and TI. It also states whether the package may go on passenger and cargo aircraft or on cargo aircraft only, plus the signer's name and a 24-hour emergency number. Airlines reject declarations with errors, missing entries, or alterations that are not signed.</p>
+      <h3>Excepted packages by air</h3>
+      <p>Excepted packages need no declaration, but the air waybill must describe them. Use "UN2910, Radioactive material, excepted package – limited quantity of material." The package still needs its UN2910 marking. Some operators require more, so check their variations.</p>
+      <div class="key"><b>Before you offer a package to an airline or express carrier</b>
+        <ul>
+          <li>The carrier and the route accept Class 7, and this package type. Check the operator variations.</li>
+          <li>The TI is within 3.0 for passenger aircraft. If not, the package must be cargo aircraft only and labeled that way.</li>
+          <li>The declaration is typed or printed, complete, signed, and free of unsigned alterations. Most carriers want at least two copies.</li>
+          <li>The package's labels, markings and declaration all agree: same nuclide, activity, category and TI.</li>
+          <li>The 24-hour emergency number is on the declaration and answered.</li>
+        </ul>
+      </div>
+      <h3>Training for air</h3>
+      <p>Anyone who prepares or offers air shipments must be trained in the air rules, and the ICAO Technical Instructions and IATA DGR expect training within the previous 24 months. This course gives you the U.S. framework and the main air limits. Your employer must confirm that you are competent for the air functions you actually perform.</p>
+      <h3>If a package is damaged on an aircraft (175.705)</h3>
+      <p>The operator keeps people away from the package and anything it may have contaminated until radiological advice is obtained. The aircraft is removed from service until it is checked: accessible surfaces may read no more than 0.005 mSv/h (0.5 mrem/h), with no significant removable contamination. The operator must notify the shipper as early as possible.</p>
+      <p class="cite">Sources: 49 CFR 171.22–171.24, 172.204(c), 175.700–175.705; ICAO Technical Instructions; IATA Dangerous Goods Regulations.</p>
+    </div>
+    <h3 class="practice">Practice: same load, different modes</h3>
+    <p>Describe a load and check it against each mode's limits.</p>
     <div class="lab">
       <div class="bench">
         <label class="f">Mode</label><div class="seg" id="mode"><button data-v="hwy" aria-pressed="true">Highway</button><button data-v="rail" aria-pressed="false">Rail</button><button data-v="pax" aria-pressed="false">Passenger aircraft</button><button data-v="cao" aria-pressed="false">Cargo aircraft</button><button data-v="ves" aria-pressed="false">Vessel</button></div>
@@ -219,39 +574,221 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
       </div>
       <div class="bench"><div class="pkgview" style="height:170px"><svg id="mpic" viewBox="0 0 400 170" role="img" aria-label="Transport mode"></svg></div><div id="mout"></div></div>
     </div>
-    <div class="tbl scroll"><table><thead><tr><th>Mode</th><th>Max TI per package</th><th>Max total TI</th><th>Governing rules</th><th>Training add-on</th></tr></thead><tbody>
-      <tr><td>Highway</td><td>10 (higher by exclusive use)</td><td>50 per vehicle</td><td>49 CFR 177.842</td><td>None beyond 172.704</td></tr>
-      <tr><td>Rail</td><td>10 (higher by exclusive use)</td><td>50 per car</td><td>49 CFR 174.700</td><td>None beyond 172.704</td></tr>
-      <tr><td>Passenger aircraft</td><td>3.0</td><td>50</td><td>49 CFR 175.700; ICAO TI / IATA DGR</td><td>ICAO/IATA, every 24 months</td></tr>
-      <tr><td>Cargo aircraft</td><td>10.0</td><td>200</td><td>49 CFR 175.700; ICAO TI / IATA DGR</td><td>ICAO/IATA, every 24 months</td></tr>
-      <tr><td>Vessel</td><td>—</td><td>50 per hold, 200 per vessel</td><td>49 CFR 176.704; IMDG Code</td><td>IMDG for international</td></tr>
-    </tbody></table></div>
-  </section>
-
-  <section id="m6" hidden>
-    <h2>Security awareness</h2>
-    <p class="lede">Every hazmat employee needs security awareness. In-depth security training applies when your shipments fall under a security plan, such as highway route controlled quantities (49 CFR 172.800).</p>
-    <div id="scases"></div>
+    <div class="kc" data-m="6"></div>
   </section>
 
   <section id="m7" hidden>
-    <h2>Test</h2>
-    <p class="lede">Fifteen questions; 12 correct to pass.</p>
+    <p class="mnum">Module 8 · Safety</p>
+    <h2>Safety, receiving and incidents</h2>
+    <p class="lede">This module covers how to protect yourself when handling packages, what to check when one arrives, and what to do when something goes wrong.</p>
+    <div class="lesson">
+      <h3>Protecting yourself</h3>
+      <ul>
+        <li><b>Time:</b> handle packages promptly and do not linger near them. Dose is dose rate multiplied by time.</li>
+        <li><b>Distance:</b> dose rate falls with the square of distance. Doubling your distance cuts it to a quarter. Carry packages away from your body, use carts, and never sit on or lean against packages.</li>
+        <li><b>Shielding:</b> leave packages closed. The package is the shield. Store incoming packages in the designated, shielded area.</li>
+        <li><b>Contamination:</b> wear gloves when opening packages, and do not eat, drink or apply cosmetics in package handling areas.</li>
+      </ul>
+      <div class="key"><b>Worked example: distance</b>
+        <ul>
+          <li>A Yellow-III package reads 5 mrem/h at 1 m (TI 5).</li>
+          <li>At 2 m: 5 ÷ 2² = 1.25 mrem/h. At 3 m: 5 ÷ 3² ≈ 0.56 mrem/h.</li>
+          <li>A person sitting 0.5 m away for an hour: 5 ÷ 0.5² = 20 mrem/h, about 20 mrem. That is why packages are kept away from seats and work areas.</li>
+        </ul>
+      </div>
+      <h3>Receiving packages (10 CFR 20.1906)</h3>
+      <p>Licensees must arrange to receive packages promptly, either picking them up or having them delivered. Packages must then be monitored:</p>
+      <ul>
+        <li>Labeled packages (White-I, Yellow-II, Yellow-III) are wipe-tested for <b>removable contamination</b> on the outside, unless they hold only gas or special form material.</li>
+        <li>Labeled packages are checked for <b>external radiation levels</b> if they hold more than a Type A quantity.</li>
+        <li>Any package with signs of damage, such as crushed, wet or leaking, is checked for both, whatever it contains.</li>
+      </ul>
+      <p>Monitoring must be done as soon as practical, and no later than <b>3 hours</b> after receipt during working hours, or 3 hours after the next working day begins. If removable contamination or radiation levels exceed the limits, the licensee must immediately notify the final delivering carrier and the NRC Operations Center (or the Agreement State agency) by telephone.</p>
+      <h3>How a wipe test works</h3>
+      <p>Wipe an area of 300 cm² of the outside surface with a filter paper or swab and moderate pressure (173.443(a)). Count it on a calibrated counter. Convert counts per minute to disintegrations per minute by subtracting background and dividing by the counter's efficiency for that nuclide. Then divide by the 300 cm² wiped and by the wipe efficiency. If your program has not measured how much a wipe picks up, the rule lets you assume 0.10. Compare the result with 4 Bq/cm², which is 240 dpm/cm², for beta and gamma emitters.</p>
+      <h3>A damaged or leaking package</h3>
+      <ol>
+        <li>Do not open it. Keep people back, and set the package down where it will not be moved.</li>
+        <li>Cover a leaking package with absorbent and plastic if it is safe to do so. Do not spread contamination by moving it.</li>
+        <li>Call radiation safety, the RSO, at once.</li>
+        <li>Note who handled it and where it has been, so those people and places can be surveyed.</li>
+        <li>Keep the shipping paper and packaging; the investigation will need them.</li>
+      </ol>
+      <h3>Reporting incidents (171.15, 171.16)</h3>
+      <p>When fire, breakage, spillage or suspected radioactive contamination involves Class 7 material in transport, the carrier must call the <b>National Response Center at 800-424-8802</b> as soon as practical, and no later than 12 hours after the incident. This includes loading, unloading and temporary storage. A written Hazardous Materials Incident Report (DOT Form F 5800.1) follows within 30 days. Shippers usually take part, because the carrier will call the emergency response number on the shipping paper.</p>
+      <p class="cite">Sources: 10 CFR 20.1906; 49 CFR 171.15, 171.16, 172.704(a)(3), 173.443, 175.705; Emergency Response Guidebook guides 161–166.</p>
+    </div>
+    <div class="kc" data-m="7"></div>
+  </section>
+
+  <section id="m8" hidden>
+    <p class="mnum">Module 9 · Security</p>
+    <h2>Security awareness</h2>
+    <p class="lede">Radioactive material can be stolen or misused. Every hazmat employee needs to recognize a security risk and know how to respond.</p>
+    <div class="lesson">
+      <h3>What security awareness means for you</h3>
+      <ul>
+        <li><b>Know who you hand packages to.</b> Verify the courier's identity against the expected pickup, and refuse release if something does not match.</li>
+        <li><b>Control information.</b> Shipment schedules, routes, contents and storage locations are need-to-know. Do not share them with callers you cannot verify.</li>
+        <li><b>Keep packages secure.</b> Packages waiting for pickup or after delivery stay in a locked or attended area, not on an open dock.</li>
+        <li><b>Notice and report.</b> Report missing or tampered packages, unexpected visitors, unusual questions, and anyone photographing the dock. Report to your supervisor and the RSO right away.</li>
+      </ul>
+      <h3>Signs that something is wrong</h3>
+      <ul>
+        <li>A package arrives with its seal broken, its tape replaced, or a different weight than expected.</li>
+        <li>A shipment is overdue and the carrier cannot say where it is.</li>
+        <li>Someone without a reason to be there is on the dock, or asks to "hold" a package for a colleague.</li>
+        <li>Shipping documents or labels are requested by someone outside the process.</li>
+      </ul>
+      <p>Do not confront anyone. Keep the package secure, note descriptions and times, and report to security and the RSO. A missing package of licensed material is also reported to the NRC or your Agreement State under your license.</p>
+      <h3>When a security plan is required (172.800)</h3>
+      <p>Some Class 7 shipments require a written security plan:</p>
+      <ul>
+        <li>IAEA Code of Conduct Category 1 and 2 materials,</li>
+        <li>NRC Category 1 and 2 quantities, listed in 10 CFR Part 37, Appendix A, and</li>
+        <li>highway route controlled quantities.</li>
+      </ul>
+      <p>The plan covers personnel security, unauthorized access, and en-route security. Employees covered by it need <b>in-depth security training</b> on the plan itself (172.704(a)(5)), within 90 days of any revision. NRC Part 37 adds its own rules for these quantities: background checks, advance notice of shipments, and monitored transport.</p>
+      <p>Most diagnostic and therapeutic radiopharmaceutical shipments are far below these thresholds. Large sealed sources, such as blood irradiator or teletherapy sources, may not be.</p>
+      <p class="cite">Sources: 49 CFR 172.704(a)(4)–(5), 172.800–172.804; 10 CFR Part 37.</p>
+    </div>
+    <h3 class="practice">Practice: security calls</h3>
+    <div id="scases"></div>
+    <div class="kc" data-m="8"></div>
+  </section>
+
+  <section id="m9" hidden>
+    <p class="mnum">Module 10 · Function-specific</p>
+    <h2>Your role</h2>
+    <p class="lede">Choose the role closest to your job. Each track applies the earlier modules to the tasks you actually do. Your choice also appears on your training record.</p>
+    <div class="seg" id="trackSel" style="margin:6px 0 4px"><button data-v="nm" aria-pressed="false">Nuclear medicine department</button><button data-v="rp" aria-pressed="false">Radiopharmacy</button><button data-v="cr" aria-pressed="false">Courier or driver</button><button data-v="rl" aria-pressed="false">Research laboratory</button></div>
+    <p class="note" id="trackHint">Choose a track to begin.</p>
+
+    <div class="track-body" data-t="nm" hidden>
+      <div class="lesson">
+        <h3>What a nuclear medicine department ships</h3>
+        <p>Departments mostly <b>receive</b> packages and <b>return</b> them: empty unit-dose pigs, used generators, unused doses and empty transport boxes going back to the radiopharmacy. Each return is a shipment, and the person preparing it is a hazmat employee.</p>
+        <h3>Receiving</h3>
+        <ul>
+          <li>Check that packages from the radiopharmacy arrive at the agreed location. Deliveries outside working hours need a secured location set up in advance.</li>
+          <li>Wipe-test and survey under 10 CFR 20.1906 within the time limits, and log the results.</li>
+          <li>Check the contents against the order before use. A wrong nuclide or activity is a medical event risk as well as a transport problem.</li>
+        </ul>
+        <h3>Empty packaging (173.428)</h3>
+        <p>A pig or box ships as empty packaging, <b>UN2908</b>, only if all of these are true:</p>
+        <ul>
+          <li>It is in unimpaired condition and securely closed.</li>
+          <li>Internal contamination is no more than 100 times the 173.443(a) limits.</li>
+          <li>The outside meets the 173.443(a) contamination limit.</li>
+          <li>Every old Radioactive label is removed, obliterated or covered.</li>
+          <li>The EMPTY label (172.450) is affixed, and the outside is marked UN2908.</li>
+        </ul>
+        <p>Survey before you call it empty. A residue reading means it is not empty packaging. Let it decay, or classify it as the material it holds.</p>
+        <h3>Generators and unused doses</h3>
+        <p>A used Mo-99/Tc-99m generator still holds Mo-99, so it is <b>not</b> empty packaging. Return it in its original Type A package with labels and a shipping paper, following the supplier's return instructions. An unused dose returned in its pig is a radioactive shipment. Classify it by activity and surface reading, as excepted (UN2910) or Type A (UN2915), with the matching labels and paper.</p>
+      </div>
+      <h3 class="practice">Practice: return an empty pig</h3>
+      <p>Put the steps in the order you would do them at the bench.</p>
+      <div class="lab">
+        <div class="steps" id="steps"></div>
+        <div class="bench"><div class="pkgview"><svg id="pig" viewBox="0 0 400 300" role="img" aria-label="Empty package return preview"></svg></div><div id="pigFb"></div></div>
+      </div>
+      <h3 style="margin-top:22px">On the dock</h3>
+      <div id="ncases"></div>
+      <div class="kc" data-m="9" data-t="nm"></div>
+    </div>
+
+    <div class="track-body" data-t="rp" hidden>
+      <div class="lesson">
+        <h3>What a radiopharmacy ships</h3>
+        <p>A radiopharmacy offers dozens of packages a day: unit doses, multi-dose vials and therapy doses, mostly in Type A (Specification 7A) packages by courier. Volume is the risk. One wrong label repeated across a route is many violations.</p>
+        <h3>Building each package</h3>
+        <ul>
+          <li>Use the 7A design exactly as tested: the same pig, absorbent, inner container and closure. Do not substitute parts.</li>
+          <li>Survey every finished package for surface dose rate and dose rate at 1 m, and assign the TI and label category from your readings.</li>
+          <li>Enter the activity at the time of shipment, or the maximum during transport, in SI units.</li>
+        </ul>
+        <h3>Totes and overpacks</h3>
+        <p>When several packages travel in one tote, the tote is an overpack. Label it with "mixed" contents if the nuclides differ, the total activity, and either the summed TI or a measured TI for a rigid overpack. Pick the category from the tote's own readings, and mark it "OVERPACK" unless the inner labels can be seen.</p>
+        <h3>Papers and the hand-off</h3>
+        <ul>
+          <li>One shipping paper may list every package on a route, but each entry needs its own radionuclide, activity, category and TI.</li>
+          <li>The emergency response number must be answered at all hours while doses are on the road, including early-morning runs.</li>
+          <li>Hand packages only to the scheduled courier. Confirm the vehicle's total TI stays within 50, and that Yellow-III triggers placards.</li>
+          <li>Returns accepted from customers must be surveyed when they arrive, the same as any incoming package.</li>
+        </ul>
+      </div>
+      <h3 class="practice">Practice: the morning run</h3>
+      <div id="rpcases"></div>
+      <div class="kc" data-m="9" data-t="rp"></div>
+    </div>
+
+    <div class="track-body" data-t="cr" hidden>
+      <div class="lesson">
+        <h3>The driver's duties</h3>
+        <p>As the carrier's employee you accept, load, carry and deliver packages. The shipper prepares the package, but once it is in your vehicle, these duties are yours.</p>
+        <ul>
+          <li><b>Accept only correct packages:</b> intact, labeled on two sides, marked with the UN number, and matching the shipping paper.</li>
+          <li><b>Papers:</b> keep the shipping paper within reach while driving. When you leave the cab, put it on the driver's seat or in the door pocket.</li>
+          <li><b>Load limits:</b> keep the total TI at 50 or less, and keep Yellow packages the table distance from the cab. With a total TI of 8, that means at least 0.9 m (3 ft).</li>
+          <li><b>Securing:</b> block and brace packages so they cannot shift, and keep them away from undeveloped film.</li>
+          <li><b>Placards:</b> display RADIOACTIVE placards on all four sides whenever a Yellow-III package is aboard.</li>
+          <li><b>Delivery:</b> deliver to the address and person agreed with the consignee. Never leave packages in an unsecured place.</li>
+        </ul>
+        <h3>If you are in a crash</h3>
+        <ol>
+          <li>Make the scene safe and call 911. Tell responders you carry radioactive material, and hand them the shipping paper.</li>
+          <li>Stay clear of damaged packages and keep others back, upwind where possible.</li>
+          <li>Call the emergency response number on the shipping paper and your dispatcher.</li>
+          <li>Your company reports to the National Response Center within 12 hours if there is breakage, spillage or suspected contamination.</li>
+        </ol>
+      </div>
+      <h3 class="practice">Practice: on the route</h3>
+      <div id="crcases"></div>
+      <div class="kc" data-m="9" data-t="cr"></div>
+    </div>
+
+    <div class="track-body" data-t="rl" hidden>
+      <div class="lesson">
+        <h3>What a research laboratory ships</h3>
+        <p>Labs ship samples to collaborators, return sources to vendors and send waste for disposal. Shipments are less frequent than in a radiopharmacy, which makes errors more likely. Most institutions require that every Class 7 shipment goes through radiation safety or environmental health and safety (EHS). Never hand a package to a carrier yourself.</p>
+        <h3>Classifying lab material</h3>
+        <ul>
+          <li><b>Mixtures:</b> add up each nuclide's activity divided by its A<sub>2</sub>. If the sum is 1 or less, Type A is allowed. For excepted limits, use the same fraction method against the Table 4 limits.</li>
+          <li><b>Sealed sources:</b> use A<sub>1</sub> only if you have a current special form certificate. Otherwise treat the source as normal form, under A<sub>2</sub>.</li>
+          <li><b>Instruments and articles,</b> such as devices that contain sources, may qualify as excepted packages (UN2911) under 173.424 if they meet its limits.</li>
+        </ul>
+        <h3>Dry ice and other hazards</h3>
+        <p>Samples shipped on dry ice add Class 9, UN1845. The package must vent carbon dioxide gas, and by air it must be marked with the net mass of dry ice. The carrier must also agree to the shipment in advance (173.217). Airlines also apply IATA marking and labeling rules for dry ice. Biological samples may also be UN3373, Category B, or Division 6.2. Each additional hazard brings its own marking, labeling and training requirements. Ask the RSO or EHS.</p>
+        <h3>International shipments</h3>
+        <p>Shipping outside the U.S. may need an NRC export license or a general license under 10 CFR Part 110. It also needs the consignee's license or permit in the receiving country and international air rules (IATA DGR). Plan these weeks ahead.</p>
+      </div>
+      <h3 class="practice">Practice: lab requests</h3>
+      <div id="rlcases"></div>
+      <div class="kc" data-m="9" data-t="rl"></div>
+    </div>
+  </section>
+
+  <section id="m10" hidden>
+    <p class="mnum">Final exam</p>
+    <h2>Final exam</h2>
+    <p class="lede">Twenty questions drawn from all ten modules. You need 16 correct (80%) to pass. You may retake it.</p>
     <form id="quiz"></form>
     <div class="seg" style="margin-top:12px"><button class="btn main" id="grade" type="button">Submit answers</button><button class="btn" id="retry" type="button" hidden>Try again</button></div>
     <div id="score"></div>
   </section>
 
-  <section id="m8" hidden>
+  <section id="m11" hidden>
+    <p class="mnum">Training record</p>
     <h2>Your training record</h2>
-    <p class="lede">49 CFR 172.704(d) lists what your employer must keep. Pass the test, enter your details, and you get the record to print and give to your employer to certify. Aegis keeps a copy of your completion.</p>
+    <p class="lede">49 CFR 172.704(d) lists what your employer must keep. Pass the exam and enter your details to get a record to print. Your employer signs it to certify your training. Aegis keeps a copy of your completion.</p>
     <div id="recArea" style="margin-top:18px"></div>
   </section>
 
   </main>
 </div></div>
 
-<footer class="g"><div class="wrap"><p style="margin:0"><b>Aegis Health Physics</b> · Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT) · info@aegishealthphysics.com</p><p class="note" style="margin:0">Version 1.1, December 2026. Covers 49 CFR for all modes, with a nuclear medicine returns module with an ICAO/IATA and IMDG overview; air shippers' employers must still assess competency every 24 months. Not an IATA-accredited course.</p></div></footer>
+<footer class="g"><div class="wrap"><p style="margin:0"><b>Aegis Health Physics</b> · Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT) · Knoxville, Tennessee · info@aegishealthphysics.com</p><p class="note" style="margin:0">Version 2.0, December 2026. Covers 49 CFR for highway and air, with rail and vessel limits and an ICAO/IATA overview. Employers of air shippers must still confirm competency every 24 months. Not an IATA-accredited course.</p></div></footer>
 
 <script src="aegis-config.js"></script>
 <script src="aegis-cert.js"></script>
@@ -287,88 +824,145 @@ s+=`<g transform="translate(490,170)"><rect x="0" y="0" width="70" height="100" 
 s+=`<text x="423" y="390" font-size="16" text-anchor="middle" fill="#d9d1de" font-family="Archivo,Arial,sans-serif">0.32 mrem/h at 1 m → TI 0.4</text>`;
 h.innerHTML=s}
 
-const mods=[['Classify','15 min'],['Label and TI','15 min'],['Shipping paper','15 min'],['Placards','10 min'],['Nuclear medicine returns','15 min'],['Every mode','20 min'],['Security','10 min'],['Test','20 min'],['Training record','5 min']];
-const done=new Set();try{JSON.parse(localStorage.getItem('aegisDotRam')||'[]').forEach(x=>done.add(x))}catch(e){}
-let cur=0;
-function mark1(i){done.add(i);try{localStorage.setItem('aegisDotRam',JSON.stringify([...done]))}catch(e){}rail()}
+const mods=[['The rules','10 min'],['Class 7 basics','12 min'],['Choosing the package','12 min'],['Marking and labeling','12 min'],['Shipping papers','10 min'],['Highway, rail, vessel','10 min'],['Air transport','12 min'],['Safety and incidents','10 min'],['Security','7 min'],['Your role','12 min'],['Final exam','15 min'],['Training record','5 min']];
+const LS='aegisDotRam2';
+const done=new Set();try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(x=>done.add(x))}catch(e){}
+let cur=0,track='';try{track=localStorage.getItem(LS+'Track')||''}catch(e){}
+function mark1(i){done.add(i);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}rail()}
 function rail(){$('rail').innerHTML=mods.map((m,i)=>`<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}"><i>${done.has(i)?'✓':i+1}</i><span>${m[0]}<small>${m[1]}</small></span></button></li>`).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
-function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();if(i===1)lab();if(i===5)modes();if(i===8)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
+function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();if(i===3)lab();if(i===6)modes();if(i===11)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
 $('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true)};
 const segs=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)};
+function seed(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
 
-/* module 1: classify */
-const NUC=[['P-32',0.5,0.5],['H-3',40,40],['C-14',40,3],['S-35',40,3],['I-125',20,3],['I-131',3,0.7],['F-18',1,0.6],['Lu-177',30,0.7],['Cs-137',2,0.6],['Co-60',0.4,0.4],['Am-241',10,0.001]];
+/* knowledge checks: [question, correct, [wrong], why] */
+const KC={
+0:[['A nuclear medicine technologist prepares an empty pig for return to the radiopharmacy. For that task, the technologist is:','A hazmat employee who must be trained',['Exempt, because the pig is empty','Covered only by the radioactive materials license','A hazmat employee only if they also drive'],'Anyone whose job directly affects hazmat transport safety is a hazmat employee, whatever the job title (171.8).'],
+ ['A new employee starts preparing shipments before finishing training. This is allowed only if:','They work under direct supervision of a trained employee and finish training within 90 days',['Their supervisor signs the papers','They have a radiation safety certificate','The shipments are excepted packages'],'172.704(c)(1).'],
+ ['How often must ground (DOT) hazmat training be repeated?','At least every 3 years',['Every year','Every 24 months','Only when the rules change'],'172.704(c)(2). Air training under ICAO and IATA is expected every 24 months.']],
+1:[['200 mCi of Lu-177 is written on the shipping paper as:','7.4 GBq (200 mCi)',['200 mCi','0.2 Ci (7.4 GBq)','7.4 MBq'],'SI units first; curies may follow in parentheses. 200 × 37 MBq = 7,400 MBq = 7.4 GBq.'],
+ ['A liquid radiopharmaceutical is compared against:','A₂, because it is normal form',['A₁, because it is a liquid','A₁, because it is medical','Neither; medical material is exempt'],'A₁ is only for certified special form material.'],
+ ['The highest reading at 1 m is 0.32 mrem/h. The transport index is:','0.4',['0.3','3.2','0.32'],'Round up to the first decimal place.']],
+2:[['An excepted package (limited quantity) may read at most this much on its surface:','0.005 mSv/h (0.5 mrem/h)',['0.5 mSv/h (50 mrem/h)','2 mSv/h (200 mrem/h)','There is no limit for excepted packages'],'173.421(b).'],
+ ['Normal form material above A₂ must ship in:','A Type B package under an NRC certificate',['Two Type A packages','A Type A package with extra lead','An excepted package'],'Type A is limited to A₂ for normal form.'],
+ ['Before shipping in a Type B package, your licensee must:','Be registered with the NRC as a user of that package design',['Repaint the package','Retest the package design','Nothing beyond normal labeling'],'10 CFR 71.17(c)(3).']],
+3:[['A package reads 60 mrem/h on contact and 0.4 mrem/h at 1 m. The label is:','Yellow-III',['Yellow-II','White-I','Exclusive use only'],'Use the higher category. The TI points to Yellow-II, but the surface reading points to Yellow-III.'],
+ ['How many Radioactive labels go on a package, and where?','Two, on opposite sides',['One, on top','Two, on top and bottom','One on each of four sides'],'172.403(f).'],
+ ['A rigid tote holds three Yellow-II packages with TIs of 0.3, 0.4 and 0.5. Without measuring the tote, its TI is:','1.2, the sum',['0.5, the highest','0.4, the average','0, because it is an overpack'],'172.403(h). A rigid overpack may instead use a direct measurement.']],
+4:[['The basic description on a shipping paper runs in this order:','UN number, proper shipping name, hazard class',['Proper shipping name, UN number, class','Class, UN number, proper shipping name','Any order, as long as all three appear'],'172.202(b).'],
+ ['The emergency response telephone number must be:','Monitored at all times while the material is in transport',['The RSO\'s office line during business hours','The carrier\'s customer service number','Needed only for Yellow-III'],'172.604.'],
+ ['A shipper keeps a copy of a Class 7 shipping paper for:','2 years from carrier acceptance',['90 days','1 year','3 years'],'172.201(e). Hazardous waste is 3 years.']],
+5:[['A van carries one Yellow-III package and no others. Placards:','RADIOACTIVE placards on all four sides',['Not needed, because it weighs under 1,001 lb','One placard on the rear','Only if the TI is over 10'],'For Class 7, Yellow-III triggers placards at any quantity (172.504).'],
+ ['The total TI in a non-exclusive use vehicle may not exceed:','50',['10','100','200'],'177.842(a).'],
+ ['Total TI aboard is 8. Yellow packages must be at least this far from the cab:','0.9 m (3 ft)',['0.3 m (1 ft)','2.1 m (7 ft)','No minimum'],'177.842(b) table: 5.1 to 10.0 needs 0.9 m.']],
+6:[['The highest TI for one package on a passenger aircraft is:','3.0',['1.0','10.0','50'],'175.700(b). Cargo aircraft allow 10.0.'],
+ ['A Type A air shipment needs:','A Shipper\'s Declaration for Dangerous Goods',['Only the air waybill','No paperwork for medical material','A bill of lading only'],'ICAO Technical Instructions and the IATA DGR.'],
+ ['On passenger aircraft, Class 7 material in Type A packages may go only:','For research, medical diagnosis or treatment',['On international flights','If its TI is zero','In the cabin'],'175.700(a).']],
+7:[['A labeled package holding more than a Type A quantity arrives at 10 a.m. on a workday. It must be surveyed:','Within 3 hours',['Within 24 hours','By the end of the week','Only if it looks damaged'],'10 CFR 20.1906(c).'],
+ ['A box arrives crushed and wet. First:','Do not open it; keep people back and call radiation safety',['Open it to check the vial','Move it to the hot lab to survey it','Sign for it and report later'],'Damaged packages are surveyed for both contamination and radiation, and handled to limit spread.'],
+ ['A carrier must call the National Response Center about a Class 7 spill within:','12 hours',['30 days','1 hour','24 hours'],'171.15. The written report follows within 30 days (171.16).']],
+8:[['A caller asks when your lab ships its sealed sources and which carrier you use. You:','Give no details and report the call',['Answer; schedules are not secret','Ask them to email instead','Refer them to the carrier'],'Shipping schedules are need-to-know.'],
+ ['A security plan is required for:','NRC Category 1 and 2 quantities and highway route controlled quantities, among others',['Every Class 7 shipment','Only air shipments','No radioactive shipments'],'172.800(b)(15).']],
+'nm':[['A pig in the returns bin reads 2 mrem/h on contact. It:','Is not empty packaging; hold it to decay or ship it classified',['Ships as UN2908 anyway','Ships as UN2908 with extra tape','Goes in regular trash'],'Empty packaging is a status the pig must earn (173.428).'],
+ ['A used Mo-99/Tc-99m generator is returned as:','A labeled Type A package with a shipping paper, per the supplier',['Empty packaging, UN2908','Regular freight','An excepted article, UN2911'],'It still contains Mo-99.']],
+'rp':[['A tote holds Tc-99m and F-18 doses. The tote label contents read:','Mixed',['Tc-99m','F-18','Nothing; overpacks are not labeled'],'172.403(h).'],
+ ['The emergency number for a 4 a.m. dose run must be:','Answered at all times while doses are in transport',['The pharmacy\'s daytime line','Optional for Type A','The courier\'s office number'],'172.604.']],
+'cr':[['You leave the cab to make a delivery. The shipping paper goes:','On the driver\'s seat or in the door pocket',['With you, in your pocket','In the cargo area with the packages','Anywhere in the vehicle'],'177.817(e).'],
+ ['Your load has a total TI of 54 and is not exclusive use. You:','Refuse or split the load to bring the total to 50 or less',['Drive carefully','Add placards and go','Move packages closer to the cab'],'177.842(a).']],
+'rl':[['A sealed source has no current special form certificate. You classify it against:','A₂, as normal form',['A₁','Neither; sources are exempt','The manufacturer\'s label only'],'Special form needs its certificate.'],
+ ['Samples on dry ice going by air need, besides the Class 7 requirements:','Carbon dioxide venting, the net mass of dry ice marked, and carrier agreement',['Nothing more; dry ice is not regulated','Only a "Keep frozen" sticker','A Type B package'],'173.217; dry ice is Class 9, UN1845.']]};
+const kcDone={};
+function renderKC(){document.querySelectorAll('.kc').forEach(el=>{const key=el.dataset.t||el.dataset.m,list=KC[key];kcDone[key]=kcDone[key]||new Set();
+ el.innerHTML=`<h3>Check your understanding</h3><p class="note">Answer each question correctly to complete this module.</p>`+list.map((q,i)=>`<div class="case"><p><b>${i+1}. ${q[0]}</b></p><div class="opts" data-q="${i}">${seed([[q[1],1],...q[2].map(w=>[w,0])],i*13+7+String(key).length).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok?' '+list[qi][3]:''}</div>`;if(ok)kcDone[key].add(qi);if(kcDone[key].size===list.length){const m=+el.dataset.m;if(!el.dataset.t||el.dataset.t===track)mark1(m)}}})}
+
+/* module 3 practice: classify */
+const NUC=[['F-18',1,0.6],['Tc-99m',10,4],['I-123',6,3],['I-125',20,3],['I-131',3,0.7],['Lu-177',30,0.7],['Ga-68',0.5,0.5],['Mo-99 (domestic)',1,0.74],['Ra-223',0.4,0.007],['P-32',0.5,0.5],['H-3',40,40],['C-14',40,3],['S-35',40,3],['Cs-137',2,0.6],['Co-60',0.4,0.4],['Am-241',10,0.001]];
 $('nuc').innerHTML=NUC.map((n,i)=>`<option value="${i}">${n[0]}  (A₁ ${n[1]}, A₂ ${n[2]} TBq)</option>`).join('');
 let sf='n',stt='liquid',CLS={};
-segs('sf',v=>{sf=v;cls();t1.add('sf')});segs('st',v=>{stt=v;cls();t1.add('st')});
+segs('sf',v=>{sf=v;cls()});segs('st',v=>{stt=v;cls()});
 const toMci=tbq=>tbq/3.7e-5;
 const fmtCi=v=>v>=1000?(v/1000).toPrecision(3)+' Ci':v>=1?v.toPrecision(3)+' mCi':(v*1000).toPrecision(3)+' µCi';
 const fmtBq=mci=>{const b=mci*3.7e7;return b>=1e12?(b/1e12).toPrecision(3)+' TBq':b>=1e9?(b/1e9).toPrecision(3)+' GBq':b>=1e6?(b/1e6).toPrecision(3)+' MBq':(b/1e3).toPrecision(3)+' kBq'};
 function cls(){const n=NUC[+$('nuc').value],act=Math.max(0,+$('act').value||0),A=sf==='s'?n[1]:n[2],Aname=sf==='s'?'A₁':'A₂';
  const h3w=n[0]==='H-3'&&sf==='n'&&stt==='liquid',exF=sf==='s'?1e-3:(stt==='liquid'?1e-4:1e-3),exLim=h3w?toMci(0.037):toMci(exF*A),aLim=toMci(A);
  let v,c,un;if(act<=exLim){v='Excepted package';c='ok';un='UN2910'}else if(act<=aLim){v='Type A package';c='ok';un=sf==='s'?'UN3332':'UN2915'}else{v='Type B package required';c='bad';un='UN2916 (B(U))'}
- CLS={n:n[0],act,un,v};
+ CLS={n:n[0].replace(' (domestic)',''),act,un,v};
  $('cls').textContent=`${n[0]}, ${act} mCi, ${sf==='s'?'special':'normal'} form`;
  const lo=Math.log10(exLim/100),hi=Math.log10(aLim*100),P=x=>Math.min(100,Math.max(0,(Math.log10(Math.max(x,1e-12))-lo)/(hi-lo)*100));
  $('scale').innerHTML=`<div class="band" style="left:0;width:${P(exLim)}%;background:color-mix(in srgb,var(--ok) 35%,transparent)"></div><div class="band" style="left:${P(exLim)}%;width:${P(aLim)-P(exLim)}%;background:color-mix(in srgb,var(--yel) 60%,transparent)"></div><div class="band" style="left:${P(aLim)}%;right:0;background:color-mix(in srgb,var(--bad) 30%,transparent)"></div><div class="tick" style="left:${P(exLim)}%"></div><div class="tick" style="left:${P(aLim)}%"></div><div class="tl" style="left:${P(exLim)}%">Excepted ≤ ${fmtCi(exLim)}</div><div class="tl" style="left:${Math.min(88,P(aLim))}%;top:88px">${Aname} = ${fmtCi(aLim)}</div><div class="you" style="left:${P(act)}%">You: ${fmtCi(act)}</div>`;
- $('clsv').innerHTML=`<div class="verdict ${c}"><b>${v}, ${un}</b>${c==='bad'?`Activity is ${(act/aLim).toFixed(1)} times ${Aname}. A Type B package needs a certified design and its certificate holder's instructions; stop and involve the RSO.`:v.startsWith('Excepted')?'No labels; UN number on the outside, Radioactive on the inner packaging. Survey still has to show 0.5 mrem/h or less at the surface.'+(h3w?' Tritiated water uses its own Table 4 limits by concentration; the most restrictive, 0.037 TBq (1 Ci), is applied here.':''):`Activity is ${(act/aLim*100).toPrecision(2)}% of ${Aname}. Use a DOT Specification 7A Type A package, two labels, and shipping papers.`}</div><div class="math">Activity on the label and shipping paper in SI units: <b>${fmtBq(act)}</b> (${act} mCi may follow in parentheses).</div>`;
- return true}
-const t1=new Set();['nuc','act'].forEach(id=>$(id).addEventListener('input',()=>{t1.add(id);cls();if(t1.size>=2)mark1(0)}));
+ $('clsv').innerHTML=`<div class="verdict ${c}"><b>${v}, ${un}</b>${c==='bad'?`Activity is ${(act/aLim).toFixed(1)} times ${Aname}. A Type B package needs a certified design and NRC user registration. Stop and involve the RSO.`:v.startsWith('Excepted')?'No labels. UN2910 on the outside and "Radioactive" on the inner packaging. The surface must still read 0.5 mrem/h or less.'+(h3w?' Tritiated water has its own Table 4 limits by concentration; the most restrictive, 0.037 TBq (1 Ci), is applied here.':''):`Activity is ${(act/aLim*100).toPrecision(2)}% of ${Aname}. Use a DOT Specification 7A Type A package, two labels and a shipping paper.`}</div><div class="math">Activity on the label and paper in SI units: <b>${fmtBq(act)}</b> (${act} mCi may follow in parentheses).</div>`}
+['nuc','act'].forEach(id=>$(id).addEventListener('input',cls));
 
-/* module 2: label and TI */
+/* module 4 practice: label */
 const CAT=[['White-I','0','0.5 or less'],['Yellow-II','over 0 to 1','over 0.5 to 50'],['Yellow-III','over 1 to 10','over 50 to 200'],['Yellow-III, exclusive use','over 10','over 200 to 1,000']];
 function lab(){const s=Math.max(0,+$('surf').value||0),o=Math.max(0,+$('one').value||0);let ti=o<=0.05?0:Math.ceil(o*10-1e-9)/10;
- let ci=ti===0&&s<=0.5?0:ti<=1&&s<=50?1:ti<=10&&s<=200?2:s<=1000?3:4;
- const byTi=ti===0?0:ti<=1?1:ti<=10?2:3,byS=s<=0.5?0:s<=50?1:s<=200?2:s<=1000?3:4;
+ const byTi=ti===0?0:ti<=1?1:ti<=10?2:3,byS=s<=0.5?0:s<=50?1:s<=200?2:s<=1000?3:4,ci=Math.max(byTi,byS);
  $('cat').tBodies[0].innerHTML=CAT.map((c,i)=>`<tr class="${i===ci?'on':''}"><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
  const roman=ci===0?'I':ci===1?'II':'III';
  $('lab').innerHTML=ci>3?'':radLabel(roman,CLS.n||'',CLS.act?fmtBq(CLS.act):'',ci===0?'':ti.toFixed(1));
- $('lfb').innerHTML=ci>3?`<div class="verdict bad"><b>Not permitted</b>A surface reading over 1,000 mrem/h cannot be shipped this way.</div>`:`<div class="verdict ok"><b>TI ${ti.toFixed(1)} → ${CAT[ci][0]}</b>${byTi!==byS?`The ${byS>byTi?'surface reading':'TI'} sets the category here, because it calls for the higher one. `:''}${ci>=2?'Vehicle must display RADIOACTIVE placards.':'No placard for this package alone.'}${ci===3?' Exclusive use shipment required.':''}${o>0&&o<=0.05?' A TI of 0.05 or less may be taken as zero.':''}</div>`;return ci}
-const t2=new Set();['surf','one'].forEach(id=>$(id).addEventListener('input',()=>{t2.add(id);lab();if(t2.size>=2)mark1(1)}));
+ $('lfb').innerHTML=ci>3?`<div class="verdict bad"><b>Not permitted</b>A surface reading over 1,000 mrem/h cannot be shipped this way.</div>`:`<div class="verdict ok"><b>TI ${ti.toFixed(1)} → ${CAT[ci][0]}</b>${byTi!==byS?`The ${byS>byTi?'surface reading':'TI'} sets the category here, because it calls for the higher one. `:''}${ci>=2?'The vehicle must display RADIOACTIVE placards.':'No placard for this package alone.'}${ci===3?' Exclusive use shipment required.':''}${o>0&&o<=0.05?' A TI of 0.05 or less may be taken as zero.':''}</div>`}
+['surf','one'].forEach(id=>$(id).addEventListener('input',lab));
 
-/* module 3: shipping paper */
+/* module 5 practice: shipping paper */
 const PAPER=[['Basic description','UN2915, Radioactive material, Type A package, non-special form, non fissile or fissile-excepted, 7',0],['Radionuclide','Lu-177',0],['Physical and chemical form','Liquid; lutetium chloride in dilute HCl',0],['Activity','200 mCi',1,'Activity must be in SI units: 7.4 GBq, with (200 mCi) allowed after it. 172.203(d)'],['Label category','RADIOACTIVE YELLOW-II',0],['Transport index','(blank)',1,'Every Yellow-II and Yellow-III package needs its TI on the shipping paper. 172.203(d)'],['Emergency response telephone','Call the RSO during business hours',1,'Must be a number monitored at all times the material is in transport, by someone who knows the hazards and response. 172.604'],['Shipper certification','This is to certify that the above-named materials are properly classified, described, packaged, marked and labeled, and are in proper condition for transportation according to the applicable regulations of the Department of Transportation.',0],['Consignee','University radiopharmacy, receiving dock',0]];
 const flag=new Set();
 function paper(chk){$('paper').innerHTML=`<h3>Shipping paper</h3>`+PAPER.map((p,i)=>`<button type="button" class="pl ${chk?(p[2]?'hit':(flag.has(i)?'flag':'')):(flag.has(i)?'flag':'')}" data-i="${i}"><span>${p[0]}</span>${esc(p[1])}</button>`).join('')}
 $('paper').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const i=+b.dataset.i;flag.has(i)?flag.delete(i):flag.add(i);paper(false);$('pfb').innerHTML=''};
-$('pcheck').onclick=()=>{const errs=PAPER.map((p,i)=>p[2]?i:-1).filter(i=>i>=0),f=errs.filter(i=>flag.has(i)).length,x=[...flag].filter(i=>!errs.includes(i)).length,ok=f===3&&!x;paper(true);$('pfb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'All three found.':`${f} of 3 found${x?`, ${x} flagged that were correct`:''}.`}</b><ul>${errs.map(i=>`<li>${PAPER[i][3]}</li>`).join('')}</ul></div>`;if(ok)mark1(2)};
+$('pcheck').onclick=()=>{const errs=PAPER.map((p,i)=>p[2]?i:-1).filter(i=>i>=0),f=errs.filter(i=>flag.has(i)).length,x=[...flag].filter(i=>!errs.includes(i)).length,ok=f===3&&!x;paper(true);$('pfb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'All three found.':`${f} of 3 found${x?`, ${x} flagged that were correct`:''}.`}</b><ul>${errs.map(i=>`<li>${PAPER[i][3]}</li>`).join('')}</ul></div>`};
 $('preset').onclick=()=>{flag.clear();paper(false);$('pfb').innerHTML=''};
 
-/* modules 4, 5 and 7: cases */
-function cases(el,list,modIdx){const got=new Set();el.innerHTML=list.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${seed(c.slice(1,4),i*5+3).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`;if(ok)got.add(box.dataset.c);if(got.size===list.length)(typeof modIdx==='function'?modIdx():mark1(modIdx))}}
-function seed(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
+/* scenario practice (does not gate completion) */
+function cases(el,list){el.innerHTML=list.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${seed(c.slice(1,4),i*5+3).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`}}
 cases($('pcases'),[
- ['One Yellow-III package of Co-60 sources goes on a delivery van.',['RADIOACTIVE placards on all four sides of the vehicle',1],['No placard; one package is under the weight threshold',0],['A placard on the front only',0],'Yellow-III means a placard at any quantity (49 CFR 172.504, Table 1).'],
- ['Five Yellow-II packages with TIs of 0.4 each share one vehicle.',['No Class 7 placard is required for Yellow-II packages',1],['Placards, because there are five packages',0],['Placards, because total TI exceeds 1',0],'Placarding follows the label category; the TI total matters for the vehicle limit of 50 in non-exclusive use.'],
- ['A package reads 300 mrem/h on contact.',['It can only go as an exclusive use shipment, labeled Yellow-III',1],['Yellow-II is fine if the TI is low',0],['Ship it by regular courier with extra tape',0],'Over 200 mrem/h at the surface requires exclusive use, up to 1,000 mrem/h.']],3);
+ ['One Yellow-III package of Co-60 sources goes on a delivery van.',['RADIOACTIVE placards on all four sides of the vehicle',1],['No placard; one package is under the weight threshold',0],['A placard on the front only',0],'Yellow-III means placards at any quantity (172.504, Table 1).'],
+ ['Five Yellow-II packages with TIs of 0.4 each share one vehicle.',['No Class 7 placard is required for Yellow-II packages',1],['Placards, because there are five packages',0],['Placards, because the total TI exceeds 1',0],'Placarding follows the label category. The total TI of 2.0 sets the distance from the cab: 0.6 m.'],
+ ['A package reads 300 mrem/h on contact.',['It can only go as an exclusive use shipment, labeled Yellow-III',1],['Yellow-II is fine if the TI is low',0],['Ship it by regular courier with extra tape',0],'Over 200 mrem/h at the surface requires exclusive use, up to 1,000 mrem/h.']]);
 cases($('scases'),[
- ['Someone calls asking which days your lab ships its Cs-137 sources and on which carrier.',['Give no details; report the call to the RSO or security',1],['Answer, since the schedule is not secret',0],['Ask them to email the question',0]],
  ['At pickup, the courier\'s badge does not match the name on the pickup confirmation.',['Hold the package and verify with the carrier before release',1],['Release it; the truck has the right logo',0],['Release it and note the name',0]],
- ['Your shipment is a highway route controlled quantity.',['A security plan and in-depth security training apply, plus preferred routes',1],['Security awareness alone is enough',0],['Only the carrier needs security training',0],'49 CFR 172.800 and 172.704(a)(5).']],6);
+ ['A package waiting for pickup has been left on an open loading dock over lunch.',['Move it to the locked or attended staging area and tell the RSO',1],['Leave it; pickup is soon',0],['Put a sign on it',0],'Unattended packages invite theft and tampering.'],
+ ['Your shipment is a highway route controlled quantity.',['A security plan and in-depth security training apply, plus preferred routes',1],['Security awareness alone is enough',0],['Only the carrier needs security training',0],'172.800 and 172.704(a)(5).']]);
+cases($('ncases'),[
+ ['A box arrives at the hot lab dock crushed and wet at one corner.',['Isolate it, do not open it, keep people back and call radiation safety',1],['Open it to see whether the vial broke',0],['Accept it and log the damage later',0],'It must be surveyed for contamination and radiation (20.1906), and the incident may be reportable (171.15).'],
+ ['A unit dose of Tc-99m comes back unused in its pig, and the radiopharmacy wants it returned.',['Classify it: check activity against the excepted limit and the surface reading, then mark UN2910 or label it Type A',1],['Ship it as UN2908 because it is a return',0],['Send it with the courier unmarked; the pharmacy knows what it is',0],'A pig with activity inside is a radioactive shipment.'],
+ ['A driver you have never seen asks to pick up the returns cart, and his name is not on the courier schedule.',['Do not release the packages; verify with the courier company and tell your supervisor',1],['Release them, since returns are low risk',0],['Have him sign the log and let him take them',0],'Security awareness applies to returns too.']]);
+cases($('rpcases'),[
+ ['A finished Tc-99m unit dose reads 8 mrem/h on contact and 0.12 mrem/h at 1 m.',['Yellow-II, TI 0.2',1],['White-I, TI 0',0],['Yellow-II, TI 0.1',0],'Round 0.12 up to 0.2; both readings point to Yellow-II.'],
+ ['The 5 a.m. route vehicle will carry packages with a total TI of 47, plus one more package with a TI of 4.',['Move that package to another vehicle; 51 exceeds the 50 limit',1],['Send it; 51 is close enough',0],['Remove its labels',0],'177.842(a).'],
+ ['A courier arrives early and the usual driver is not with him.',['Confirm with the courier company before releasing packages',1],['Release them; the van is marked',0],['Release only the excepted packages',0]]]);
+cases($('crcases'),[
+ ['At pickup, one box has a Yellow-II label on only one side and a torn corner.',['Refuse it until the shipper fixes it',1],['Take it and tape the corner',0],['Take it; one label is enough for short trips',0],'Accept only intact, correctly labeled packages.'],
+ ['Your packages total TI 12, and the cargo area puts them 1.0 m from your seat.',['Move them back to at least 1.2 m',1],['That is fine; 0.9 m is enough',0],['Put them on the passenger seat instead',0],'Total TI 10.1 to 20.0 needs 1.2 m (177.842(b)).'],
+ ['The receiving dock is closed when you arrive at 2 a.m.',['Follow the consignee\'s after-hours instructions for a secure location, or keep the packages',1],['Leave them by the door',0],['Leave them with the security guard\'s coffee',0]]]);
+cases($('rlcases'),[
+ ['A collaborator needs 2 mCi of P-32 and 0.5 mCi of S-35 in one package (normal form).',['Type A is fine: 0.074/0.5 + 0.0185/3 ≈ 0.15, well under 1',1],['Type B is needed because there are two nuclides',0],['Excepted, because each is small',0],'Mixture rule 173.433: the sum of the fractions of A₂ must be 1 or less.'],
+ ['A postdoc wants to ship I-125 samples on dry ice by express air tomorrow.',['Route it through radiation safety or EHS and confirm the carrier accepts both Class 7 and dry ice',1],['Drop it at the courier counter',0],['Ship it by mail to save time',0]],
+ ['A vendor asks you to return a sealed Cs-137 source, but you cannot find its special form certificate.',['Classify it as normal form against A₂ and ask the vendor for the certificate',1],['Use A₁; all sealed sources are special form',0],['Ship it as an excepted article',0]]]);
 
-/* every mode */
-let mode='hwy';const t4=new Set();
-segs('mode',v=>{mode=v;t4.add(v);modes();if(t4.size>=3)mark1(5)});
+/* modes */
+let mode='hwy';
+segs('mode',v=>{mode=v;modes()});
 ['mti','mn','mmed','mbm'].forEach(id=>$(id).addEventListener('input',modes));
 const PIC={hwy:`<rect x="70" y="50" width="190" height="80" rx="6" fill="var(--kraft)"/><path d="M260 70h50l30 30v30h-80z" fill="var(--ink)"/><rect x="270" y="78" width="34" height="22" fill="var(--card)"/><circle cx="110" cy="134" r="16" fill="var(--ink)"/><circle cx="300" cy="134" r="16" fill="var(--ink)"/>`,
  rail:`<rect x="50" y="46" width="300" height="78" rx="4" fill="var(--kraft)"/><rect x="40" y="124" width="320" height="8" fill="var(--ink)"/><circle cx="90" cy="140" r="12" fill="var(--ink)"/><circle cx="125" cy="140" r="12" fill="var(--ink)"/><circle cx="275" cy="140" r="12" fill="var(--ink)"/><circle cx="310" cy="140" r="12" fill="var(--ink)"/><line x1="20" x2="380" y1="154" y2="154" stroke="var(--soft)" stroke-width="3"/>`,
  pax:`<path d="M40 92 L330 80 Q372 82 372 92 Q372 102 330 104 L40 100 Z" fill="var(--ink)"/><path d="M180 88 L230 30 L252 30 L224 90Z M180 96 L230 150 L252 150 L224 94Z M60 90 L46 60 L64 60 L86 90Z" fill="var(--ink)"/>${Array.from({length:12},(_,i)=>`<circle cx="${120+i*16}" cy="88" r="3" fill="var(--yel)"/>`).join('')}`,
  cao:`<path d="M40 92 L330 80 Q372 82 372 92 Q372 102 330 104 L40 100 Z" fill="var(--ink)"/><path d="M180 88 L230 30 L252 30 L224 90Z M180 96 L230 150 L252 150 L224 94Z M60 90 L46 60 L64 60 L86 90Z" fill="var(--ink)"/><text x="290" y="96" font-size="11" font-weight="800" fill="var(--yel)" font-family="Archivo,Arial,sans-serif">CARGO</text>`,
  ves:`<path d="M30 100 L370 100 L340 140 L60 140Z" fill="var(--ink)"/>${[0,1,2,3,4].map(i=>`<rect x="${70+i*52}" y="${64+(i%2)*6}" width="48" height="${36-(i%2)*6}" fill="${i%2?'var(--mag)':'var(--kraft)'}"/>`).join('')}<path d="M0 150 Q50 140 100 150 T200 150 T300 150 T400 150" fill="none" stroke="var(--soft)" stroke-width="3"/>`};
+const SEP=[[1,'0.3 m'],[5,'0.6 m'],[10,'0.9 m'],[20,'1.2 m'],[30,'1.5 m'],[40,'1.8 m'],[50,'2.1 m']];
 function modes(){const ti=Math.max(0,+$('mti').value||0),n=Math.max(1,Math.round(+$('mn').value||1)),tot=+(ti*n).toFixed(1),med=$('mmed').checked,bm=$('mbm').checked;
  const c=[];const add=(ok,t)=>c.push([ok,t]);
- if(mode==='hwy'||mode==='rail'){add(ti<=10,`TI per package ${ti} ${ti<=10?'is within 10':'is over 10: exclusive use only'}`);add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50 per '+(mode==='hwy'?'vehicle':'car'):'is over 50: split the load or ship exclusive use'}`);add(true,ti>1?'Yellow-III packages aboard: RADIOACTIVE placards required':'No Yellow-III: no Class 7 placard');add(true,`Keep Yellow-II and Yellow-III packages away from occupied areas: at least 0.9 m, more as total TI rises (${mode==='hwy'?'177.842':'174.700'})`)}
- if(mode==='pax'){add(med,med?'Purpose is research, medical diagnosis or treatment':'Passenger aircraft carry Class 7 only for research, medical diagnosis or treatment (excepted packages aside)');add(!bm,bm?'Type B(M) packages are forbidden on passenger aircraft':'Not Type B(M)');add(ti<=3,`TI per package ${ti} ${ti<=3?'is within 3.0':'is over 3.0'}`);add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50':'is over 50'}`);add(true,'Yellow packages go on the cargo compartment floor');add(true,'Shipper\'s Declaration for Dangerous Goods under ICAO/IATA; staff trained every 24 months')}
- if(mode==='cao'){add(ti<=10,`TI per package ${ti} ${ti<=10?'is within 10.0':'is over 10.0'}`);add(tot<=200,`Total TI ${tot} ${tot<=200?'is within 200':'is over 200'}`);add(true,bm?'Type B(M) allowed on cargo aircraft if not vented':'Package type acceptable');add(true,'Shipper\'s Declaration for Dangerous Goods under ICAO/IATA; staff trained every 24 months')}
- if(mode==='ves'){add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50 per hold':'is over 50 for one hold: spread across holds'}`);add(tot<=200,`Total TI ${tot} ${tot<=200?'is within 200 per vessel':'is over 200 for the vessel'}`);add(true,'International voyages follow the IMDG Code; IMDG training can cover the function-specific part')}
+ if(mode==='hwy'||mode==='rail'){add(ti<=10,`TI per package ${ti} ${ti<=10?'is within 10':'is over 10: exclusive use only'}`);add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50 per '+(mode==='hwy'?'vehicle':'car'):'is over 50: split the load or ship exclusive use'}`);add(true,ti>1?'A Yellow-III package is aboard, so RADIOACTIVE placards are required':'No Yellow-III package, so no Class 7 placard');const d=SEP.find(x=>tot<=x[0]);add(true,tot>0&&d?`Keep Yellow packages at least ${d[1]} from occupied space (${mode==='hwy'?'177.842':'174.700'})`:'Separation from occupied space follows the total TI table')}
+ if(mode==='pax'){add(med,med?'Purpose is research, medical diagnosis or treatment':'Passenger aircraft carry Class 7 only for research, medical diagnosis or treatment (excepted packages aside)');add(!bm,bm?'Type B(M) packages are forbidden on passenger aircraft':'Not Type B(M)');add(ti<=3,`TI per package ${ti} ${ti<=3?'is within 3.0':'is over 3.0'}`);add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50':'is over 50'}`);add(true,'Yellow packages go on the floor of the cargo compartment');add(true,'Shipper\'s Declaration for Dangerous Goods; staff trained within 24 months')}
+ if(mode==='cao'){add(ti<=10,`TI per package ${ti} ${ti<=10?'is within 10.0':'is over 10.0'}`);add(tot<=200,`Total TI ${tot} ${tot<=200?'is within 200':'is over 200'}`);add(true,bm?'Type B(M) allowed on cargo aircraft if not vented':'Package type acceptable');add(true,'Cargo Aircraft Only label if the package cannot go on passenger aircraft; Shipper\'s Declaration required')}
+ if(mode==='ves'){add(tot<=50,`Total TI ${tot} ${tot<=50?'is within 50 per hold':'is over 50 for one hold: spread across holds'}`);add(tot<=200,`Total TI ${tot} ${tot<=200?'is within 200 per vessel':'is over 200 for the vessel'}`);add(true,'International voyages follow the IMDG Code')}
  const ok=c.every(x=>x[0]);
  $('mpic').innerHTML=PIC[mode];
  $('mout').innerHTML=`<div class="verdict ${ok?'ok':'bad'}"><b>${ok?'Acceptable for this mode':'Not acceptable as loaded'}</b><ul style="margin:6px 0 0;padding-left:18px">${c.map(x=>`<li style="color:${x[0]?'inherit':'var(--bad)'}">${x[1]}</li>`).join('')}</ul></div>`}
 
-/* module 5: nuclear medicine returns */
-const ST=[['Survey the inside of the pig and box; contamination within 100 times the 173.443(a) limits','survey'],['Close the pig and box securely; packaging undamaged','close'],['Remove or cover every old Radioactive label','cover'],['Apply the EMPTY label','empty'],['Mark the outside UN2908','un']];
-let order=[3,0,4,2,1],k=0;const nmDone=new Set();const nmCheck=t=>{nmDone.add(t);if(nmDone.size===2)mark1(4)};
+/* nuclear medicine track: empty pig */
+const ST=[['Survey and wipe the inside of the pig and box: within 100 times the 173.443(a) limits'],['Close the pig and box securely; packaging undamaged'],['Remove, obliterate or cover every old Radioactive label'],['Affix the EMPTY label'],['Mark the outside UN2908']];
+let order=[3,0,4,2,1],k=0;
 function pig(){let s=`<rect x="0" y="262" width="400" height="38" fill="var(--line)" opacity=".5"/>`;
  const covered=k>2,emp=k>3,un=k>4,closed=k>1;
  s+=box(60,110,220,152,44,(covered?`<rect x="90" y="124" width="104" height="104" fill="#e9e3d6" stroke="#bfb49c"/><text x="142" y="182" font-size="12" text-anchor="middle" fill="#7a6f5c" font-family="Archivo,Arial,sans-serif">label covered</text>`:lbl(radLabel('II','Tc-99m','—','—'),88,120,110))+(emp?lbl(emptyLabel,96,128,96):'')+(un?mark(232,250,'UN2908',20):''));
@@ -376,43 +970,56 @@ function pig(){let s=`<rect x="0" y="262" width="400" height="38" fill="var(--li
  s+=`<g transform="translate(320,170)"><rect x="-26" y="0" width="52" height="70" rx="8" fill="#8d8a93"/><ellipse cx="0" cy="0" rx="26" ry="8" fill="#b3b0b8"/>${k>0?'<text x="0" y="40" font-size="11" text-anchor="middle" fill="#fff" font-family="Archivo,Arial,sans-serif" font-weight="700">surveyed</text>':''}</g>`;
  $('pig').innerHTML=s}
 function steps(){$('steps').innerHTML=order.map(i=>{const d=i<k;return `<button class="step ${d?'done':''}" data-i="${i}" ${d?'disabled':''}><i>${d?i+1:'·'}</i><span>${ST[i][0]}</span></button>`}).join('')}
-$('steps').onclick=e=>{const b=e.target.closest('.step');if(!b||b.disabled)return;const i=+b.dataset.i;if(i===k){k++;$('pigFb').innerHTML=k===5?`<div class="fb good"><b>Ready to return.</b> Survey first, because a pig that fails the contamination check is not empty packaging. Cover the old labels before the EMPTY label goes on, so the package never shows both. Training and incident reporting still apply.</div>`:'';if(k===5)nmCheck('pig')}else{$('pigFb').innerHTML=`<div class="fb bad"><b>Not yet.</b> ${k===0?'Start by proving it is empty: survey and wipe.':'Something has to happen before that step.'}</div>`}steps();pig()};
-cases($('ncases'),[
- ['A box arrives at the hot lab dock crushed and wet at one corner.',['Isolate it, do not open it, keep people back and call radiation safety',1],['Open it to see whether the vial broke',0],['Accept it and log the damage later',0],'Damage or leakage may be reportable under 49 CFR 171.15 and 171.16, and 10 CFR 20.1906 sets the receipt survey.'],
- ['A pig in the returns bin reads 2 mrem/h on contact.',['Pull it from the return: it is not empty; let it decay or ship it with the right classification',1],['Ship it as UN2908 anyway; pigs are always empty packaging',0],['Wrap it in more tape',0],'Empty packaging is a status the pig has to earn, not a default.'],
- ['A unit dose of Tc-99m comes back unused in its pig, and the radiopharmacy wants it returned.',['Classify it like any other shipment: check the activity against the excepted limit and the surface reading against 0.5 mrem/h, then mark it UN2910 or label it as Type A',1],['Ship it as UN2908 because it is a return',0],['Return it with the courier with no markings; the pharmacy knows what it is',0],'A pig with activity inside is a radioactive shipment, not empty packaging. Module 1 does the math.'],
- ['A driver you have never seen asks to pick up the returns cart, and his name is not on the courier schedule.',['Do not release the packages; verify with the courier company and tell your supervisor',1],['Release them, since returns are low risk',0],['Have him sign the log and let him take them',0],'Security awareness applies to every hazmat employee, returns included.']
-],()=>nmCheck('cases'));
+$('steps').onclick=e=>{const b=e.target.closest('.step');if(!b||b.disabled)return;const i=+b.dataset.i;if(i===k){k++;$('pigFb').innerHTML=k===5?`<div class="fb good"><b>Ready to return.</b> Survey first, because a pig that fails the contamination check is not empty packaging. Cover the old labels before the EMPTY label goes on, so the package never shows both.</div>`:''}else{$('pigFb').innerHTML=`<div class="fb bad"><b>Not yet.</b> ${k===0?'Start by proving it is empty: survey and wipe.':'Something has to happen before that step.'}</div>`}steps();pig()};
 
-/* module 7: test */
-const Q=[['A normal form Type A package may contain up to:','A₂',['A₁','10⁻³ A₂','10 A₂']],
-['A special form (sealed) source is compared with:','A₁',['A₂','10⁻⁴ A₂','Its decay constant']],
+/* role track */
+const TRACKS={nm:{name:'Nuclear medicine department',fn:['Receives and surveys Class 7 packages','Prepares returns: empty packaging, generators and unused doses','Signs shipping papers for returns']},
+ rp:{name:'Radiopharmacy',fn:['Classifies, packages, labels and marks Type A and excepted packages','Prepares shipping papers and signs as shipper','Hands packages to carriers and accepts returns']},
+ cr:{name:'Courier or driver',fn:['Accepts, loads and secures Class 7 packages','Transports Class 7 packages by highway and carries shipping papers','Delivers packages and responds to incidents']},
+ rl:{name:'Research laboratory',fn:['Classifies and packages laboratory shipments, including mixtures','Prepares shipping papers with the RSO or EHS','Receives and opens Class 7 packages']}};
+function showTrack(t){track=t;try{localStorage.setItem(LS+'Track',t)}catch(e){}
+ document.querySelectorAll('.track-body').forEach(el=>el.hidden=el.dataset.t!==t);
+ [...$('trackSel').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===t));
+ $('trackHint').textContent=t?`Track: ${TRACKS[t].name}. You can switch tracks at any time; the one you finish appears on your record.`:'Choose a track to begin.';
+ if(kcDone[t]&&kcDone[t].size===KC[t].length)mark1(9)}
+segs('trackSel',showTrack);
+
+/* final exam: 20 questions */
+const Q=[['Who must receive hazmat training?','Anyone whose job directly affects the safety of hazmat transport, whatever their title',['Only drivers','Only the person who signs the shipping paper','Only radiation safety staff']],
+['Ground hazmat training must be repeated at least every:','3 years',['Year','5 years','10 years']],
+['A normal form Type A package may contain up to:','A₂',['A₁','10⁻³ A₂','10 A₂']],
+['A special form (sealed) source with a current certificate is compared with:','A₁',['A₂','10⁻⁴ A₂','Its half-life']],
 ['The transport index is:','The highest dose rate at 1 m in mrem/h, rounded up to the first decimal',['The surface dose rate in mrem/h','The activity in mCi divided by 10','The highest dose rate at 2 m']],
 ['Surface 30 mrem/h and TI 0.6 calls for:','Yellow-II',['White-I','Yellow-III','Exclusive use only']],
-['The highest TI allowed for one package on a passenger aircraft is:','3.0',['1.0','10.0','50']],
-['Which label requires RADIOACTIVE placards on the vehicle?','Yellow-III',['White-I','Yellow-II','Any label over 10 packages']],
-['Activity on the shipping paper must be shown:','In SI units, with customary units allowed in parentheses',['In curies only','In counts per minute','In either unit, shipper\'s choice']],
-['On a passenger aircraft, Class 7 material (other than excepted packages) may be carried only:','For research, medical diagnosis or treatment',['If the TI is zero','On international flights','With a Type B(M) package']],
+['Surface 80 mrem/h and TI 0.6 calls for:','Yellow-III',['Yellow-II','White-I','No label; it is under the TI limit']],
+['The surface limit for an excepted package is:','0.5 mrem/h',['5 mrem/h','2 mrem/h','50 mrem/h']],
+['The removable contamination limit for beta and gamma emitters on a package surface is:','4 Bq/cm² (240 dpm/cm²)',['0.4 Bq/cm²','40 Bq/cm²','No limit if the package is Type A']],
+['Activity on the shipping paper and label must be shown:','In SI units, with customary units allowed in parentheses',['In curies only','In counts per minute','In either unit, shipper\'s choice']],
+['On a shipping paper, the basic description is:','UN number, proper shipping name, hazard class, in that order',['Proper shipping name, class, UN number','Radionuclide, activity, TI','Any order']],
 ['The emergency response telephone number must be:','Monitored at all times while the material is in transport',['The RSO\'s business line','The carrier\'s number','Optional for Type A']],
-['Normal form material above A₂ must ship in:','A certified Type B package',['Two Type A packages','An excepted package','A Type A package with extra shielding']],
-['A security plan is required for:','Certain shipments, including highway route controlled quantities',['Every Class 7 shipment','Only air shipments','No Class 7 shipments']],
-['Training records must be kept for:','The preceding 3 years of training and 90 days after the job ends',['1 year','5 years','Only until the next training']],
-['Empty Class 7 packaging being returned is marked:','UN2908',['UN2910','UN2915','No UN number is needed']],
-['Internal contamination in empty packaging may not exceed:','100 times the 173.443(a) limits',['The 173.443(a) limits exactly','10 times the 173.443(a) limits','There is no limit once it is empty']],
-['The highest surface dose rate allowed on an excepted package is:','0.5 mrem/h',['5 mrem/h','2 mrem/h','50 mrem/h']]];
+['Which label requires RADIOACTIVE placards on the vehicle?','Yellow-III',['White-I','Yellow-II','Any label, once over 1,001 lb']],
+['The total TI in a non-exclusive use highway vehicle may not exceed:','50',['10','100','200']],
+['The highest TI for one package on a passenger aircraft is:','3.0',['1.0','10.0','50']],
+['On a passenger aircraft, Class 7 Type A packages may be carried only:','For research, medical diagnosis or treatment',['If the TI is zero','On international flights','In the passenger cabin']],
+['A licensee must survey a labeled incoming package for contamination no later than:','3 hours after receipt during working hours',['24 hours','The next business week','Only when the package is damaged']],
+['Empty Class 7 packaging being returned is marked:','UN2908, with the EMPTY label and old labels covered',['UN2910 with Yellow-II labels','UN2915','No marking; empty packages are unregulated']],
+['A security plan is required for:','Certain shipments, including NRC Category 1 and 2 quantities and highway route controlled quantities',['Every Class 7 shipment','Only air shipments','No Class 7 shipments']],
+['The employer keeps each hazmat employee\'s training record for:','The preceding 3 years of training, and 90 days after the employee leaves hazmat duties',['1 year','5 years','Only until the next training']]];
+const PASS=16;
 function quiz(){$('quiz').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b><ol>${seed([q[1],...q[2]],i*7+11).map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${o}</label></li>`).join('')}</ol></div>`).join('');$('score').innerHTML='';$('retry').hidden=true}
-let score=0,passed=false;try{score=+(localStorage.getItem('aegisDotRamScore')||0);passed=score>=12}catch(e){}
-$('grade').onclick=()=>{let c=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=12;try{localStorage.setItem('aegisDotRamScore',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of 15 correct.</b> ${passed?'Passed. Go to the training record.':'Below the 12 needed. Correct answers are outlined; review and try again.'}</div>`;$('retry').hidden=passed;if(passed)mark1(7)};
+let score=0,passed=false;try{score=+(localStorage.getItem(LS+'Score')||0);passed=score>=PASS}catch(e){}
+$('grade').onclick=()=>{let c=0,blank=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(!v)blank++;if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=PASS;try{localStorage.setItem(LS+'Score',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of ${Q.length} correct.</b> ${passed?'Passed. Go to the training record.':`Below the ${PASS} needed.${blank?` ${blank} left blank.`:''} Correct answers are outlined; review the modules and try again.`}</div>`;$('retry').hidden=passed;if(passed)mark1(10)};
 $('retry').onclick=quiz;
 
 /* record */
-const COURSE='DOT Hazmat Shipper Training: Radioactive Materials, version 1.1 (December 2026). General awareness; function-specific classification (173.425, 173.431, 173.435), excepted and empty packaging and nuclear medicine returns (173.421, 173.422, 173.428), labeling and transport index (172.403), shipping papers (172.202, 172.203(d), 172.604), placarding (172.504); highway, rail, air and vessel requirements (177.842, 174.700, 175.700, 176.704, ICAO/IATA and IMDG overview); safety; security awareness and in-depth security overview.';
-function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass the test first.</b> The training record is issued after a passing score.</div>';return}
-AegisComplete({mount:'recArea',course:'DOT Hazmat Shipper Training: Radioactive Materials',courseId:'AEGIS-DOT-RAM',version:'1.1',score,total:15,dot:true,materials:COURSE,functions:['Classifies, labels and offers Class 7 packages','Prepares and returns excepted and empty packages','Signs shipping papers as shipper','Receives and opens Class 7 packages','Supervises shipping staff'],onDone:()=>mark1(8)})}
+const MODS_COVERED=['Regulatory framework and hazmat employee training (49 CFR 171, 172.704)','Class 7 fundamentals: A₁/A₂, units, transport index, limits (173.403, 173.433–173.443)','Package selection: excepted, Type A, Type B (173.410–173.431)','Marking and labeling (172.301, 172.310, 172.403)','Shipping papers and emergency response information (172.200–172.604)','Highway, rail and vessel transport (172.504, 177.842, 174.700, 176.704)','Air transport (175.700–175.705; ICAO Technical Instructions and IATA DGR overview)','Safety, receiving and incident reporting (10 CFR 20.1906; 171.15–171.16)','Security awareness and security plans (172.704(a)(4), 172.800)'];
+const COURSE='DOT Hazmat Shipper Training: Radioactive Materials, version 2.0 (December 2026). Self-paced online course, about 2 hours, with a 20-question final exam. Materials and completion records are kept by Aegis Health Physics.';
+function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass the final exam first.</b> The training record is issued after a passing score.</div>';return}
+ const t=TRACKS[track];
+ AegisComplete({mount:'recArea',course:'DOT Hazmat Shipper Training: Radioactive Materials',courseId:'AEGIS-DOT-RAM',version:'2.0',score,total:Q.length,dot:true,materials:COURSE,modules:MODS_COVERED.concat(t?['Role track: '+t.name]:[]),detail:t?'Role track: '+t.name:'',functions:t?t.fn:Object.values(TRACKS).flatMap(x=>x.fn),statement:'Online training was completed and tested in accordance with 49 CFR Part 172, Subpart H, for general awareness, function-specific, safety and security awareness training in the transport of Class 7 (radioactive) material by highway and air.',onDone:()=>mark1(11)})}
 
-rail();cls();lab();paper(false);steps();pig();quiz();go(0);
+renderKC();rail();cls();lab();paper(false);steps();pig();quiz();if(track)showTrack(track);go(0);
 }
 </script>
-
 </body>
 </html>
