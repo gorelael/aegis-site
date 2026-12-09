@@ -73,7 +73,7 @@
       '<div class="ac-grid"><div class="ac-mods">' + (mods ? '<h4>Modules covered in this course</h4><ul>' + mods + '</ul>' : '') + '</div>' +
       '<div><p class="ac-stmt">' + esc(stmt) + '</p>' +
       '<img class="ac-sigimg" alt="Signature of Lael W. Gore" src="' + SIG + '">' +
-      '<div class="ac-sigline">Authorized signature of the provider<br>' + esc(C.signerTitle || "Lael W. Gore, MS, CNMT · Aegis Health Physics") + '</div></div></div>' +
+      '<div class="ac-sigline">Authorized signature of the provider<br>' + esc(C.signerTitle || "Lael W. Gore, MBA, MS, CNMT, PET, RT(R)(MR) · Aegis Health Physics") + '</div></div></div>' +
       '<div class="ac-meta"><span>Certificate ID ' + esc(id) + '</span><span>Course ' + esc(o.courseId) + (o.version ? ', version ' + esc(o.version) : '') + '</span><span>Records: Aegis Health Physics, Knoxville, Tennessee · ' + esc(C.email || "") + '</span></div>' +
       '</div></div>';
     if (o.dot) {
