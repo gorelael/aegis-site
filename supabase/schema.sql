@@ -78,3 +78,11 @@ grant select on public.exam_summary to authenticated;
 -- 6. One-time purchase details (added for the $199 model)
 alter table public.subscriptions add column if not exists stripe_payment_intent_id text;
 alter table public.subscriptions add column if not exists amount_paid int;
+
+-- 7. Table permissions. Newer Supabase projects do not grant these automatically.
+grant usage on schema public to anon, authenticated, service_role;
+grant all on public.subscriptions, public.questions, public.attempts to service_role;
+grant usage, select on all sequences in schema public to service_role, authenticated;
+grant select on public.subscriptions, public.questions to authenticated;
+grant select, insert, delete on public.attempts to authenticated;
+grant execute on function public.is_subscriber() to authenticated;
