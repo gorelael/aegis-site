@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Dashboard | Aegis Health Physics</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#0B2A4A;--ink:#263746;--mut:#5C6B7A;--line:#D5DEE7;--bg:#F3F6F9;--gold:#E5AC00;--ok:#1d7a46;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 16px}
+header .in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px;letter-spacing:.02em}header b span{color:var(--gold)}
+header button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
+h1{margin:0 0 4px;color:var(--navy);font-size:24px}h2{margin:0 0 12px;color:var(--navy);font-size:18px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 20px}
+form{display:flex;flex-direction:column;gap:10px;max-width:380px}
+label{font-weight:600;font-size:14px}
+input{min-height:46px;padding:0 12px;border:1px solid #C9D5E2;border-radius:8px;font:inherit}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;min-height:46px;font:inherit;font-weight:700;cursor:pointer}
+.msg{padding:10px 12px;border-radius:8px;background:var(--bg);font-size:15px}.msg.err{background:#FCEBEA;color:#8a1c15}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.tile .v{font-size:28px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.tile .k{font-size:13px;color:var(--mut)}
+.mode{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.mode.test{background:#FFF4D6;color:#8a6400}.mode.live{background:#E6F6EE;color:var(--ok)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+td.num,th.num{text-align:right}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.pill.y{background:#E6F6EE;color:var(--ok)}.pill.n{background:#EEF1F4;color:var(--mut)}.pill.r{background:#FCEBEA;color:var(--bad)}
+.filter{min-height:40px;width:100%;max-width:320px;margin-bottom:12px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.links a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--navy);text-decoration:none;background:#fff}
+.links a b{display:block}.links a small{color:var(--mut)}
+.links a:hover{border-color:var(--navy)}
+.empty{color:var(--mut);font-size:15px;padding:8px 0}
+</style>
+</head>
+<body>
+<header><div class="in"><b>AEGIS <span>·</span> Owner Dashboard</b><span id="who"></span></div></header>
+<main id="root"><div class="panel"><p class="msg">Loading…</p></div></main>
+<script>
+const root=document.getElementById("root"),who=document.getElementById("who");let sb,session;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(c,cur="usd")=>new Intl.NumberFormat("en-US",{style:"currency",currency:cur.toUpperCase()}).format((c||0)/100);
+const day=d=>d?new Date(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"—";
+async function init(){
+  try{const c=await (await fetch("/api/config")).json();sb=supabase.createClient(c.supabaseUrl,c.supabaseAnonKey)}
+  catch(e){root.innerHTML='<div class="panel"><p class="msg err">Could not reach the site settings. Try again shortly.</p></div>';return}
+  session=(await sb.auth.getSession()).data.session;
+  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
+  route();
+}
+function route(){who.innerHTML="";if(!session)return signIn();
+  const b=document.createElement("button");b.textContent="Sign out";b.onclick=()=>sb.auth.signOut();who.append(b);load()}
+function signIn(){
+  root.innerHTML=`<div class="panel"><h1>Owner sign-in</h1><p class="sub">Use the same email and password as the study app. Only administrator accounts can see this dashboard.</p>
+  <form id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">Sign in</button></form><div id="out" style="margin-top:12px"></div></div>`;
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const out=document.getElementById("out");out.innerHTML="";
+    const r=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});
+    if(r.error)out.innerHTML=`<p class="msg err">${esc(r.error.message)}</p>`};
+}
+async function load(){
+  root.innerHTML='<div class="panel"><p class="msg">Loading your numbers…</p></div>';
+  const r=await fetch("/api/admin",{headers:{Authorization:"Bearer "+session.access_token}});
+  const d=await r.json().catch(()=>({error:"The dashboard did not answer."}));
+  if(!r.ok){root.innerHTML=`<div class="panel"><h1>No access</h1><p class="msg err">${esc(d.error)}</p></div>`;return}
+  render(d);
+}
+let students=[],sortKey="joined",sortDir=-1;
+function render(d){
+  students=d.students||[];const t=d.totals||{};const mode=d.stripeMode||"test";
+  root.innerHTML=`
+  <h1>Overview <span class="mode ${mode==="live"?"live":"test"}">${mode==="live"?"LIVE":"TEST MODE"}</span></h1>
+  <p class="sub">Updated ${esc(new Date(d.generatedAt).toLocaleString())} · <a href="#" id="rf">Refresh</a></p>
+  ${(d.problems||[]).length?`<div class="panel"><p class="msg err">${d.problems.map(esc).join("<br>")}</p></div>`:""}
+  <div class="tiles">
+    <div class="tile"><div class="v">${t.accounts??0}</div><div class="k">Accounts</div></div>
+    <div class="tile"><div class="v">${t.withAccess??0}</div><div class="k">With paid access</div></div>
+    <div class="tile"><div class="v">${money(t.revenue)}</div><div class="k">Revenue, last 50 payments</div></div>
+    <div class="tile"><div class="v">${money(t.revenue30)}</div><div class="k">Revenue, last 30 days</div></div>
+    <div class="tile"><div class="v">${t.activeStudents30??0}</div><div class="k">Studied in last 30 days</div></div>
+    <div class="tile"><div class="v">${(t.answered??0).toLocaleString()}</div><div class="k">Questions answered</div></div>
+  </div>
+  <div class="panel"><h2>Students</h2><input class="filter" id="q" placeholder="Filter by email" aria-label="Filter by email"><div class="tw" id="st"></div></div>
+  <div class="panel"><h2>Recent payments</h2><div class="tw">${payTable(d.payments||[])}</div></div>
+  <div class="panel"><h2>Under the hood</h2><div class="links">
+    <a href="https://dashboard.stripe.com/${mode==="live"?"":"test/"}payments" target="_blank" rel="noopener"><b>Stripe</b><small>Payments, refunds, receipts</small></a>
+    <a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener"><b>Supabase</b><small>Accounts and database tables</small></a>
+    <a href="https://app.netlify.com/" target="_blank" rel="noopener"><b>Netlify</b><small>Deploys, function logs, credits</small></a>
+    <a href="https://github.com/gorelael/aegis-site" target="_blank" rel="noopener"><b>GitHub</b><small>Site code and change history</small></a>
+    <a href="/api/health" target="_blank" rel="noopener"><b>Setup check</b><small>Are all the keys working?</small></a>
+  </div><p class="sub" style="margin:12px 0 0">Course completions from the training courses arrive by email, not here.</p></div>`;
+  document.getElementById("rf").onclick=e=>{e.preventDefault();load()};
+  document.getElementById("q").oninput=drawStudents;drawStudents();
+}
+const cols=[["email","Email"],["joined","Joined"],["access","Access"],["accessUntil","Access until"],["answered","Answered","num"],["score","Score","num"],["lastStudied","Last studied"],["lastSignIn","Last sign-in"]];
+function drawStudents(){
+  const q=(document.getElementById("q").value||"").toLowerCase();
+  const rows=students.filter(s=>(s.email||"").toLowerCase().includes(q)).map(s=>({...s,score:s.answered?Math.round(100*s.correct/s.answered):-1}));
+  rows.sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (x>y?1:x<y?-1:0)*sortDir});
+  const el=document.getElementById("st");
+  if(!rows.length){el.innerHTML='<p class="empty">No students yet.</p>';return}
+  el.innerHTML=`<table><thead><tr>${cols.map(([k,l,c])=>`<th class="${c||""}" data-k="${k}">${l}${sortKey===k?(sortDir<0?" ▾":" ▴"):""}</th>`).join("")}</tr></thead><tbody>${rows.map(s=>`<tr>
+    <td>${esc(s.email)}${s.confirmed?"":' <span class="pill n">unconfirmed</span>'}</td><td>${day(s.joined)}</td>
+    <td>${s.access?'<span class="pill y">Paid</span>':s.status==="refunded"?'<span class="pill r">Refunded</span>':'<span class="pill n">None</span>'}</td>
+    <td>${day(s.accessUntil)}</td><td class="num">${s.answered}</td><td class="num">${s.score<0?"—":s.score+"%"}</td>
+    <td>${day(s.lastStudied)}</td><td>${day(s.lastSignIn)}</td></tr>`).join("")}</tbody></table>`;
+  el.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortKey===k?-sortDir:-1;sortKey=k;drawStudents()});
+}
+function payTable(p){
+  if(!p.length)return '<p class="empty">No payments yet.</p>';
+  return `<table><thead><tr><th>Date</th><th>Customer</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${p.map(x=>`<tr>
+    <td>${day(x.date)}</td><td>${esc(x.email||"—")}</td><td class="num">${money(x.amount,x.currency)}</td>
+    <td>${x.refunded>=x.amount&&x.amount>0?'<span class="pill r">Refunded</span>':x.refunded>0?'<span class="pill r">Part refunded</span>':x.paid?'<span class="pill y">Paid</span>':'<span class="pill n">'+esc(x.status)+'</span>'}</td></tr>`).join("")}</tbody></table>`;
+}
+init();
+</script>
+</body>
+</html>
