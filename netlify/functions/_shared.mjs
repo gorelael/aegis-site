@@ -18,7 +18,10 @@ export async function userFrom(req) {
   const h = req.headers.get("authorization") || "";
   const token = h.startsWith("Bearer ") ? h.slice(7) : null;
   if (!token) return null;
-  const { data, error } = await admin().auth.getUser(token);
+  // Verify the user's token with the public key so sign-in checks don't depend on the secret key.
+  const pub = createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { auth: { persistSession: false } });
+  const { data, error } = await pub.auth.getUser(token);
+  if (error) console.log("userFrom: token check failed:", error.message);
   return error ? null : data.user;
 }
 
