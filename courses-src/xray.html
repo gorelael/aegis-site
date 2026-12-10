@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>X-ray Operator Radiation Safety</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-5.2 -5.2 10.4 10.4%27%3E%3Ccircle r=%275%27 fill=%27%23ffd400%27/%3E%3Ccircle r=%271%27 fill=%27%238a1f7a%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#15111a,#f2eef4);--soft:light-dark(#5a5361,#b8afbd);--line:light-dark(#e3dde6,#38303f);--card:light-dark(#f8f6f9,#1c1821);--yel:#ffd400;--mag:light-dark(#8a1f7a,#e07ad0);--magd:#8a1f7a;--ok:light-dark(#1d7a44,#5fd393);--bad:light-dark(#b3261e,#ff8a80);--night:#15111a;--kraft:light-dark(#c9a46a,#9c7c4c);--kraftd:light-dark(#a88449,#7a5f37);--kraftl:light-dark(#dcbd88,#b8975f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--yel);color:#15111a;padding-block:10px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:17px}
+.logo svg{width:28px;height:28px;color:var(--magd)}
+.top small{font-weight:700;font-size:14px}
+.hero{background:var(--night);color:#f4f0f6;padding-block:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{display:inline-block;background:var(--yel);color:#15111a;font-weight:800;font-size:14px;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+h1{font-weight:800;font-stretch:72%;font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-.01em;margin:0 0 16px}
+.hero p{font-size:18px;color:#d9d1de;max-width:46ch;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid #3a3242;padding-top:14px}
+.facts b{display:block;font-size:24px;font-weight:800;font-stretch:80%;color:var(--yel)}
+.facts span{font-size:14px;color:#b9b0bf}
+.scene{position:relative;aspect-ratio:5/3.4;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.body .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:clamp(24px,3vw,44px)}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rail button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font:600 15px Archivo,sans-serif;color:var(--ink);background:none;border:0;border-radius:8px;padding:10px;cursor:pointer;min-height:44px}
+.rail button:hover{background:var(--card)}
+.rail button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.rail i{width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.rail .done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.rail small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.meter{margin-top:16px;font-size:14px;color:var(--soft)}
+.track{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--mag);width:0;transition:width .4s}
+h2{font-weight:800;font-stretch:78%;font-size:clamp(30px,3.6vw,44px);line-height:1.02;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--soft)}
+.cite{font-size:14px;color:var(--soft)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.pkgview{height:300px;position:relative}
+.pkgview svg{position:absolute;inset:0;width:100%;height:100%}
+.verdict{border-radius:10px;padding:14px 16px;margin-top:12px;border-left:6px solid var(--line);background:var(--bg)}
+.verdict b{display:block;font-size:22px;font-weight:800;font-stretch:80%}
+.verdict.ok{border-color:var(--ok)}.verdict.ok b{color:var(--ok)}
+.verdict.bad{border-color:var(--bad)}.verdict.bad b{color:var(--bad)}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+select,input[type=number],input[type=text]{font:16px Archivo,sans-serif;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.btn,.opt{font:700 15px Archivo,sans-serif;min-height:44px;padding:10px 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--mag);border-color:var(--mag);color:var(--bg)}
+.btn:hover,.opt:hover{border-color:var(--mag)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--magd);margin-top:1px;flex:none}
+.math{font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-top:12px}
+.math b{white-space:nowrap}
+.labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.lblbtn{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;aspect-ratio:1}
+.lblbtn svg{width:100%;height:100%}
+.lblbtn.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.lblbtn.wrong{border-color:var(--bad)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;border-left:5px solid}
+.fb.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent)}
+.fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font:600 15px Archivo,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}
+.step i{width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800}
+.step.done{border-color:var(--ok)}.step.done i{background:var(--ok);color:#fff}
+.step:disabled{cursor:default}
+.case{border-top:1px solid var(--line);padding-block:16px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.q{border-top:1px solid var(--line);padding-block:14px}
+.q ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.q li label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.q li input{margin-top:4px;width:18px;height:18px;accent-color:var(--magd)}
+.q.miss li label.c,.q.ok li label.c{border-color:var(--ok);border-width:2px}
+.rec{border:2px solid var(--ink);border-radius:6px;padding:clamp(16px,3vw,28px);background:var(--bg)}
+.rec h3{font-stretch:80%;font-size:22px;font-weight:800}
+.rec dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:12px 0}
+.rec dt{color:var(--soft)}.rec dd{margin:0;font-weight:600}
+.sig{border-top:1px solid var(--ink);margin-top:28px;padding-top:6px;font-size:14px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.body .wrap{grid-template-columns:minmax(0,1fr)}.rail{position:static}.rail ol{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory;padding-bottom:4px}.rail li{flex:none;scroll-snap-align:start}.rail small{display:none}.lab{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.labels{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+.scale{position:relative;height:120px;margin:18px 4px 6px}
+.scale .band{position:absolute;top:34px;height:26px;border-radius:4px}
+.scale .tick{position:absolute;top:24px;bottom:30px;width:2px;background:var(--ink)}
+.scale .tl{position:absolute;top:66px;font-size:13px;transform:translateX(-50%);white-space:nowrap;color:var(--soft)}
+.scale .you{position:absolute;top:0;transform:translateX(-50%);font-weight:800;font-size:13px;white-space:nowrap}
+.scale .you::after{content:"";position:absolute;left:50%;top:18px;width:0;height:0;border:7px solid transparent;border-top-color:var(--mag);transform:translateX(-50%)}
+.tbl{margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:700}
+.scroll{overflow-x:auto}
+.paper{background:light-dark(#fffef8,#1e1a22);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,3vw,28px);box-shadow:0 1px 0 var(--line),0 6px 0 -3px var(--card),0 7px 0 -3px var(--line);font-family:"Courier New",monospace;font-size:15px}
+.paper h3{font-family:Archivo,sans-serif;font-stretch:80%;font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.pl{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:4px 14px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:2px dashed transparent;border-radius:6px;padding:6px 8px;cursor:pointer}
+.pl span{color:var(--soft);font-family:Archivo,sans-serif;font-size:14px}
+.pl:hover{border-color:var(--mag)}
+.pl.flag{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.pl.hit{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+@media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr)}}
+.mnum{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mag);margin:0 0 6px}
+.lesson{margin-top:18px;font-size:16.5px}
+.lesson h3{font-size:20px;font-weight:800;font-stretch:85%;margin:26px 0 8px;padding-top:4px}
+.lesson h3:first-child{margin-top:4px}
+.lesson ul,.lesson ol{margin:0 0 14px;padding-left:22px;max-width:70ch}
+.lesson li{margin:0 0 6px}
+.lesson table{margin:6px 0 16px}
+.lesson td{vertical-align:top}
+.key{border-left:6px solid var(--yel);background:var(--card);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0 16px;max-width:76ch}
+.key.act{border-left-color:var(--mag)}
+.key>b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.key ul{margin:0;padding-left:20px}
+h3.practice{margin-top:34px;padding-top:18px;border-top:2px solid var(--line);font-size:20px;font-weight:800;font-stretch:85%}
+h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spacing:.08em;color:var(--mag);margin-bottom:2px}
+.kc{margin-top:30px;padding:18px 20px;border:2px solid var(--ink);border-radius:12px}
+.kc>h3{font-size:20px;font-weight:800;font-stretch:85%;margin:0 0 4px}
+.kc .case:first-of-type{border-top:0}
+.opt.picked-ok{border-color:var(--ok)}.opt.picked-bad{border-color:var(--bad)}
+input[type=range]{width:100%;accent-color:var(--magd)}
+.tchip{font-size:14px;color:var(--soft);margin-top:10px}
+</style>
+</head>
+<body style="margin:0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tre" viewBox="-5.2 -5.2 10.4 10.4"><circle r="1" fill="currentColor"/><path class="bl" fill="currentColor"/></symbol></svg>
+<div class="top g"><div class="wrap"><a class="logo" href="/education/" style="color:inherit;text-decoration:none"><svg><use href="#tre"/></svg>Aegis Health Physics</a><small id="edLine">X-ray operator training</small></div></div>
+<header class="hero g"><div class="wrap">
+  <div>
+    <span class="kick">X-ray operator training · state edition</span>
+    <h1>X-ray Operator Radiation Safety</h1>
+    <p>Six hours of instruction in radiation protection, patient protection, image processing and machine safety, applied to your practice and your state's operator rule. Lessons first, practice after each, then a final exam and a certificate for your employer's training records.</p>
+    <div class="facts"><div><b>6 hours</b><span>self-paced, time logged</span></div><div><b>12 modules</b><span>including your state's rules</span></div><div><b>Certificate</b><span>for the facility's training file</span></div></div>
+  </div>
+  <div class="scene"><svg id="hero" viewBox="0 0 600 410" role="img" aria-label="An X-ray tube head over a patient table with a protective barrier"></svg></div>
+</div></header>
+<div class="body g"><div class="wrap">
+  <nav class="rail" aria-label="Modules"><ol id="rail"></ol><div class="meter"><span id="pct">0% complete</span><div class="track"><i id="bar"></i></div><p class="tchip" id="tchip"></p><p class="tchip" id="ttot" style="margin-top:2px"></p></div></nav>
+  <main>
+  <section id="m0">
+    <p class="mnum">Module 1 · Orientation</p>
+    <h2>Why you are trained, and who makes the rules</h2>
+    <p class="lede">X-ray machines are among the most useful tools in medicine, dentistry and veterinary care. They are also the largest source of man-made radiation exposure to the public. This course teaches you to use them safely, and it meets the operator training rule in your state.</p>
+    <div class="lesson">
+      <h3>What this course covers</h3>
+      <p>You will learn how an X-ray machine makes radiation, what radiation does to the body, the dose limits that protect you and your coworkers, and the practical habits that keep doses low. You will also learn how to protect the patient, how images are captured and processed, and how to recognize a machine that is not working properly. The last two lessons apply all of this to your kind of practice and to your state's rules.</p>
+      <p>Each module ends with "Check your understanding" questions. A final exam and a certificate follow. Your state requires a minimum amount of instruction, so each module also tracks the time you spend in it. Read the lessons; the timer is there to document your training, not to rush you.</p>
+      <h3>Who regulates X-ray machines</h3>
+      <p>X-ray machines are regulated differently from radioactive materials. The U.S. Nuclear Regulatory Commission licenses radioactive materials, but it does <b>not</b> regulate X-ray machines. Machines are regulated by two levels of government:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Who</th><th>What they control</th><th>What it means for you</th></tr></thead>
+        <tbody>
+          <tr><td>U.S. Food and Drug Administration (FDA)</td><td>How machines are built: the federal performance standard in 21 CFR 1020</td><td>The manufacturer certifies the machine. You should never disable or modify a certified component.</td></tr>
+          <tr><td>Your state radiation control program</td><td>How machines are registered, installed, inspected and used, and who may operate them</td><td>Your facility (the <b>registrant</b>) registers each machine, and the state inspects it. The state also sets operator training rules.</td></tr>
+          <tr><td>State licensing boards</td><td>Who may practice: medical, dental and veterinary boards</td><td>Some boards add their own rules for who may take X-rays. Module 10 covers your state.</td></tr>
+        </tbody></table></div>
+      <h3>The registrant and the operator</h3>
+      <p>The <b>registrant</b> is the person or business that has registered the X-ray machine with the state, usually the practice owner. The registrant is legally responsible for radiation safety at the facility. That includes making sure every operator is trained, keeping records, posting required notices, and having the machine inspected.</p>
+      <p>The <b>operator</b> is anyone who positions the patient, sets the technique and makes the exposure. As an operator you are responsible for following the facility's operating procedures, using the protective equipment provided, and reporting problems. You are never expected to take an X-ray you have not been trained to take safely.</p>
+      <div class="key"><b>Your rights as a worker</b>
+        <ul>
+          <li>You may ask to see your facility's radiation safety rules, operating procedures and inspection results.</li>
+          <li>If you wear a dosimeter, you may ask for your dose records.</li>
+          <li>You may report a radiation safety concern to your state radiation control program. Retaliation for doing so is prohibited.</li>
+        </ul>
+      </div>
+      <h3>Why training matters</h3>
+      <p>Most unnecessary radiation dose in an X-ray room comes from habits, not from broken machines. Examples are holding a cassette by hand, standing too close during the exposure, using a wider beam than needed, or repeating an image because the technique was wrong. A trained operator gets a good image the first time with the smallest dose. Training also protects the practice: inspectors ask to see training records, and missing records are one of the most common violations.</p>
+            <h3>A short history lesson</h3>
+      <p>Within months of Wilhelm Roentgen's discovery of X-rays in 1895, doctors, physicists and inventors were using them, with no idea of the danger. Early workers tested their equipment by X-raying their own hands every morning. By 1900 there were reports of severe skin burns, hair loss and non-healing ulcers. Clarence Dally, a glassblower who tested X-ray tubes in Thomas Edison's laboratory, developed radiation burns that led to the amputation of both arms. He died in 1904, among the first known deaths from X-ray exposure. Many early radiologists lost fingers and hands, and many died of cancers linked to their work.</p>
+      <p>Those injuries led directly to the rules you will learn: protective barriers, distance, lead aprons, dose limits and training. Modern equipment and practice have made the job safe. Operators who follow the rules today typically receive doses too small to measure. The rules exist so that history does not repeat itself.</p>
+      <h3>Your facility's radiation safety program</h3>
+      <p>Every registrant should have a written radiation safety program, even a small one. In a small practice it may be a few pages. It typically includes:</p>
+      <ul>
+        <li>the name of the person responsible for radiation safety, sometimes called the radiation safety officer,</li>
+        <li>written operating procedures for each machine, including technique charts,</li>
+        <li>who may operate each machine, and their training records,</li>
+        <li>the holding policy and the protective equipment available,</li>
+        <li>pregnancy screening and the procedure for declared pregnant workers,</li>
+        <li>dosimeter issue and dose record review, if monitoring is required,</li>
+        <li>what to do when a machine malfunctions or someone may have been overexposed,</li>
+        <li>the machine registration, the latest inspection report, and any shielding evaluation.</li>
+      </ul>
+      <p>Ask where these are kept. If your practice has none, that is something to raise with the registrant. The state inspector will ask for them.</p>
+      <h3>What inspectors look for</h3>
+      <p>State inspections are routine, and most findings are paperwork. The most common findings in small practices are:</p>
+      <ul>
+        <li>no training record for one or more operators,</li>
+        <li>an expired registration, or a machine that was moved or replaced without notifying the state,</li>
+        <li>missing required postings, such as the notice to employees,</li>
+        <li>no technique chart at the control panel,</li>
+        <li>cracked or missing protective aprons and gloves,</li>
+        <li>exposure switches that can be reached from outside the protected area,</li>
+        <li>evidence of hand-holding, such as hands or fingers visible in images.</li>
+      </ul>
+      <p>Each of these is preventable, and the training you are taking now fixes the first one.</p>
+      <div class="key act"><b>At your workplace</b>
+        <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
+        <ul><li>Find your facility's radiation safety program, or ask who keeps it.</li><li>Locate the posted notice to employees and the machine registration.</li><li>Write down who your facility's radiation safety contact is.</li></ul>
+      </div>
+      <p class="cite">Sources: 21 CFR Part 1020 (FDA performance standards for diagnostic X-ray systems); your state radiation control rules, covered in module 10.</p>
+    </div>
+    <div class="kc" data-m="0"></div>
+  </section>
+
+  <section id="m1" hidden>
+    <p class="mnum">Module 2 · Radiation physics</p>
+    <h2>How an X-ray machine makes radiation</h2>
+    <p class="lede">An X-ray machine makes radiation only while the exposure button is pressed. When it is off, there is no radiation in the room. This module explains what happens inside the tube and how the three controls on the panel change the beam.</p>
+    <div class="lesson">
+      <h3>What X-rays are</h3>
+      <p>X-rays are electromagnetic radiation, like light and radio waves, but with far more energy. Their energy is high enough to remove electrons from atoms. That is called <b>ionizing radiation</b>, and it is why X-rays can both pass through the body to make an image and damage cells. X-rays travel in straight lines at the speed of light. They cannot be seen or felt, and they do not make anything radioactive. A patient or a room is not radioactive after an X-ray.</p>
+      <h3>Inside the tube</h3>
+      <p>The X-ray tube is a sealed glass or metal vacuum tube inside a lead-lined housing. It has two ends:</p>
+      <ul>
+        <li><b>The cathode</b> (negative side) holds a small wire filament. When current flows through it, the filament heats up and boils off a cloud of electrons. This is called thermionic emission.</li>
+        <li><b>The anode</b> (positive side) holds a target, usually tungsten, which can survive very high heat.</li>
+      </ul>
+      <p>When you press the exposure button, a high voltage is applied between the two ends. The electrons race from the cathode and slam into the target. About 99% of their energy becomes heat. Less than 1% becomes X-rays. That is why tubes need cooling time and have heat limits.</p>
+      <p>Most X-rays are made when an electron is slowed down by the strong pull of a tungsten nucleus. This is called <b>bremsstrahlung</b>, German for "braking radiation". It produces a spread of energies. A smaller share are <b>characteristic X-rays</b>, made when an incoming electron knocks out an inner electron of a tungsten atom.</p>
+      <h3>The three controls</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Control</th><th>What it changes</th><th>Effect on the image</th><th>Effect on dose</th></tr></thead>
+        <tbody>
+          <tr><td><b>kVp</b> (kilovolt peak)</td><td>The voltage, so the energy of the X-rays: their penetrating power</td><td>Higher kVp penetrates more and gives lower contrast, with more shades of gray</td><td>Higher kVp with lower mAs often lowers patient dose for the same image</td></tr>
+          <tr><td><b>mA</b> (milliamperes)</td><td>The tube current, so how many electrons and X-rays are made each second</td><td>More mA darkens the image (film) or raises the signal (digital)</td><td>Dose rises in direct proportion</td></tr>
+          <tr><td><b>Time</b> (seconds)</td><td>How long the beam is on</td><td>Longer time means more exposure, and more chance of motion blur</td><td>Dose rises in direct proportion</td></tr>
+        </tbody></table></div>
+      <p>mA and time work together as <b>mAs</b> (milliampere-seconds), which sets the quantity of X-rays. 200 mA for 0.1 second gives 20 mAs, the same as 100 mA for 0.2 second. Doubling the mAs doubles the dose. Many machines, and nearly all dental units, have fixed mA and kVp, so the operator changes only the time.</p>
+      <h3>Filtration and beam quality</h3>
+      <p>Low-energy X-rays cannot pass through the patient to reach the image. They are absorbed in the skin and only add dose. <b>Filtration</b>, usually aluminum, in the tube housing removes them before they reach the patient. State rules require a minimum total filtration, and inspectors check it by measuring the <b>half-value layer (HVL)</b>. The HVL is the thickness of aluminum that cuts the beam's intensity in half. A beam with too little filtration fails the HVL test and gives patients unnecessary skin dose. Never remove filters or open the tube housing.</p>
+      <h3>Primary beam, scatter and leakage</h3>
+      <ul>
+        <li><b>Primary beam:</b> the useful beam that comes out of the tube window and is shaped by the collimator. It is by far the most intense. No part of you should ever be in it.</li>
+        <li><b>Scatter radiation:</b> when the primary beam hits the patient, some X-rays bounce off in all directions. <b>Scatter from the patient is the main source of dose to operators.</b> As a rule of thumb, the scatter 1 m from the patient is about one-thousandth (0.1%) of the primary beam at the patient.</li>
+        <li><b>Leakage radiation:</b> the small amount that escapes through the lead tube housing. Federal standards cap it at 1 mGy (100 mR) in an hour at 1 meter from the housing. A cracked or damaged housing can leak more.</li>
+      </ul>
+      <div class="key"><b>Remember</b>
+        <ul>
+          <li>kVp sets penetration and contrast. mAs sets quantity and dose.</li>
+          <li>No exposure, no radiation. X-rays do not linger in the room or make anything radioactive.</li>
+          <li>The patient is the source of scatter. Distance from the patient is your best protection.</li>
+        </ul>
+      </div>
+            <h3>How the image forms</h3>
+      <p>An X-ray image is a map of how much of the beam each part of the body absorbed. Tissues absorb X-rays in two main ways:</p>
+      <ul>
+        <li><b>Photoelectric absorption:</b> the X-ray is completely absorbed by an atom. It happens much more in dense materials made of heavier atoms, such as calcium in bone, iodine and barium contrast, and lead. This is why bone and metal look white: little radiation gets through them.</li>
+        <li><b>Compton scattering:</b> the X-ray bounces off an electron and continues in a new direction with less energy. It happens in all tissues, mostly in soft tissue. These scattered X-rays carry no useful image information. They fog the image and they are the radiation that reaches the operator.</li>
+      </ul>
+      <p>At lower kVp, photoelectric absorption dominates, so differences between tissues are large and contrast is high. At higher kVp, more X-rays pass through and Compton scatter becomes more important, so contrast drops but penetration of thick parts improves. Choosing kVp is a balance between penetration, contrast and dose.</p>
+      <h3>Geometry: distance, magnification and sharpness</h3>
+      <ul>
+        <li><b>Source-to-image distance (SID):</b> the distance from the focal spot to the image receptor, typically 100 cm (40 inches) for most exams and 180 cm (72 inches) for chest. A longer SID reduces magnification and distortion, but needs more mAs, because of the inverse square law.</li>
+        <li><b>Object-to-image distance (OID):</b> keep the part as close to the receptor as possible. A larger gap magnifies and blurs the image.</li>
+        <li><b>Focal spot size:</b> most tubes have a small and a large focal spot. The small spot gives sharper detail but cannot handle as much heat; the large spot is used for high-technique exams.</li>
+        <li><b>The heel effect:</b> the beam is slightly more intense on the cathode side of the tube. Technologists place the thicker part of the anatomy toward the cathode for a more even image.</li>
+      </ul>
+      <h3>Automatic exposure control</h3>
+      <p>Many general radiographic units have <b>automatic exposure control (AEC)</b>. Sensors behind the patient end the exposure when enough radiation has reached the receptor. AEC works well only when the correct sensors are selected and the anatomy is centered over them. If a sensor sits under a shield, a lead marker or an empty area, the exposure may run far too long, or end too soon. Every AEC unit also has a backup timer that ends a runaway exposure. If you see a backup-timer warning, do not simply repeat the exam: check the positioning and sensor selection.</p>
+      <h3>Two rules of thumb for technique</h3>
+      <div class="key"><b>Worked examples</b>
+        <ul>
+          <li><b>Reciprocity:</b> any combination of mA and time with the same product gives the same mAs. 400 mA at 0.025 s = 10 mAs = 100 mA at 0.1 s. The shorter time is better when motion is a problem.</li>
+          <li><b>The 15% rule:</b> raising kVp by about 15% has roughly the same effect on image exposure as doubling the mAs. So 70 kVp at 20 mAs gives about the same exposure as 80 kVp at 10 mAs. The second technique usually gives the patient a lower dose, at the cost of some contrast.</li>
+        </ul>
+      </div>
+      <h3>Tube heat</h3>
+      <p>Because nearly all the energy becomes heat, X-ray tubes have heat limits. Many rapid exposures at high technique can overheat the anode. Modern units warn you or block an exposure until the tube cools. Never try to bypass a heat warning; overheating can crack the anode and damage the housing.</p>
+      <div class="key act"><b>At your workplace</b>
+        <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
+        <ul><li>Find the technique chart at your control panel and identify the kVp, mA and time (or mAs) for three common exams.</li><li>Find the exposure switch and the exposure indicator light on each machine you will use.</li><li>If your unit has automatic exposure control, ask which sensors are used for a chest and for a knee.</li></ul>
+      </div>
+      <p class="cite">Sources: 21 CFR 1020.30 (leakage, beam quality); standard radiologic physics texts (Bushberg et al., The Essential Physics of Medical Imaging).</p>
+    </div>
+    <h3 class="practice">Practice: the control panel</h3>
+    <p>Change the settings and watch what happens to the beam's quantity, penetration and relative patient dose. Compare with the starting technique of 70 kVp, 200 mA and 0.10 s.</p>
+    <div class="lab">
+      <div class="bench">
+        <label class="f" for="kv">kVp: <b id="kvv">70</b></label><input id="kv" type="range" min="50" max="120" step="2" value="70">
+        <label class="f" for="ma">mA: <b id="mav">200</b></label><input id="ma" type="range" min="50" max="400" step="25" value="200">
+        <label class="f" for="tm">Time (s): <b id="tmv">0.10</b></label><input id="tm" type="range" min="0.02" max="0.5" step="0.01" value="0.10">
+      </div>
+      <div class="bench"><div class="pkgview" style="height:190px"><svg id="tubeSvg" viewBox="0 0 400 190" role="img" aria-label="X-ray tube and beam"></svg></div><div id="tubeOut"></div></div>
+    </div>
+    <div class="kc" data-m="1"></div>
+  </section>
+
+  <section id="m2" hidden>
+    <p class="mnum">Module 3 · Radiation biology</p>
+    <h2>Dose and what radiation does to the body</h2>
+    <p class="lede">To protect people, you need a feel for how much radiation is involved and what it can do. This module covers the units, typical doses from common exams, and the two kinds of biological effects.</p>
+    <div class="lesson">
+      <h3>Units you will see</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Quantity</th><th>Units</th><th>What it describes</th></tr></thead>
+        <tbody>
+          <tr><td>Exposure</td><td>roentgen (R), milliroentgen (mR)</td><td>Ionization the beam makes in air. Older survey meters read in mR/h.</td></tr>
+          <tr><td>Absorbed dose</td><td>gray (Gy); rad (1 Gy = 100 rad)</td><td>Energy deposited in tissue</td></tr>
+          <tr><td>Equivalent and effective dose</td><td>sievert (Sv), millisievert (mSv); rem, millirem (1 Sv = 100 rem; 1 mSv = 100 mrem)</td><td>Dose adjusted for the type of radiation and the organs exposed. Dose limits and dosimeter reports use these units.</td></tr>
+        </tbody></table></div>
+      <p>For X-rays, 1 R of exposure gives roughly 1 rad of absorbed dose in soft tissue, and 1 rad equals 1 rem. That is close enough for everyday radiation safety thinking.</p>
+      <h3>Putting doses in perspective</h3>
+      <p>Everyone receives radiation from natural sources: cosmic rays, radon in the air, and radioactive elements in soil, food and our own bodies. In the U.S. this natural background averages about 3 mSv (300 mrem) a year. Medical imaging adds about as much again, on average.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Source</th><th>Typical effective dose</th><th>Equivalent natural background</th></tr></thead>
+        <tbody>
+          <tr><td>Dental bitewings (4 images)</td><td>About 0.005 mSv</td><td>Less than 1 day</td></tr>
+          <tr><td>Extremity (hand or foot)</td><td>About 0.001 mSv</td><td>Less than 1 day</td></tr>
+          <tr><td>Chest (PA and lateral)</td><td>About 0.1 mSv</td><td>About 10 days</td></tr>
+          <tr><td>Dental full-mouth series</td><td>About 0.035 to 0.17 mSv, depending on collimation</td><td>4 to 20 days</td></tr>
+          <tr><td>Lumbar spine series</td><td>About 1.5 mSv</td><td>About 6 months</td></tr>
+          <tr><td>CT of abdomen and pelvis</td><td>About 10 mSv</td><td>About 3 years</td></tr>
+        </tbody></table></div>
+      <p>These doses are small, but they are not zero. The reason for care is that many people get many images, and staff work near X-ray machines every day.</p>
+      <h3>How radiation damages cells</h3>
+      <p>Ionizing radiation deposits energy in cells. It can break DNA directly, or it can split water molecules into reactive fragments (free radicals) that damage DNA. Cells repair most damage. Damage that is not repaired, or is repaired wrongly, can kill the cell or change it. Cells that divide rapidly are the most sensitive. Examples are blood-forming cells, the lining of the gut, skin cells, and the cells of an embryo or fetus.</p>
+      <h3>Two kinds of effects</h3>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>Deterministic (tissue reactions)</th><th>Stochastic (chance effects)</th></tr></thead>
+        <tbody>
+          <tr><td>What happens</td><td>Enough cells are killed to cause visible harm</td><td>A changed cell may, years later, lead to cancer, or to a heritable effect</td></tr>
+          <tr><td>Threshold?</td><td>Yes. No effect below a threshold dose.</td><td>Assumed none. Any dose carries a small chance.</td></tr>
+          <tr><td>Severity</td><td>Gets worse as dose rises</td><td>The <b>chance</b> rises with dose; the severity does not</td></tr>
+          <tr><td>Examples</td><td>Skin reddening above about 2 Gy; hair loss; cataracts above about 0.5 Gy to the lens</td><td>Radiation-induced cancer</td></tr>
+          <tr><td>Possible from diagnostic X-ray?</td><td>Practically never from general radiography or dental imaging. They are seen after long fluoroscopy or interventional procedures.</td><td>Yes, as a very small added risk. This is what radiation protection aims to limit.</td></tr>
+        </tbody></table></div>
+      <p>Radiation protection rules assume the <b>linear no-threshold model</b>: any dose, however small, carries some risk, and the risk rises in proportion to the dose. Scientists debate whether this is true at very low doses, but it is the cautious basis for all dose limits and for <b>ALARA</b>, keeping doses As Low As Reasonably Achievable.</p>
+      <h3>Pregnancy and the embryo or fetus</h3>
+      <p>The embryo and fetus are more sensitive than adults, especially during organ formation, from about week 2 to week 15. Even so, doses from diagnostic X-rays outside the abdomen and pelvis are extremely small. Doses below 50 mGy (5 rad) have not been shown to cause malformations or pregnancy loss. Almost no single diagnostic radiograph comes close to that. The practical rules are simple:</p>
+      <ul>
+        <li>Ask female patients of reproductive age whether they are or may be pregnant before any exam that puts the abdomen or pelvis in the beam, and follow your facility's policy.</li>
+        <li>A pregnant <b>worker</b> may choose to declare her pregnancy in writing. A lower dose limit then applies to the embryo or fetus; see module 4.</li>
+      </ul>
+            <h3>Risk in numbers</h3>
+      <p>Radiation protection uses a nominal risk estimate from the International Commission on Radiological Protection: about 5% added lifetime risk of fatal cancer per sievert of effective dose, averaged over the population. In everyday doses, that is about 1 in 20,000 per millisievert. For comparison, the lifetime risk of dying of cancer from all causes is about 1 in 5.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Effective dose</th><th>Estimated added lifetime risk</th></tr></thead>
+        <tbody>
+          <tr><td>0.005 mSv (dental bitewings)</td><td>About 1 in 4 million</td></tr>
+          <tr><td>0.1 mSv (chest X-ray)</td><td>About 1 in 200,000</td></tr>
+          <tr><td>10 mSv (CT abdomen and pelvis)</td><td>About 1 in 2,000</td></tr>
+        </tbody></table></div>
+      <p>These estimates are uncertain at low doses. Children carry two to three times the average risk, and older adults much less. The point is not that a single X-ray is dangerous. It is that many people receive many images, so small savings in dose, repeated across a whole population, matter.</p>
+      <h3>Everyday comparisons</h3>
+      <ul>
+        <li>A round-trip flight across the U.S.: about 0.03 to 0.04 mSv, from cosmic radiation at altitude.</li>
+        <li>Living one year in a house with average radon: about 2 mSv to the lungs as effective dose.</li>
+        <li>The natural radioactivity inside your own body, mostly potassium-40: about 0.3 mSv a year.</li>
+      </ul>
+      <p>Comparisons like these help when a patient asks whether an X-ray is safe. They should never be used to dismiss a concern or to skip good technique.</p>
+      <h3>High doses, for context</h3>
+      <p>Diagnostic radiography never comes close to these levels, but you should know they exist:</p>
+      <ul>
+        <li>Whole-body doses above about 1 Gy (100 rad), delivered at once, can cause acute radiation syndrome: nausea, a drop in blood counts and, at higher doses, death. These happen only in serious accidents.</li>
+        <li>Long fluoroscopy and interventional procedures can give skin doses of several gray at one spot, causing burns that appear weeks later. This is why fluoroscopy has its own credentials and dose monitoring.</li>
+        <li>The lens of the eye is sensitive. Cataracts have been seen in interventional staff who did not use eye protection over many years. This is why the eye dose limit exists.</li>
+      </ul>
+      <h3>Common myths</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Myth</th><th>Fact</th></tr></thead>
+        <tbody>
+          <tr><td>"The room is still radioactive after the exposure."</td><td>X-rays stop the instant the exposure ends. Nothing becomes radioactive.</td></tr>
+          <tr><td>"Lead aprons stop all radiation."</td><td>Aprons cut scatter by roughly 90–95% but do not stop the primary beam.</td></tr>
+          <tr><td>"Digital X-rays have no dose."</td><td>Digital systems often need less dose, but they still use X-rays, and overexposure is hidden by the software.</td></tr>
+          <tr><td>"A dental X-ray is more dangerous than a flight."</td><td>Four bitewings give about the same dose as a short flight, or less.</td></tr>
+          <tr><td>"Holding a patient once in a while doesn't matter."</td><td>Each hold is a dose that could have been avoided. Holding is the largest source of avoidable staff dose.</td></tr>
+        </tbody></table></div>
+      <div class="key act"><b>At your workplace</b>
+        <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
+        <ul><li>Look up the typical dose for the three exams you take most often, using your facility's protocol or the table above.</li><li>Practice a one-sentence answer to "Is this X-ray safe?" for each.</li></ul>
+      </div>
+      <p class="cite">Sources: NCRP Report No. 160 and No. 184 (population exposure); ICRP Publication 118 (tissue reaction thresholds); American College of Radiology and American College of Obstetricians and Gynecologists guidance on imaging in pregnancy; typical exam doses from Mettler et al., Radiology 2008, and the American Dental Association.</p>
+    </div>
+    <div class="kc" data-m="2"></div>
+  </section>
+
+  <section id="m3" hidden>
+    <p class="mnum">Module 4 · Radiation protection standards</p>
+    <h2>Dose limits, ALARA and dosimeters</h2>
+    <p class="lede">Every state sets dose limits for workers and the public, modeled on federal standards. This module explains the limits, what ALARA means in practice, and how your dose is measured.</p>
+    <div class="lesson">
+      <h3>Annual dose limits</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Who or what</th><th>Annual limit</th></tr></thead>
+        <tbody>
+          <tr><td>Adult worker, whole body (total effective dose equivalent)</td><td>50 mSv (5 rem)</td></tr>
+          <tr><td>Adult worker, lens of the eye</td><td>150 mSv (15 rem)</td></tr>
+          <tr><td>Adult worker, skin or extremities (hands, forearms, feet)</td><td>500 mSv (50 rem)</td></tr>
+          <tr><td>Worker under 18</td><td>10% of the adult limits</td></tr>
+          <tr><td>Embryo or fetus of a declared pregnant worker</td><td>5 mSv (0.5 rem) for the whole pregnancy</td></tr>
+          <tr><td>Member of the public</td><td>1 mSv (0.1 rem), and no more than 0.02 mSv (2 mrem) in any one hour in an unrestricted area</td></tr>
+        </tbody></table></div>
+      <p>These limits do <b>not</b> apply to patients. A patient's dose is justified by the medical, dental or veterinary benefit and controlled by good technique, which is covered in module 6.</p>
+      <p>In a well-run practice, operators' doses are a tiny fraction of the limits. Most dental and veterinary staff record no measurable dose at all. A dosimeter reading near a limit means something is wrong, such as holding patients, standing in the beam, or a shielding problem, and must be investigated.</p>
+      <h3>ALARA</h3>
+      <p>Dose limits are a ceiling, not a target. Every state also requires facilities to keep doses <b>As Low As Reasonably Achievable</b>. In practice, ALARA means:</p>
+      <ul>
+        <li>Take only images that are needed, and get them right the first time.</li>
+        <li>Use the smallest beam and the lowest technique that gives a diagnostic image.</li>
+        <li>Stay behind the barrier or as far away as the rules require, every time.</li>
+        <li>Use holding devices instead of hands.</li>
+        <li>Wear protective apparel when you must be in the room.</li>
+      </ul>
+      <h3>Personnel monitoring (dosimeters)</h3>
+      <p>A dosimeter, or badge, measures the radiation dose you receive at work. Common types are optically stimulated luminescence (OSL) and thermoluminescent (TLD) badges, read by a service each month or quarter, and electronic dosimeters that read instantly.</p>
+      <ul>
+        <li>Facilities must monitor workers who are likely to receive more than 10% of an annual limit: 5 mSv (500 mrem) for adults, or 1 mSv for minors and declared pregnant workers. Some states set other triggers for specific settings. Your state's rule is in module 10.</li>
+        <li>Wear the badge where your facility tells you. Usually that is the collar, outside any lead apron, which estimates dose to the head and eyes.</li>
+        <li>Never wear someone else's badge, and never leave yours in the X-ray room or a hot car. The control badge stays in a low-radiation area away from the machines.</li>
+        <li>Report a lost or damaged badge right away.</li>
+      </ul>
+      <h3>Declaring a pregnancy</h3>
+      <p>Declaring a pregnancy is the worker's choice. It must be in writing to the employer, and it can be withdrawn in writing at any time. Once declared, the facility must keep the dose to the embryo or fetus at or below 5 mSv (0.5 rem) for the whole pregnancy, and avoid large monthly variations. Usually that means a second badge worn at the waist under the apron, and a review of duties. A pregnant operator can keep taking X-rays safely using standard protection, but should not hold patients.</p>
+      <h3>Records and postings</h3>
+      <p>Facilities must keep dose records, and must give workers their annual dose reports on request and when they leave. They must also post a <b>notice to employees</b> explaining worker rights, plus the state's radiation rules or a notice of where to find them.</p>
+            <h3>Controlled and uncontrolled areas</h3>
+      <p>Radiation rooms are designed so that dose rates outside them stay within public limits. The design uses the expected workload, the distance to occupied areas and how often they are occupied. A qualified expert calculates the shielding needed in walls, doors and the control booth. That is why:</p>
+      <ul>
+        <li>a machine should not be moved, replaced or used more heavily than planned without checking whether the shielding is still adequate,</li>
+        <li>doors to X-ray rooms should be closed during exposures,</li>
+        <li>the beam should never be aimed at a wall or window that was not designed as a primary barrier.</li>
+      </ul>
+      <h3>Reading your dose report</h3>
+      <p>Badge reports usually show three numbers for each period: deep dose (whole body), eye dose, and shallow dose (skin). "M" or "minimal" means below the reporting threshold, typically 0.01 mSv (1 mrem). In most dental, veterinary and small medical practices, almost every report reads M. If yours does not, ask why. Many facilities set <b>investigation levels</b> far below the limits. A typical first level is a few percent of the annual limit in a quarter, which triggers a review of how the dose happened.</p>
+      <h3>If you think you have been exposed</h3>
+      <p>If you were in the room without protection, or a body part was in the beam during an exposure:</p>
+      <ol>
+        <li>Tell your supervisor or radiation safety officer the same day.</li>
+        <li>Write down the exam, technique, your position and how long the exposure lasted.</li>
+        <li>If you wear a dosimeter, the facility can request an early reading.</li>
+      </ol>
+      <p>A single accidental exposure from a diagnostic machine almost never causes harm, but the facility needs to know so it can estimate the dose and prevent a repeat.</p>
+      <div class="key"><b>Case study</b>
+        <p style="margin:0 0 6px">A veterinary assistant's quarterly badge reads 1.8 mSv, far above everyone else's M. Review shows she held most patients for the practice's radiographs, often without gloves.</p>
+        <ul>
+          <li>The practice bought positioning troughs and sandbags and adopted sedation for most studies.</li>
+          <li>Holding was rotated among trained staff, always with gloves and aprons.</li>
+          <li>The next quarter, her badge read M. One procedural change removed nearly all of her dose.</li>
+        </ul>
+      </div>
+      <div class="key act"><b>At your workplace</b>
+        <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
+        <ul><li>Ask whether you will be issued a dosimeter. If so, learn where to wear it and where the control badge is kept.</li><li>Find your facility's procedure for declaring a pregnancy.</li><li>Look at the most recent dose report, if one exists, and find your line.</li></ul>
+      </div>
+      <p class="cite">Sources: State standards for protection against radiation, modeled on 10 CFR Part 20 (dose limits 20.1201–20.1208, 20.1301; monitoring 20.1502); state worker notice rules, modeled on 10 CFR Part 19.</p>
+    </div>
+    <div class="kc" data-m="3"></div>
+  </section>
+  <section id="m4" hidden>
+    <p class="mnum">Module 5 · Protection against radiation</p>
+    <h2>Protecting yourself and your coworkers</h2>
+    <p class="lede">Three tools protect people from radiation: time, distance and shielding. Add protective clothing and safe holding practices, and an operator's dose can be kept near zero.</p>
+    <div class="lesson">
+      <h3>Time</h3>
+      <p>Dose equals dose rate multiplied by time. For an X-ray machine, the beam is on for only a fraction of a second, so the time that matters is the number of exposures. Every repeated image doubles the dose for that image, for the patient and for anyone in the room. Good positioning and correct technique are radiation protection.</p>
+      <h3>Distance</h3>
+      <p>Radiation spreads out as it travels away from its source. The <b>inverse square law</b> says the dose rate falls with the square of the distance. Double your distance and the dose drops to one quarter. Triple it and it drops to one ninth. Since the patient is the source of scatter, every step away from the patient during the exposure counts.</p>
+      <div class="key"><b>Worked example</b>
+        <ul>
+          <li>Scatter at 0.5 m from the patient during an exposure: 4 units.</li>
+          <li>At 1 m: 4 ÷ 2² = 1 unit. At 2 m: 4 ÷ 4² = 0.25 unit.</li>
+          <li>Moving from 0.5 m to 2 m, about 6 feet, cuts your dose by a factor of 16.</li>
+        </ul>
+      </div>
+      <p>This is why dental and veterinary rules let an operator without a barrier stand at least 1.8 m (6 feet) from the patient and tube head, and out of the primary beam.</p>
+      <h3>Shielding</h3>
+      <ul>
+        <li><b>Fixed barriers:</b> walls and control booth panels designed by a qualified expert. The operator's position at the controls of a fixed machine must be behind a barrier, and the exposure switch is mounted so you cannot make an exposure from outside it. Never prop open a door or stand in the doorway during an exposure.</li>
+        <li><b>Mobile barriers:</b> rolling shields for portable work.</li>
+        <li><b>Protective clothing:</b> lead or lead-equivalent aprons, thyroid collars and gloves, for anyone who must stay in the room.</li>
+      </ul>
+      <h3>Protective clothing</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Item</th><th>Typical lead equivalence</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Apron</td><td>At least 0.25 mm, often 0.5 mm</td><td>Anyone who must be in the room during an exposure</td></tr>
+          <tr><td>Thyroid collar</td><td>0.5 mm</td><td>Fluoroscopy and frequent in-room work</td></tr>
+          <tr><td>Gloves</td><td>At least 0.25 mm; 0.5 mm where the rule requires</td><td>Anyone whose hands are near the field, such as a holder</td></tr>
+        </tbody></table></div>
+      <p>Protective clothing stops scatter, <b>not</b> the primary beam. A gloved hand in the primary beam still gets a large dose, and it also ruins the image. Hang aprons on proper racks, never fold them, and have them inspected for cracks, usually once a year by X-ray or fluoroscopy. A cracked apron gives a false sense of safety.</p>
+      <h3>Holding patients and image receptors</h3>
+      <p>Holding is where most avoidable operator dose happens. The rules are nearly identical in every state:</p>
+      <ol>
+        <li><b>Use mechanical holding devices</b> whenever the technique allows: positioning sponges, sandbags, tape, cassette holders, bite blocks and film holders, or restraint and sedation for animals.</li>
+        <li><b>If a person must hold,</b> it should be someone who is not an X-ray worker, such as a parent or family member. Never use the same person routinely.</li>
+        <li><b>The holder must be protected:</b> apron and gloves, and positioned so no part of their body is in the primary beam.</li>
+        <li><b>Never use a pregnant woman or a minor</b> as a holder.</li>
+        <li><b>The operator does not hold</b> the patient or the image receptor during the exposure.</li>
+      </ol>
+      <h3>Everyone else in the room</h3>
+      <p>Only people whose presence is necessary should be in the room during an exposure. Others must be behind a barrier, or at least 2 m (about 6.5 feet) from the tube head and image receptor. Warn everyone before each exposure, for example by announcing "X-ray!"</p>
+      <h3>Signs and warning labels</h3>
+      <p>Rooms and machines carry required warnings. The control panel must show a label such as "WARNING: This X-ray unit may be dangerous to patient and operator unless safe exposure factors and operating instructions are observed." Respect posted signs and warning lights. A lit "X-RAY ON" light means the beam is on.</p>
+            <h3>Where scatter goes</h3>
+      <p>Scatter leaves the patient in every direction, but it is strongest on the side where the beam enters the patient, and weakest at about 90 degrees to the beam. For a dental intraoral exposure, the best place to stand is at an angle of 90 to 135 degrees to the central ray, behind the patient's head line, and at least 6 feet away. For a portable chest X-ray, stand to the side, at the end of the exposure cord, not behind the tube or behind the receptor.</p>
+      <h3>Barriers and doors</h3>
+      <ul>
+        <li>A control booth barrier protects you only if you stay fully behind it. Do not lean out to watch the patient. Use the window.</li>
+        <li>Window glass in a control booth contains lead. Do not replace it with ordinary glass.</li>
+        <li>Room doors are often lead-lined. Close them during exposures, and do not let others enter.</li>
+        <li>If your facility adds a wall, moves a door or changes room use, the shielding may need to be re-evaluated.</li>
+      </ul>
+      <h3>Case study: the portable exam</h3>
+      <p>An operator takes a portable chest X-ray in a patient room shared by two patients. She positions the receptor, sets the technique, and steps back to the end of the 6-foot cord while wearing an apron. She asks the visitor to step out and checks that the other patient is more than 2 m away. Then she announces the exposure, makes it, and checks the image. Her dose from this exam: effectively zero. The same exam taken while holding the receptor behind the patient's back would have put her hands in the primary beam.</p>
+      <h3>Pregnant workers</h3>
+      <p>A pregnant operator can safely continue working with X-ray machines when standard protection is used: barriers, distance, and aprons when in the room. She should not hold patients or image receptors, and should not work in fluoroscopy rooms without extra review. Wraparound aprons protect both front and back. A second dosimeter worn at the waist under the apron tracks the dose to the embryo or fetus.</p>
+      <h3>Common inspection findings about protection</h3>
+      <ul>
+        <li>Aprons with cracks visible on fluoroscopy or X-ray, or no record that aprons were ever checked.</li>
+        <li>Too few aprons or gloves for the number of people who need them.</li>
+        <li>Exposure cords too short to reach 6 feet, or a switch that can be pressed from inside the room on a fixed unit.</li>
+        <li>Staff routinely holding patients, documented by hands in images or by dosimeter readings.</li>
+      </ul>
+      <div class="key act"><b>At your workplace</b>
+        <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
+        <ul><li>Stand at your operator position for each machine and confirm you are behind the barrier, or measure 6 feet from the tube head.</li><li>Count the aprons and gloves available and check the date of their last inspection.</li><li>List the holding devices your facility has for its most common exams.</li></ul>
+      </div>
+      <p class="cite">Sources: State X-ray rules, such as Georgia 111-8-90-.04(2) and (15), Alabama 420-3-26-.06 and South Carolina RHB 4.12.22; NCRP Report No. 147 (shielding design).</p>
+    </div>
+    <h3 class="practice">Practice: where should you stand?</h3>
+    <p>Move the operator and watch the relative dose from patient scatter change. Then add a barrier or an apron.</p>
+    <div class="lab">
+      <div class="bench">
+        <label class="f" for="dist">Distance from the patient: <b id="distv">1.0 m</b></label><input id="dist" type="range" min="0.3" max="3" step="0.1" value="1">
+        <label class="check"><input type="checkbox" id="apron">Wearing a 0.5 mm lead apron</label>
+        <label class="check"><input type="checkbox" id="barrier">Behind the control booth barrier</label>
+      </div>
+      <div class="bench"><div class="pkgview" style="height:170px"><svg id="roomSvg" viewBox="0 0 400 170" role="img" aria-label="Operator distance from patient"></svg></div><div id="roomOut"></div></div>
+    </div>
+    <div class="kc" data-m="4"></div>
+  </section>
+
+  <section id="m5" hidden>
+    <p class="mnum">Module 6 · Patient protection</p>
+    <h2>Protecting the patient</h2>
+    <p class="lede">Patients receive by far the largest dose in any X-ray exam. They accept it for a benefit, but every bit of dose that does not improve the image is wasted. This module covers the operator's controls over patient dose.</p>
+    <div class="lesson">
+      <h3>Justification: the right exam</h3>
+      <p>An X-ray should be taken only when ordered by a licensed practitioner for a clinical reason. Operators confirm the order, the patient's identity and the body part before every exam. Taking the wrong exam, the wrong side or the wrong patient exposes someone for no benefit, and it is a reportable error in many facilities.</p>
+      <h3>Beam limitation (collimation)</h3>
+      <p>The collimator shapes the beam to the area being examined. A smaller field:</p>
+      <ul>
+        <li>exposes less tissue, which lowers patient dose,</li>
+        <li>makes less scatter, which improves image contrast and lowers dose to everyone nearby.</li>
+      </ul>
+      <p>Always collimate to the area of interest. On general radiographic units the light field shows where the beam will go. If the light field and the X-ray field do not line up, report it; that is a machine fault. In dental imaging, <b>rectangular collimation</b> matches the beam to the size of the sensor or film. It exposes far less tissue than a round cone, and current professional guidance recommends restricting the beam this way.</p>
+      <h3>Technique selection</h3>
+      <ul>
+        <li>Use the facility's <b>technique chart</b>, set for each body part, patient size and machine.</li>
+        <li>Measure the patient's thickness where the chart calls for it. Children and small animals need much less technique.</li>
+        <li>Use higher kVp and lower mAs where image quality allows; it usually lowers dose.</li>
+        <li>Use the fastest image receptor that gives diagnostic quality, such as F-speed dental film or a digital sensor.</li>
+      </ul>
+      <h3>Avoiding repeats</h3>
+      <p>Every repeat doubles the dose. The common causes are poor positioning, patient motion, wrong technique, and processing or equipment errors. Before you expose, check the position, the central ray, the collimation, the technique and that the patient understands to hold still. Facilities should track repeats and their causes. A repeat rate above about 5–10% means something needs fixing.</p>
+      <h3>Patient shielding</h3>
+      <p>Patient shielding is changing, and you need to know both what your state's rule says and what current guidance says:</p>
+      <ul>
+        <li><b>Many state rules still require gonad shielding</b> of at least 0.25 mm lead equivalent for patients of reproductive age when the gonads lie in or near the primary beam, unless it would interfere with the exam. Georgia's rule is one example. Where your state's rule requires it, you must follow it.</li>
+        <li><b>Current professional guidance has moved away from routine shielding.</b> See the American Association of Physicists in Medicine (2019) position, endorsed by the American College of Radiology, and the American Dental Association's 2024 recommendations, which state that lead aprons and thyroid collars on dental patients are no longer recommended. Modern doses are low, and shields often hide anatomy or cause automatic exposure systems to raise the dose.</li>
+      </ul>
+      <p>Your facility's written procedures should tell you which applies. If your state's rule requires a shield and your facility's procedure does not use one, ask the registrant to resolve it with the state. Do not decide on your own.</p>
+      <h3>Pregnancy screening</h3>
+      <p>Ask every patient of reproductive age whether she is or could be pregnant before any exam where the abdomen or pelvis is in or near the beam. Document the answer as your facility requires. If she is or might be pregnant, tell the ordering practitioner before you proceed. Exams of the extremities, head or chest can usually proceed safely with good collimation.</p>
+      <h3>Children</h3>
+      <p>Children are more sensitive to radiation than adults and have more years for any effect to appear. "Image gently" practices apply: child-sized technique, tight collimation, immobilization devices, and taking only the views needed.</p>
+            <h3>Talking with patients about dose</h3>
+      <p>Patients often ask, "Is this safe?" A good answer is honest and specific:</p>
+      <ul>
+        <li>"Your doctor ordered this because the information helps your care. The dose from this exam is small, about the same as [a few days or weeks] of the natural radiation we all receive."</li>
+        <li>"We keep the beam to just the area we need and use the lowest setting that gives a clear picture."</li>
+        <li>If the patient is pregnant or may be: "Let me check with the doctor before we go ahead."</li>
+      </ul>
+      <p>Never tell a patient there is no radiation, and never dismiss the question. If a patient refuses, do not proceed. Tell the ordering practitioner.</p>
+      <h3>Image quality and dose</h3>
+      <p>The goal is a diagnostic image, not a perfect one. A slightly noisy digital image that answers the clinical question is better than a beautiful one made with twice the dose. Ask your supervisor or the practitioner which views and quality they need, and set techniques accordingly. Technique charts should be reviewed when equipment or receptors change.</p>
+      <h3>Case studies</h3>
+      <div class="key"><b>Case 1: the wide field</b>
+        <p style="margin:0">A hand X-ray is taken with the collimator wide open on a 35 × 43 cm receptor. The forearm, part of the abdomen of a patient sitting at the table, and the operator's hand holding the patient's wrist are all in the field. Fix: tight collimation, the patient seated with the abdomen away from the beam, and a sponge rather than a hand to steady the wrist.</p>
+      </div>
+      <div class="key"><b>Case 2: the repeat</b>
+        <p style="margin:0">Three lumbar spine views are repeated because the patient moved. Each repeat adds about 0.5 mSv. Fix: explain the breathing instruction before positioning, use the shortest exposure time the technique allows, and watch the patient through the window before pressing the switch.</p>
+      </div>
+      <div class="key"><b>Case 3: the unknown pregnancy</b>
+        <p style="margin:0">A 24-year-old patient needs a pelvis X-ray. Asked, she says she is not sure whether she is pregnant. Fix: tell the ordering practitioner before exposing. They may order a pregnancy test, change the exam, or decide the benefit justifies proceeding. Record the decision.</p>
+      </div>
+      <div class="key act"><b>At your workplace</b>
+        <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
+        <ul><li>Find your facility's written procedure on patient shielding and compare it with your state's rule in module 10.</li><li>Find your facility's pregnancy screening question and where the answer is documented.</li><li>For your next three exams, check that all four collimation edges show on the image.</li></ul>
+      </div>
+      <p class="cite">Sources: Georgia 111-8-90-.04(2)(d); AAPM Position Statement on the Use of Patient Gonadal and Fetal Shielding (2019); American Dental Association, Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure (2024); Image Gently Alliance.</p>
+    </div>
+    <h3 class="practice">Practice: collimation</h3>
+    <p>Shrink the field to the area of interest and see what happens to the irradiated area and to scatter.</p>
+    <div class="lab">
+      <div class="bench">
+        <label class="f" for="fld">Field size: <b id="fldv">35 × 43 cm</b></label><input id="fld" type="range" min="10" max="100" step="1" value="100">
+        <p class="note" style="margin:8px 0 0">The area of interest here is a hand, about 18 × 24 cm.</p>
+      </div>
+      <div class="bench"><div class="pkgview" style="height:200px"><svg id="colSvg" viewBox="0 0 400 200" role="img" aria-label="Collimated field over a hand"></svg></div><div id="colOut"></div></div>
+    </div>
+    <div class="kc" data-m="5"></div>
+  </section>
+
+  <section id="m6" hidden>
+    <p class="mnum">Module 7 · Image receptors and processing</p>
+    <h2>Film, darkroom technique and digital imaging</h2>
+    <p class="lede">The image receptor captures the X-rays that pass through the patient. Whether your practice uses film or digital, handling and processing errors are a leading cause of repeated exposures.</p>
+    <div class="lesson">
+      <h3>Film and intensifying screens</h3>
+      <p>X-ray film has a plastic base coated with an emulsion of silver halide crystals. X-rays and light change the crystals, and processing turns them into black metallic silver. Most general radiography uses film inside a <b>cassette</b> lined with <b>intensifying screens</b>, which glow when struck by X-rays and expose the film with light. Screens greatly cut the dose needed. Dental intraoral film is usually used without screens, in a light-tight packet.</p>
+      <h3>Care of cassettes, screens and film</h3>
+      <ul>
+        <li>Keep screens clean and free of scratches. Dust or hair on a screen shows as white specks on every image.</li>
+        <li>Check that cassettes close tightly. A warped cassette gives poor film-screen contact and blurry areas.</li>
+        <li>Store film upright, in a cool, dry place away from chemicals and radiation, and use it before its expiration date. Rotate stock: oldest first.</li>
+        <li>Unexposed film stored in the X-ray room, or anywhere scatter reaches it, becomes fogged.</li>
+      </ul>
+      <h3>Darkroom technique</h3>
+      <p>Film processing has four steps: <b>developer</b> (turns exposed crystals into black silver), <b>fixer</b> (removes unexposed crystals and hardens the emulsion), <b>wash</b>, and <b>dry</b>. Automatic processors do this in 90 seconds to a few minutes. Manual tanks use the time-temperature method.</p>
+      <ul>
+        <li><b>Light-tight room:</b> no white light leaks around doors or fans. Check by standing in the dark for a few minutes, letting your eyes adjust, and looking for light.</li>
+        <li><b>Safelight:</b> the correct filter for your film, the correct bulb wattage, and at least the recommended distance, usually about 4 feet. Check it with a <b>coin test</b>: place a coin on unwrapped film under the safelight for the length of a normal handling time, then process it. If the coin's outline shows, the safelight is fogging film.</li>
+        <li><b>Chemistry:</b> keep developer at the right temperature and replenish or replace it on schedule. Weak or cold developer gives light, washed-out images, and the usual mistaken fix is to raise the technique, which increases patient dose.</li>
+        <li><b>Chemical safety:</b> processing chemicals irritate skin, eyes and lungs. Wear gloves and eye protection when mixing or cleaning, keep the room ventilated, and know where the safety data sheets are. Used fixer contains silver and often must be collected for recycling, not poured down the drain.</li>
+        <li><b>Daily quality control:</b> run a test strip or reference film and compare it with a standard before processing patient films.</li>
+      </ul>
+      <h3>Troubleshooting film images</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Problem</th><th>Likely causes</th></tr></thead>
+        <tbody>
+          <tr><td>Too light</td><td>Underexposure; developer too cold, weak or exhausted; too short a development time</td></tr>
+          <tr><td>Too dark</td><td>Overexposure; developer too hot; too long a development time</td></tr>
+          <tr><td>Gray, foggy, low contrast</td><td>Light leak or bad safelight; old or improperly stored film; scatter exposure in storage; contaminated developer</td></tr>
+          <tr><td>Brown or yellow stains over time</td><td>Poor fixing or washing</td></tr>
+          <tr><td>Clear film, no image</td><td>Film placed in fixer before developer, or no exposure made</td></tr>
+          <tr><td>Black film</td><td>Film exposed to white light</td></tr>
+        </tbody></table></div>
+      <h3>Digital imaging</h3>
+      <p>Most practices now use <b>computed radiography (CR)</b>, with reusable phosphor plates read by a scanner, or <b>direct digital radiography (DR)</b>, with a flat-panel detector or dental sensor that produces an image in seconds. Digital systems need less dose than film for many exams, but they bring a new risk:</p>
+      <ul>
+        <li><b>Dose creep.</b> Software adjusts the brightness of an overexposed digital image, so it still looks good. Operators may drift toward higher technique without noticing. Watch the <b>exposure indicator</b> (exposure index or deviation index) and keep it within the manufacturer's target range.</li>
+        <li>Follow the manufacturer's protocols for plate erasure, sensor handling, infection control barriers and calibration.</li>
+        <li>Never crop away a poorly collimated image to hide it. Collimate at the machine instead.</li>
+        <li>Handle sensors and plates gently. A cracked dental sensor or scratched plate produces artifacts and repeats.</li>
+      </ul>
+            <h3>Automatic processors</h3>
+      <ul>
+        <li><b>Warm-up:</b> let the processor reach temperature before the first film, and run a cleanup or test film.</li>
+        <li><b>Replenishment:</b> the processor adds fresh chemistry as films go through. Too little replenishment exhausts the developer; too much wastes chemistry and can change contrast.</li>
+        <li><b>Cleaning:</b> clean rollers and crossover racks on the manufacturer's schedule. Dirty rollers leave marks and scratches.</li>
+        <li><b>Records:</b> keep a log of temperatures, test strip results, chemistry changes and cleaning. Inspectors may ask for it.</li>
+      </ul>
+      <h3>Manual tank processing</h3>
+      <p>Manual processing uses the <b>time-temperature method</b>: the warmer the developer, the shorter the development time. A typical chart calls for about 5 minutes at 68 °F (20 °C), with shorter times at higher temperatures. Always check the thermometer first, set a timer, and never "sight develop" by watching the film under the safelight. Rinse between developer and fixer, fix for at least twice the clearing time, then wash thoroughly and dry.</p>
+      <h3>Film identification and records</h3>
+      <p>Every image must carry the patient's identity, the date and the facility. On film, that is usually a printed label or a flash card; on digital systems, the worklist entry. Images are medical records and must be kept as your state and your licensing board require. Never discard a repeated or rejected image without following your facility's policy, because rejects are counted in repeat analysis.</p>
+      <h3>Phosphor plates and sensors</h3>
+      <ul>
+        <li>Erase CR plates that have not been used for a few days before use. Stored plates pick up background radiation and can show noise.</li>
+        <li>Keep dental phosphor plates in their light-tight envelopes until scanned. Room light erases part of the image.</li>
+        <li>Never bend dental sensors or bite on cables, and check them for cracks and moisture.</li>
+        <li>Clean plates and detectors only with the products the manufacturer allows.</li>
+      </ul>
+      <h3>Viewing images</h3>
+      <p>Images should be viewed on a monitor or view box in suitable lighting. A dim, uncalibrated monitor can make a good image look bad and lead to a needless repeat. Report display problems the same way you would report a machine problem.</p>
+      <div class="key act"><b>At your workplace</b>
+        <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
+        <ul><li>If you use film: find the processor log and the date of the last safelight test.</li><li>If you use digital: find where the exposure indicator appears on your images, and its target range.</li><li>Learn your facility's policy for rejected and repeated images.</li></ul>
+      </div>
+      <p class="cite">Sources: Georgia 111-8-90-.04(2)(a)2 and South Carolina RHB 4.12.22.1 (darkroom and digital imaging training topics); film processing quality control guidance from manufacturers and the American College of Radiology; AAPM Report No. 116 (exposure index for digital systems).</p>
+    </div>
+    <h3 class="practice">Practice: what went wrong?</h3>
+    <div id="darkcases"></div>
+    <div class="kc" data-m="6"></div>
+  </section>
+
+  <section id="m7" hidden>
+    <p class="mnum">Module 8 · Machine safety</p>
+    <h2>Machine safety and recognizing problems</h2>
+    <p class="lede">The operator is often the first to notice a machine problem. Knowing how the machine should behave lets you stop before a fault exposes a patient or a coworker.</p>
+    <div class="lesson">
+      <h3>Know your machine</h3>
+      <ul>
+        <li><b>Main power switch</b> and the warning label on the control panel.</li>
+        <li><b>Technique controls:</b> kVp, mA and time, or preset anatomical programs.</li>
+        <li><b>Exposure switch:</b> a "dead-man" switch that makes an exposure only while you hold it down, and stops it the moment you let go. On fixed machines it is mounted behind the barrier. On portable and dental units it is on a cord long enough to reach a safe distance, usually 6 feet.</li>
+        <li><b>Exposure indicators:</b> a light and an audible signal during every exposure. If you do not see or hear them, do not repeat the exposure. Report it.</li>
+        <li><b>Collimator and light field</b>, and on dental units, the <b>position-indicating device</b> (the cone). The source-to-skin distance must be at least 18 cm (7 inches) for units above 50 kVp.</li>
+        <li><b>Tube head and arm:</b> it must stay in position without drifting. A dental tube head that drifts must not be held by hand during the exposure; take it out of service and have it repaired.</li>
+      </ul>
+      <h3>Operate safely every time</h3>
+      <ol>
+        <li>Confirm the order and the patient.</li>
+        <li>Clear the room of anyone who does not need to be there.</li>
+        <li>Position the patient and the image receptor, using holding devices.</li>
+        <li>Collimate to the area of interest.</li>
+        <li>Set the technique from the chart.</li>
+        <li>Go behind the barrier, or 6 feet away and out of the beam. Warn everyone.</li>
+        <li>Expose. Watch the patient, and the exposure light and sound.</li>
+        <li>Check the image before releasing the patient.</li>
+      </ol>
+      <h3>Warning signs of a malfunction</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Sign</th><th>What it may mean</th></tr></thead>
+        <tbody>
+          <tr><td>Exposure does not stop when you release the button</td><td>A timer or switch failure. Turn off the main power immediately.</td></tr>
+          <tr><td>No exposure light or beep, or one that stays on</td><td>A control fault</td></tr>
+          <tr><td>Unusual sounds, crackling, burning smell, smoke</td><td>Electrical arcing or overheating</td></tr>
+          <tr><td>Images suddenly much lighter or darker at the same technique</td><td>Output change, timer error or processing problem</td></tr>
+          <tr><td>Light field and image do not line up</td><td>Collimator misalignment</td></tr>
+          <tr><td>Tube head drifts or will not hold position</td><td>Worn or broken support arm</td></tr>
+          <tr><td>Oil leaking from the tube head, or a cracked housing</td><td>Possible leakage radiation and electrical hazard</td></tr>
+        </tbody></table></div>
+      <div class="key"><b>If you suspect a malfunction</b>
+        <ul>
+          <li>Stop. If the beam will not stop, switch off the main power.</li>
+          <li>Tag the machine "Out of service. Do not use."</li>
+          <li>Tell the registrant or radiation safety officer at once, and record what happened, including the patient, technique and time.</li>
+          <li>Do not attempt repairs. Only a registered service provider may repair or adjust an X-ray machine.</li>
+          <li>If someone may have been overexposed, the registrant may have to report it to the state.</li>
+        </ul>
+      </div>
+      <h3>Inspections, registration and quality control</h3>
+      <ul>
+        <li>Every machine must be <b>registered</b> with the state, and the registration displayed or kept as the state requires.</li>
+        <li>The state, or a registered private inspector, inspects machines on a set schedule, typically every 1 to 4 years depending on the type. Inspectors measure output, timer accuracy, kVp, HVL, collimation and leakage, and review training and dose records.</li>
+        <li>Facilities perform routine <b>quality control</b>: processor checks, cassette and screen care, apron inspection and digital system tests.</li>
+        <li>Only registered service companies may install, repair or move machines. A machine that is moved or modified may need a new shielding evaluation.</li>
+      </ul>
+            <h3>Quality control you may help with</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Check</th><th>Typical frequency</th><th>What it catches</th></tr></thead>
+        <tbody>
+          <tr><td>Processor test strip or digital test image</td><td>Daily</td><td>Chemistry, temperature or detector drift</td></tr>
+          <tr><td>Darkroom fog (coin) test</td><td>Every 6 months, and after bulb or filter changes</td><td>Safelight or light-leak fogging</td></tr>
+          <tr><td>Screen and cassette cleaning and inspection</td><td>Monthly</td><td>Dust artifacts, poor contact</td></tr>
+          <tr><td>Apron and glove inspection</td><td>Yearly</td><td>Cracks and holes</td></tr>
+          <tr><td>Repeat or reject analysis</td><td>Quarterly</td><td>Positioning, technique or equipment problems</td></tr>
+          <tr><td>Machine performance survey</td><td>As the state requires, by an inspector or medical physicist</td><td>Output, timer, kVp, HVL, collimation, leakage</td></tr>
+        </tbody></table></div>
+      <h3>What happens during an inspection</h3>
+      <p>An inspector will usually arrive with test equipment and ask to see the registration, the training records, the posted notices and the technique charts. They will measure each machine's performance. That means making exposures with meters in the beam, so plan around it. At the end you will receive a report. Any violations must be corrected within the time given, usually with a written response. Be honest and helpful: inspectors are there to keep you and your patients safe, and most problems are easy to fix.</p>
+      <h3>Moving, adding or modifying equipment</h3>
+      <ul>
+        <li>Most states require the registrant to notify the state when a machine is installed, moved, sold or taken out of service.</li>
+        <li>Installation must be done by a registered service company, which reports the installation to the state.</li>
+        <li>A new machine, a busier workload or a changed room may need a new shielding evaluation.</li>
+        <li>Never connect, disconnect or relocate a fixed machine yourself.</li>
+      </ul>
+      <div class="key"><b>Case study: the drifting tube head</b>
+        <p style="margin:0">In a dental office, the tube head of operatory 2 slowly drifts after positioning. Staff have been holding it still by the cone during exposures for weeks. That puts their hands next to the tube, sometimes in the beam, and it violates the rule that the tube housing and cone are never hand-held. The fix: take the unit out of service immediately, call the service company to repair the arm, and note the event in the radiation safety records. Until it is repaired, use another operatory.</p>
+      </div>
+      <div class="key act"><b>At your workplace</b>
+        <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
+        <ul><li>Find out who to call when a machine malfunctions, and where the "Out of service" tags are kept.</li><li>Find the date of your machines' last state inspection and any open findings.</li><li>Walk through the eight-step safe operation checklist on one machine, without making an exposure.</li></ul>
+      </div>
+      <p class="cite">Sources: Georgia 111-8-90-.04 (control panel label, exposure switch, dental source-to-skin distance, operator distance); 21 CFR 1020.31 (exposure termination and indication).</p>
+    </div>
+    <h3 class="practice">Practice: troubleshooting the machine</h3>
+    <div id="machcases"></div>
+    <div class="kc" data-m="7"></div>
+  </section>
+  <section id="m8" hidden>
+    <p class="mnum">Module 9 · Your practice</p>
+    <h2 id="audTitle">Safe practice in your setting</h2>
+    <div class="seg" id="audSel" hidden style="margin:6px 0 4px"><button data-v="med" aria-pressed="false">Medical</button><button data-v="dent" aria-pressed="false">Dental</button><button data-v="vet" aria-pressed="false">Veterinary</button></div>
+    <p class="note" id="audHint">Choose your practice setting to see this module.</p>
+    <div class="aud" data-a="med" hidden>
+      <p class="lede">Medical offices, urgent care, orthopedic, chiropractic and podiatry practices use general radiographic units, and sometimes portable ones. This module applies the core lessons to medical radiography.</p>
+      <div class="lesson">
+        <h3>Your scope</h3>
+        <p>This course gives you radiation safety training. It does not license you to perform every exam. Many states limit which exams a non-registered operator may perform, and fluoroscopy, CT and mammography need separate credentials everywhere. Perform only the exams your state and your employer allow you to do.</p>
+        <h3>Before the exposure</h3>
+        <ul>
+          <li>Two patient identifiers and the order: right patient, right exam, right side. Place the correct side marker (R or L) in the field. Never add it after the exposure.</li>
+          <li>Pregnancy screening for patients of reproductive age when the abdomen or pelvis is in or near the beam.</li>
+          <li>Remove jewelry, clothing with snaps or zippers, and anything else in the field that would cause artifacts and a repeat.</li>
+          <li>Measure the part and set the technique from the chart. Use the bucky (grid) for thicker parts as the chart directs. A grid improves contrast but needs more exposure, so do not use it for thin parts.</li>
+        </ul>
+        <h3>Positioning and collimation</h3>
+        <ul>
+          <li>Center the part to the image receptor and the central ray as the procedure manual describes.</li>
+          <li>Collimate to the part, leaving a small border, and make sure all four edges show on the image.</li>
+          <li>Use positioning sponges and sandbags rather than hands. Give clear breathing and holding-still instructions; motion is the leading cause of repeats.</li>
+          <li>Follow your state's rule on gonad shielding for patients of reproductive age (module 6).</li>
+        </ul>
+        <h3>Portable and mobile units</h3>
+        <ul>
+          <li>Stand at least 2 m (6 feet) from the patient and tube, out of the primary beam, using the full length of the exposure cord. Wear an apron.</li>
+          <li>Warn everyone nearby and ask them to step away. Do not aim the beam toward occupied areas.</li>
+          <li>Personnel monitoring is often required for operators of portable equipment. Wear your badge.</li>
+        </ul>
+        <h3>Chiropractic and podiatry notes</h3>
+        <p>Full-spine imaging carries higher doses. Use the views your protocol requires, tight collimation and appropriate filtration, and follow your state's specific rules. Many states regulate full-spine imaging separately. For podiatry, small fields and low technique mean very low dose, but the operator still stands behind the barrier or at the required distance, never holding the foot or cassette.</p>
+        <h3>Case studies</h3>
+        <div class="key"><b>The child's wrist</b><p style="margin:0">A 6-year-old needs a wrist X-ray after a fall. The parent offers to hold. Good practice: a pediatric technique from the chart, tight collimation, a positioning sponge, and the parent in an apron and gloves holding only the forearm well outside the field. The operator stays behind the barrier. One well-positioned exposure beats three rushed ones.</p></div>
+        <div class="key"><b>The AEC surprise</b><p style="margin:0">A knee image comes out badly overexposed on a unit with automatic exposure control. The center sensor was selected, but the knee was positioned off-center, so the sensor saw only the thin tissue at the edge. The fix is to center the anatomy over the selected sensor, not to repeat at a lower technique without checking.</p></div>
+        <h3>Exams you should never perform without proper credentials</h3>
+        <p>Fluoroscopy, CT, mammography, bone densitometry and contrast studies require additional training and, in most states, separate credentials. If you are asked to perform one of these and you are not credentialed, say so. That protects the patient and you.</p>
+        <div class="key act"><b>At your workplace</b><ul><li>Find out exactly which exams your state and your employer allow you to perform.</li><li>Find the side markers and the procedure manual for your most common exams.</li><li>If you use a portable unit, check the length of its exposure cord.</li></ul></div>
+      </div>
+    </div>
+    <div class="aud" data-a="dent" hidden>
+      <p class="lede">Dental offices take more X-rays than any other setting in the country, mostly intraoral images with low doses per image. This module applies the core lessons to dental radiography, including panoramic, cephalometric and handheld units.</p>
+      <div class="lesson">
+        <h3>Selecting images</h3>
+        <p>The dentist decides which images are needed, based on the patient's history, exam and risk, not on a fixed schedule. Follow current selection criteria, such as the American Dental Association and FDA's guidance, rather than routine full-mouth series.</p>
+        <h3>Intraoral imaging</h3>
+        <ul>
+          <li><b>Receptor holders:</b> use film or sensor holders with aiming rings. The patient never holds the receptor with a finger, and neither do you.</li>
+          <li><b>Rectangular collimation:</b> use it whenever possible. It matches the beam to the receptor and greatly reduces the tissue exposed.</li>
+          <li><b>Position-indicating device (the cone):</b> place it close to the patient's face. The source-to-skin distance is built in: at least 18 cm (7 inches) for units above 50 kVp. Never hold the tube head or cone during the exposure. If the arm drifts, stop using the unit and report it.</li>
+          <li><b>Exposure time:</b> set it from the office's technique chart for the tooth region, patient size and receptor. Digital sensors need much less time than film. Do not simply leave the time at the film setting.</li>
+          <li><b>Operator position:</b> stand behind a barrier, or at least 1.8 m (6 feet) from the patient and tube head and out of the primary beam. The safest spot is at an angle of 90 to 135 degrees to the beam, which receives the least scatter.</li>
+        </ul>
+        <h3>Panoramic and cephalometric units</h3>
+        <p>These units rotate the tube and receptor around the head. Positioning errors, such as the head tilted or the tongue not on the palate, cause most repeats. Use the positioning guides and lights, remove all metal from the head and neck, and stay behind the barrier or at the posted distance during the scan.</p>
+        <h3>Handheld dental units</h3>
+        <ul>
+          <li>Use only FDA-cleared handheld units, in the way the manufacturer's training and your state allow. Some states require specific training or approval before handheld units may be used.</li>
+          <li>Hold the unit steady and close to the patient, with the backscatter shield in place and correctly positioned. The shield protects the operator.</li>
+          <li>Keep other people at least 2 m (6 feet) away, or behind a barrier.</li>
+          <li>Store handheld units securely and remove the battery or lock them out when not in use, so they cannot be used by untrained people.</li>
+        </ul>
+        <h3>Patient shielding in dentistry</h3>
+        <p>The American Dental Association's 2024 recommendations state that lead aprons and thyroid collars on dental patients are no longer recommended. They can block the beam and cause retakes. However, some states' rules or inspection guidance still expect them. Follow your state's rule and your office's written procedure, and ask the registrant if they conflict.</p>
+        <h3>Infection control and the sensor</h3>
+        <p>Cover sensors, holders and the tube head with barriers, and change them between patients. Handle sensor cables gently; a damaged sensor produces artifacts and retakes.</p>
+        <h3>Case studies</h3>
+        <div class="key"><b>The child who won't keep still</b><p style="margin:0">A 7-year-old cannot keep a bitewing holder in place. The parent offers to hold the sensor in the child's mouth with a finger. Better options: a smaller receptor, a different holder, a short break and a practice try without exposure, or postponing the image. If a parent must help, they hold the child's head, not the receptor, and wear protection, out of the beam.</p></div>
+        <div class="key"><b>The time left at the film setting</b><p style="margin:0">An office switched from F-speed film to digital sensors, but the exposure times on one unit were never changed. Every image is overexposed, though the software makes them look fine. Fix: have the technique chart reset for the sensors and check the images' exposure values. Patient doses drop by more than half.</p></div>
+        <h3>Your state and handheld units</h3>
+        <p>States treat handheld dental units differently. Some require the manufacturer's training, a written procedure or notifying the state before use. South Carolina, for example, requires manufacturer training approved by its radiation program. Check module 10 and your facility's procedures before using one.</p>
+        <div class="key act"><b>At your workplace</b><ul><li>Find the technique chart for each operatory and check that it matches your receptor type.</li><li>Stand where you would during an exposure and measure 6 feet from the tube head, or confirm you are behind a barrier.</li><li>Find out whether your office uses rectangular collimation, and on which units.</li></ul></div>
+      </div>
+    </div>
+    <div class="aud" data-a="vet" hidden>
+      <p class="lede">Veterinary radiography has a special challenge: patients cannot be told to hold still. That makes holding the main source of dose to veterinary staff. This module applies the core lessons to small and large animal practice.</p>
+      <div class="lesson">
+        <h3>Restraint without hands</h3>
+        <p>State rules require mechanical restraint or other means of immobilization whenever the technique allows. Options include:</p>
+        <ul>
+          <li>positioning troughs, foam wedges, sandbags, ropes and tape,</li>
+          <li>sedation or anesthesia when medically appropriate, which also gives better images with fewer retakes,</li>
+          <li>V-troughs and cassette holders for horizontal-beam views.</li>
+        </ul>
+        <p>Many practices have moved to "hands-free" radiography with sedation and positioning aids. It cuts staff dose dramatically and should be the default.</p>
+        <h3>When an animal must be held</h3>
+        <ul>
+          <li>Everyone in the room must wear a lead apron. Holders must also wear lead gloves. Georgia, for example, requires gloves of at least 0.5 mm lead equivalence and aprons of at least 0.25 mm.</li>
+          <li>Keep every part of your body, including gloved hands, out of the primary beam. Gloves do not protect against the primary beam, and gloved hands in the image are a common inspection finding.</li>
+          <li>Rotate holding duty. No one should hold routinely, and pregnant staff and minors should not hold.</li>
+          <li>Only people whose presence is necessary stay in the room.</li>
+        </ul>
+        <h3>Operator position and the exposure switch</h3>
+        <p>Veterinary rooms often have no control booth. The operator must be able to stand at least 6 feet from the animal and tube, out of the primary beam. The exposure switch must be a dead-man type, often a foot pedal or a cord switch.</p>
+        <h3>Horizontal beams and large animals</h3>
+        <ul>
+          <li>For horizontal-beam views, know where the beam goes after it passes the patient, and make sure no one is standing behind the cassette.</li>
+          <li>Equine and large animal work often uses portable units in barns. Clear the area, keep handlers out of the beam, use cassette holders on poles rather than hands, and wear aprons, gloves and dosimeters.</li>
+        </ul>
+        <h3>Personnel monitoring</h3>
+        <p>Because holding is common, many veterinary staff wear dosimeters. Georgia, for example, requires monitoring where measurements show possible exposure above 25% of the limits. Wear your badge at the collar, outside the apron, and review your reports.</p>
+        <h3>Case studies</h3>
+        <div class="key"><b>The fractious cat</b><p style="margin:0">A cat needs a lateral thorax view and will not stay in position. Instead of two people holding it bare-handed, the team uses light sedation approved by the veterinarian, a foam trough and tape. Everyone except the operator leaves the room; the operator stands 6 feet away at the end of the cord. One image, no staff dose.</p></div>
+        <div class="key"><b>The barn call</b><p style="margin:0">An equine practitioner radiographs a horse's fetlock with a portable unit. The owner offers to hold the plate. Better: a plate holder on a pole, held by a trained staff member wearing an apron and gloves and standing to the side, never behind the plate in the beam path. The operator uses the full cord length and makes sure no one is in the direction the beam is pointing.</p></div>
+        <h3>Pregnant staff and owners</h3>
+        <p>Pregnant staff should not hold animals, and owners should not hold at all unless it is unavoidable, protected and out of the beam. Minors should never hold. Ask about pregnancy before letting any adult hold.</p>
+        <div class="key act"><b>At your workplace</b><ul><li>List the positioning aids your practice has, and ask which studies could be done hands-free.</li><li>Check that gloves of at least 0.5 mm lead equivalence are available.</li><li>Find out who wears dosimeters and where the reports are kept.</li></ul></div>
+      </div>
+    </div>
+    <div class="kc" data-m="8"></div>
+  </section>
+  <section id="m9" hidden>
+    <p class="mnum">Module 10 · Your state</p>
+    <h2 id="stTitle">Your state's rules</h2>
+    <div class="lesson" id="stBody"></div>
+    <div class="kc" data-m="9"></div>
+  </section>
+
+  <section id="m10" hidden>
+    <p class="mnum">Final exam</p>
+    <h2>Final exam</h2>
+    <p class="lede">Thirty questions drawn from every module, including your practice setting and your state's rules. You need 24 correct (80%) to pass, and you may retake it. Complete the earlier modules first; the exam opens when they are done.</p>
+    <div id="examGate"></div>
+    <form id="quiz"></form>
+    <div class="seg" style="margin-top:12px"><button class="btn main" id="grade" type="button">Submit answers</button><button class="btn" id="retry" type="button" hidden>Try again with new questions</button></div>
+    <div id="score"></div>
+  </section>
+
+  <section id="m11" hidden>
+    <p class="mnum">Certificate</p>
+    <h2>Your certificate</h2>
+    <p class="lede" id="certLede">Pass the final exam and enter your details to get your certificate. Give a copy to your employer for the facility's training records.</p>
+    <div id="recArea" style="margin-top:18px"></div>
+  </section>
+
+  </main>
+</div></div>
+<footer class="g"><div class="wrap"><p style="margin:0"><b>Aegis Health Physics</b> · Lael W. Gore, MBA, MS, CNMT, PET, RT(R)(MR) · Knoxville, Tennessee · info@aegishealthphysics.com</p><p class="note" style="margin:0">Version 1.0, December 2026. Radiation safety instruction for X-ray operators. It does not license anyone to perform exams; follow your state's operator rules and your employer's procedures.</p></div></footer>
+<script src="/courses/aegis-config.js"></script>
+<script src="/courses/aegis-cert.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function seed(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
+let bd='';for(const a of [90,210,330]){const r=x=>x*Math.PI/180,a1=r(a-30),a2=r(a+30),i=1.5,o=5;bd+=`M${i*Math.cos(a1)} ${i*Math.sin(a1)}L${o*Math.cos(a1)} ${o*Math.sin(a1)}A${o} ${o} 0 0 1 ${o*Math.cos(a2)} ${o*Math.sin(a2)}L${i*Math.cos(a2)} ${i*Math.sin(a2)}A${i} ${i} 0 0 0 ${i*Math.cos(a1)} ${i*Math.sin(a1)}Z`}
+document.querySelector('#tre .bl').setAttribute('d',bd);
+
+/* ---------- editions ---------- */
+const ED_ID=(window.AEGIS_ED||new URLSearchParams(location.search).get('ed')||'ga-med');
+const AUD_NAME={med:'Medical X-ray operators',dent:'Dental X-ray operators',vet:'Veterinary X-ray operators'};
+const EDITIONS={
+ 'ga-med':{state:'Georgia',aud:'med',hours:6},
+ 'ga-dent':{state:'Georgia',aud:'dent',hours:6},
+ 'ga-vet':{state:'Georgia',aud:'vet',hours:6},
+ 'al':{state:'Alabama',aud:'choose',hours:6},
+ 'sc-vet':{state:'South Carolina',aud:'vet',hours:6},
+ 'ky-dent':{state:'Kentucky',aud:'dent',hours:6},
+ 'tn':{state:'Tennessee',aud:'med',hours:6},
+ 'ms':{state:'Mississippi',aud:'med',hours:6}};
+const ED=EDITIONS[ED_ID]||EDITIONS['ga-med'];
+const STATE={
+ 'Georgia':{title:"Georgia's X-ray operator rule",
+  body:`<h3>The rule</h3><p>Georgia's rule for X-rays in the healing arts, Ga. Comp. R. &amp; Regs. 111-8-90-.04, applies to medical, dental, chiropractic, podiatric and veterinary X-ray machines. The Georgia Department of Community Health administers it.</p>
+  <ul><li>The registrant must make sure every operator is <b>instructed in safe operating procedures</b> and competent in the safe use of the equipment (.04(2)(a)1).</li>
+  <li>Each operator must complete <b>at least six hours</b> of instruction covering four areas: protection against radiation (protective clothing, patient holding, time, distance and shielding, and radiation protection standards), darkroom techniques, patient protection (beam limitation, technique, biological effects), and machine safety (machine functions, safety procedures, recognizing problems) (.04(2)(a)2). Modules 2 to 8 of this course cover all four.</li>
+  <li>Instruction must <b>begin within 30 days</b> of employment and be <b>completed within 90 days</b> (.04(2)(a)3).</li>
+  <li>The registrant must keep a <b>training record for each operator</b> and show it to state inspectors (.04(2)(a)3). Your certificate is that record. Give a copy to your employer.</li>
+  <li>Written proof of the same training from a previous job satisfies the rule (.04(2)(a)4), so keep your own copy.</li></ul>
+  <h3>Other Georgia requirements you will see</h3>
+  <ul><li>Staff who must stay in the room wear aprons or use barriers of at least 0.25 mm lead equivalent. Other patients stay behind a barrier or at least 2 m from the tube head and receptor (.04(2)(b)).</li>
+  <li>Gonad shielding of at least 0.25 mm lead equivalent must be available and used when the gonads are in the useful beam, unless it would interfere with the exam (.04(2)(d)).</li>
+  <li>Mechanical holding devices are used when the technique permits. No one is used routinely to hold, and holders wear protective clothing and stay out of the useful beam (.04(2)(f)).</li>
+  <li><b>Dental:</b> source-to-skin distance at least 18 cm above 50 kVp; neither the tube housing nor the cone may be hand-held during exposure; the operator stands at least 6 feet from the patient and tube head or behind a barrier (.04(14)). The Board of Dentistry lets dental assistants expose radiographs only after completing this training (Ga. Comp. R. &amp; Regs. 150-9-.01(3)(b)).</li>
+  <li><b>Veterinary:</b> only necessary people in the room; everyone in the room wears aprons; holders wear gloves of at least 0.5 mm and aprons of at least 0.25 mm lead equivalent; dead-man exposure switch; the operator can stand 6 feet away; dosimeters where exposure could exceed 25% of the limits (.04(15)).</li></ul>`,
+  cite:'Ga. Comp. R. & Regs. 111-8-90-.04; 150-9-.01.',
+  stmt:'Training completed meets the six hours of operator instruction required by Ga. Comp. R. & Regs. 111-8-90-.04(2)(a)2, covering protection against radiation, darkroom and image processing techniques, patient protection, and machine safety. The registrant must keep this record for each operator (111-8-90-.04(2)(a)3).',
+  q:[['Georgia requires X-ray operators to complete at least how many hours of instruction?','Six hours',['Two hours','Twenty hours','No set number of hours']],
+     ['Under Georgia\'s rule, operator instruction must be completed within:','90 days of employment',['30 days of employment','One year of employment','Before the first day of work, with no exceptions']],
+     ['Who must keep the Georgia operator training record?','The registrant (the facility), for each operator',['Only the operator','The Department of Community Health','The X-ray service company']],
+     ['A Georgia operator who has written proof of the same training from a previous job:','Meets the requirement with that proof',['Must always repeat the full six hours','Must take a state exam','Cannot operate for 90 days']]]},
+ 'Alabama':{title:"Alabama's X-ray operator rules",
+  body:`<h3>The rules</h3><p>Alabama does not license operators of medical-use X-ray machines. Instead, the Alabama Department of Public Health, Office of Radiation Control, puts the responsibility on the registrant through two rules:</p>
+  <ul><li><b>Rule 420-3-26-.06</b> (radiation safety requirements for users of X-ray in the healing arts): each operator must be <b>instructed in safe operating procedures</b> and must be <b>competent in the safe use of the equipment</b>.</li>
+  <li><b>Rule 420-3-26-.10</b> (notices, instructions and reports to workers): workers around radiation machines must receive radiation safety training to the level needed to work safely, along with the required notices and their dose reports.</li></ul>
+  <p>Alabama does not set a number of hours, a topic list or an approved provider list. That means the facility must be able to <b>show</b> an inspector that each operator was instructed and is competent. A documented course with a test, like this one, is the instruction record. The competency part is completed at your facility.</p>
+  <h3>What your facility should add</h3>
+  <ul><li>A machine-specific orientation: how your unit's controls, exposure switch and collimator work, and your technique chart.</li>
+  <li>A competency check signed by your supervisor, the practice owner or the radiation safety officer, after you have performed exams under observation.</li>
+  <li>Your facility's written operating and emergency procedures, and where the required notices are posted.</li></ul>
+  <p>Keep a copy of your certificate. Give one to your employer for your training file.</p>`,
+  cite:'Ala. Admin. Code r. 420-3-26-.06 and 420-3-26-.10; Alabama Department of Public Health, Office of Radiation Control.',
+  stmt:'Training completed documents instruction in safe operating procedures for X-ray equipment under Ala. Admin. Code r. 420-3-26-.06 and radiation safety instruction to workers under r. 420-3-26-.10. Equipment-specific competency is to be verified by the registrant.',
+  q:[['In Alabama, who is responsible for making sure X-ray operators are instructed and competent?','The registrant (the facility)',['The operator alone','The state licensing board','The equipment manufacturer']],
+     ['Alabama requires medical-use X-ray operators to:','Be instructed in safe operating procedures and be competent in the safe use of the equipment',['Hold a state operator license','Complete exactly 20 hours of training','Pass an ARRT exam before any exposure']],
+     ['After completing this course in Alabama, what should the facility add?','A machine-specific orientation and a signed competency check',['Nothing; the course is all that is needed','A state application fee','A second online course']]]},
+ 'South Carolina':{title:"South Carolina's veterinary X-ray rules",
+  body:`<h3>The rule</h3><p>South Carolina regulates X-ray machines under Regulation 61-64. The Department of Environmental Services (DES), Bureau of Radiological Health, explains veterinary requirements in Regulatory Guide B9. Training requirements are in RHB 4.12.22 and 4.12.22.1:</p>
+  <ul><li><b>Radiation protection:</b> protective clothing, protection while holding patients, time, distance and shielding, dose limits, use of personnel monitoring devices, and biological effects of radiation.</li>
+  <li><b>Darkroom techniques or digital image acquisition:</b> handling developing chemicals, film storage and protection, care of screens and cassettes, and following the digital system manufacturer's protocol.</li>
+  <li><b>Machine-specific training:</b> the machine functions you are responsible for, including how kV and mA affect the image, machine safety procedures, recognizing problems with the unit, patient positioning, and radiographic technique.</li></ul>
+  <ul><li>Training must be <b>completed before you work independently</b>.</li>
+  <li>The facility must keep <b>written documentation of all training</b> for each operator and each holder, available for DES review.</li>
+  <li><b>Facility-specific training must be certified in writing by the facility's radiation safety officer.</b> This course covers the radiation protection and imaging topics. Your RSO completes and certifies the machine-specific part on your actual equipment.</li>
+  <li>Licensed veterinary technicians are considered to meet the basic training requirement, but still need darkroom or digital imaging training and machine-specific training.</li></ul>
+  <p>DES does not approve specific training courses; the facility is responsible for training content and records.</p>`,
+  cite:'S.C. Code Ann. Regs. 61-64, RHB 4.12.22 and 4.12.22.1; SC DES Regulatory Guide B9 (veterinary).',
+  stmt:'Training completed covers the radiation protection and darkroom or digital imaging topics required for veterinary X-ray operators under S.C. Regulation 61-64, RHB 4.12.22.1. Machine-specific training must be completed and certified in writing by the facility radiation safety officer.',
+  q:[['In South Carolina, veterinary X-ray operator training must be completed:','Before the operator works independently',['Within one year of hire','Only if the operator is a licensed technician','Within 90 days, while working alone']],
+     ['Who certifies a South Carolina veterinary operator\'s facility-specific training in writing?','The facility\'s radiation safety officer',['The state veterinary board','The equipment vendor','The operator']],
+     ['South Carolina requires written training records for:','Each operator and each holder',['Only the radiation safety officer','Only operators under 18','No one; training is verbal']]]},
+ 'Kentucky':{title:"Kentucky's dental assistant radiography rule",
+  body:`<h3>The rule</h3><p>Kentucky's Board of Dentistry rule 201 KAR 8:571, Section 5, sets the training a <b>registered dental assistant</b> needs before taking X-rays: ten hours in total.</p>
+  <ul><li><b>A six-hour course in dental radiography safety.</b> This course is built to meet that six-hour safety requirement.</li>
+  <li><b>Plus a four-hour course in dental radiography technique,</b> or four hours of technique instruction in the office, under the employment and supervision of the dentist.</li>
+  <li>The supervising dentist keeps <b>copies of the certificates</b> for both the safety course and the technique training in your personnel file.</li></ul>
+  <p>This course covers <b>safety</b>. It does not replace the four-hour technique training, which is hands-on positioning and exposure practice under your dentist's supervision.</p>
+  <h3>Other Kentucky requirements</h3>
+  <p>Kentucky's Radiation Health Branch inspects dental X-ray machines and enforces the state's X-ray rules, including operator distance, holding and protective equipment, as taught in modules 5 to 8.</p>`,
+  cite:'201 KAR 8:571, Section 5; Kentucky Cabinet for Health and Family Services, Radiation Health Branch.',
+  stmt:'Training completed is a six-hour course in dental radiography safety as described in 201 KAR 8:571, Section 5(1). The four hours of dental radiography technique training must be completed separately. The supervising dentist keeps this certificate in the personnel file.',
+  q:[['Under 201 KAR 8:571, how many total hours of training does a Kentucky registered dental assistant need before taking X-rays?','Ten hours: a six-hour safety course plus four hours of technique',['Six hours of safety only','Twenty hours of continuing education','None; the dentist decides']],
+     ['The four hours of dental radiography technique training in Kentucky:','Is separate from this safety course, and may be done in the office under the dentist',['Is included in this course','Is optional','Must be done at a dental school']],
+     ['Who keeps a Kentucky dental assistant\'s radiography certificates?','The supervising dentist, in the personnel file',['The Board of Dentistry','The assistant only','The X-ray inspector']]]},
+ 'Tennessee':{title:"Tennessee's X-ray operator rules",
+  body:`<h3>The rules</h3><p>In Tennessee, X-ray operators in physicians' offices are certified by the Board of Medical Examiners, and similar programs exist under the osteopathic, chiropractic and podiatric boards.</p>
+  <ul><li>Certified operators must complete <b>20 hours of radiological continuing education every two years</b>, earned in the two calendar years before renewal.</li>
+  <li>Courses must have <b>prior Board approval</b> unless the Board's policy says otherwise. The Board publishes its approved providers.</li>
+  <li>Keep proof of your hours for <b>four years</b> after the end of the calendar year in which you completed them. The Board audits.</li>
+  <li>Missing hours bring a civil penalty of $20 per hour, plus make-up hours and an additional 10 hours within 90 days.</li></ul>
+  <p><b>Important:</b> this course counts toward your Tennessee continuing education only once the Board has approved it. Check the Board's approved provider list, or ask Aegis Health Physics for the approval status, before you rely on it for renewal.</p>
+  <p>Tennessee's Division of Radiological Health separately registers and inspects X-ray machines and enforces the operating rules taught in modules 5 to 8.</p>`,
+  cite:'Tennessee Board of Medical Examiners, X-ray operator continuing education policy and approved providers; Tenn. Comp. R. & Regs. 0880-05.',
+  stmt:'Training completed in radiation safety for X-ray operators, six hours. Credit toward Tennessee X-ray operator continuing education applies only to courses approved by the applicable Tennessee licensing board.',
+  q:[['Tennessee certified X-ray operators in physicians\' offices need how much continuing education?','20 hours every two years',['6 hours every year','12 hours every two years','None after certification']],
+     ['For a course to count toward Tennessee X-ray operator CE, it generally must:','Have prior approval from the Board',['Be at least 20 hours long by itself','Be taken in person','Be approved by the course provider only']],
+     ['How long must a Tennessee operator keep proof of CE hours?','Four years after the end of the calendar year completed',['90 days','Until the next renewal only','Ten years']]]},
+ 'Mississippi':{title:"Mississippi's limited X-ray machine operator rules",
+  body:`<h3>The rules</h3><p>Mississippi's Board of Medical Licensure issues permits to <b>limited X-ray machine operators</b> (LXMO) who work under the specific direction of a licensed practitioner.</p>
+  <ul><li>Applicants need <b>12 hours of Board-approved education</b> in radiologic technology, <b>6 of them in radiation protection</b>.</li>
+  <li>Continuing education is also 12 Board-approved hours, with 6 in radiation protection and safety.</li>
+  <li>The permit names your supervising practitioner and primary work location.</li>
+  <li>Limited operators may <b>not</b> perform fluoroscopy, contrast studies, CT, nuclear medicine, radiation therapy or mammography.</li></ul>
+  <p><b>Important:</b> this course is designed to provide the six hours of radiation protection education. It counts toward your Mississippi permit only once the Board has approved it. Check the Board's approved list, or ask Aegis Health Physics for the approval status, before you rely on it.</p>`,
+  cite:'Mississippi State Board of Medical Licensure, Limited X-Ray Machine Operator application instructions (2026).',
+  stmt:'Training completed in radiation protection for limited X-ray machine operators, six hours. Credit toward the Mississippi LXMO permit applies only to education approved by the Mississippi State Board of Medical Licensure.',
+  q:[['A Mississippi limited X-ray machine operator needs how many hours of education in radiation protection?','6 of the 12 required hours',['All 12 hours','2 hours','None; only an exam']],
+     ['Which exam may a Mississippi limited X-ray machine operator perform?','Routine radiographs within the permit, under a licensed practitioner',['Fluoroscopy','CT scans','Mammography']],
+     ['Mississippi LXMO education counts only if it is:','Approved by the Board of Medical Licensure',['At least 20 hours long','Taken in Mississippi','Taught by a physician']]]}};
+const ST=STATE[ED.state];
+let AUD=ED.aud;try{if(AUD==='choose')AUD=localStorage.getItem('aegisXrAud-'+ED_ID)||''}catch(e){}
+
+/* ---------- modules, seat time ---------- */
+const mods=[['Orientation',25],['How X-rays are made',40],['Dose and biology',40],['Dose limits and ALARA',35],['Protecting yourself',40],['Protecting the patient',40],['Film and digital imaging',40],['Machine safety',35],['Your practice',35],['Your state',15],['Final exam',15],['Certificate',0]];
+const LS='aegisXr-'+ED_ID;
+const done=new Set(),secs={};let kcOk={};
+try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(x=>done.add(x));Object.assign(secs,JSON.parse(localStorage.getItem(LS+'T')||'{}'))}catch(e){}
+const need=i=>mods[i][1]*60;
+let cur=0,lastAct=Date.now();
+['mousemove','keydown','scroll','touchstart','click'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
+setInterval(()=>{if(document.visibilityState!=='visible'||Date.now()-lastAct>5*60e3)return;secs[cur]=(secs[cur]||0)+5;if(secs[cur]%30===0){try{localStorage.setItem(LS+'T',JSON.stringify(secs))}catch(e){}}timeChip();tryComplete(cur)},5000);
+const fmtMin=s=>Math.floor(s/60)+' min';
+function totalSecs(){return mods.reduce((a,m,i)=>a+Math.min(secs[i]||0,need(i)),0)}
+function timeChip(){const el=$('tchip');if(!el)return;const n=need(cur);if(!n){el.textContent='';return}const s=Math.min(secs[cur]||0,n);el.innerHTML=`Time in this module: <b>${fmtMin(s)}</b> of ${mods[cur][1]} min${s>=n?' ✓':''}`;$('ttot').textContent=`Total logged: ${(totalSecs()/3600).toFixed(1)} of 6.0 hours`}
+function mark1(i){done.add(i);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}rail()}
+function tryComplete(i){if(done.has(i)||i>=10)return;if(kcOk[i]&&(secs[i]||0)>=need(i)){mark1(i);const g=document.querySelector(`#m${i} .kc .kcdone`);if(g)g.innerHTML='<div class="fb good"><b>Module complete.</b></div>'}}
+function rail(){$('rail').innerHTML=mods.map((m,i)=>`<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}"><i>${done.has(i)?'✓':i+1}</i><span>${m[0]}<small>${m[1]?m[1]+' min':''}</small></span></button></li>`).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
+function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();timeChip();if(i===1)tube();if(i===4)room();if(i===5)col();if(i===10)examGate();if(i===11)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
+$('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true)};
+
+/* ---------- knowledge checks ---------- */
+const KC={
+0:[['Which agency registers and inspects the X-ray machines in your facility?','Your state radiation control program',['The U.S. Nuclear Regulatory Commission','The machine manufacturer','The X-ray film supplier'],'The NRC licenses radioactive materials, not X-ray machines.'],
+ ['Who is legally responsible for making sure every operator is trained?','The registrant, usually the practice owner',['Each patient','The state inspector','The service company'],'The registrant registers the machine and is responsible for radiation safety at the facility.'],
+ ['Most unnecessary radiation dose in an X-ray room comes from:','Habits, such as holding, standing too close and repeat images',['Machines left switched on overnight','Radioactive walls','Patients who are radioactive after the exam'],'X-ray machines produce radiation only during the exposure.']],
+1:[['Which control mainly sets the penetrating power of the beam and the image contrast?','kVp',['mA','Exposure time','The collimator'],'kVp sets the X-ray energy.'],
+ ['A technique of 100 mA at 0.2 seconds gives:','20 mAs, the same quantity as 200 mA at 0.1 seconds',['2 mAs','200 mAs','A higher dose than 200 mA at 0.1 seconds'],'mAs = mA × seconds.'],
+ ['The main source of radiation dose to the operator is:','Scatter from the patient',['Leakage from the control panel','The X-ray film','Radioactive dust in the tube'],'Keep your distance from the patient during exposure.']],
+2:[['One millisievert (mSv) equals:','100 millirem',['10 millirem','1,000 rem','1 rem'],'1 Sv = 100 rem, so 1 mSv = 100 mrem.'],
+ ['Which effect is assumed to have no threshold dose?','Radiation-induced cancer (a stochastic effect)',['Skin reddening','Cataracts','Hair loss'],'Stochastic effects are assumed possible at any dose; their chance rises with dose.'],
+ ['A typical set of four dental bitewings gives about the same dose as:','Less than one day of natural background',['One year of natural background','A CT scan of the abdomen','One month of natural background'],'About 0.005 mSv.']],
+3:[['The annual whole-body dose limit for an adult radiation worker is:','50 mSv (5 rem)',['1 mSv (0.1 rem)','500 mSv (50 rem)','5 mSv (0.5 rem)'],'Total effective dose equivalent limit.'],
+ ['Once a worker declares her pregnancy in writing, the dose to the embryo or fetus is limited to:','5 mSv (0.5 rem) for the whole pregnancy',['50 mSv for the pregnancy','1 mSv per month','There is no separate limit'],'Declaration is voluntary and may be withdrawn.'],
+ ['Where is a single dosimeter usually worn?','At the collar, outside the lead apron',['Under the apron at the waist','In the X-ray room on a hook','On the control panel'],'Follow your facility\'s instructions.']],
+4:[['You move from 1 m to 2 m away from the patient during an exposure. Your dose from scatter becomes about:','One quarter',['One half','The same','Twice as much'],'Inverse square law: (1/2)² = 1/4.'],
+ ['A lead apron protects against:','Scatter radiation, but not the primary beam',['The primary beam','All radiation completely','Nothing in dental offices'],'Never place any body part in the primary beam, apron or not.'],
+ ['When a patient cannot hold still and no device works, the best holder is:','A non-pregnant adult family member wearing an apron and gloves, out of the beam',['The operator','The same staff member every time','A pregnant coworker wearing two aprons'],'No one should hold routinely.']],
+5:[['Tighter collimation to the area of interest:','Lowers patient dose and reduces scatter',['Raises patient dose','Has no effect on dose','Is only for CT'],'Less tissue irradiated, less scatter.'],
+ ['On a digital system, an overexposed image:','May still look fine, so watch the exposure indicator',['Is always too dark to read','Is impossible','Lowers patient dose'],'This is "dose creep".'],
+ ['Before an exam with the pelvis in the beam, you should ask a patient of reproductive age:','Whether she is or could be pregnant',['Her weight only','Whether she has had X-rays this year','Nothing'],'Document and notify the ordering practitioner if she may be pregnant.']],
+6:[['Developer that is too cold or exhausted produces films that are:','Too light',['Too dark','Black','Perfect but slow'],'The wrong fix is raising technique, which raises dose.'],
+ ['A coin test checks:','Whether the safelight is fogging film',['The kVp of the machine','The speed of digital sensors','Developer temperature'],'Place a coin on unwrapped film under the safelight, then process it.'],
+ ['Unexposed film stored in the X-ray room:','Can be fogged by scatter',['Is protected by its box','Becomes faster','Is required by rule'],'Store film away from radiation, heat and chemicals.']],
+7:[['The exposure continues after you release the button. First:','Switch off the main power',['Wait for it to stop','Press the button again','Call the patient back'],'Then tag the machine out of service and report it.'],
+ ['A dental tube head drifts after positioning. You should:','Stop using it, tag it and report it for repair',['Hold it steady during the exposure','Ask the patient to hold it','Tape it in place'],'Never hand-hold the tube head or cone.'],
+ ['Who may repair or adjust an X-ray machine?','Only a registered service provider',['Any trained operator','The office manager','The patient\'s physician'],'Operators do not attempt repairs.']]};
+const AUDQ={
+med:[['Where should the right or left side marker be placed?','In the field, before the exposure',['Written on the image afterward','On the cassette back','It is optional'],'Never add a marker after the exposure.'],
+ ['When operating a portable unit without a barrier, stand at least:','2 m (6 feet) from the patient and tube, out of the beam, wearing an apron',['0.5 m away','Behind the patient','Next to the tube head'],'Use the full length of the exposure cord.'],
+ ['A grid (bucky) is used for thick body parts because it:','Improves contrast by removing scatter, though it needs more exposure',['Lowers patient dose','Speeds up processing','Replaces collimation'],'Do not use a grid for thin parts.']],
+dent:[['During an intraoral exposure, who may hold the receptor?','A receptor holder; never the operator, and not the patient\'s finger',['The operator, wearing gloves','The patient\'s finger','Any staff member'],'Use holders with aiming rings.'],
+ ['Without a barrier, the dental operator stands:','At least 6 feet from the patient and tube head, out of the primary beam',['Beside the tube head','Directly behind the patient','3 feet away in the beam path'],'The best spot is 90–135 degrees to the beam.'],
+ ['With a handheld dental unit, the operator is protected by:','The backscatter shield, positioned correctly',['Standing behind the patient','A thyroid collar on the patient','Holding the unit at arm\'s length from the patient'],'Keep others at least 2 m away.']],
+vet:[['The preferred way to keep an animal still for radiography is:','Sedation and positioning aids, not hands',['Two staff holding','The owner holding without protection','Faster exposure times only'],'Hands-free radiography cuts staff dose.'],
+ ['A holder\'s gloved hand appears in the primary beam. This means:','The holder received a high hand dose; gloves do not stop the primary beam',['The gloves protected the hand fully','Only the image is affected','It is allowed if the apron is worn'],'Keep all body parts out of the primary beam.'],
+ ['For a horizontal-beam view, the operator must check:','That no one is standing behind the cassette in the beam path',['Only the kVp','That the animal is facing the operator','Nothing extra'],'The beam continues past the patient.']]};
+
+function renderKC(){document.querySelectorAll('.kc').forEach(el=>{const m=+el.dataset.m;let list=m===8?AUDQ[AUD]:m===9?ST.q.slice(0,3).map(q=>[q[0],q[1],q[2],'']):KC[m];
+ if(!list){el.innerHTML='';return}const got=new Set();
+ el.innerHTML=`<h3>Check your understanding</h3><p class="note">Answer each question correctly to complete this module.</p>`+list.map((q,i)=>`<div class="case"><p><b>${i+1}. ${q[0]}</b></p><div class="opts" data-q="${i}">${seed([[q[1],1],...q[2].map(w=>[w,0])],i*13+7+m).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('')+'<div class="kcdone"></div>';
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok&&list[qi][3]?' '+list[qi][3]:''}</div>`;if(ok)got.add(qi);
+  if(got.size===list.length){kcOk[m]=true;if((secs[m]||0)>=need(m))tryComplete(m);else el.querySelector('.kcdone').innerHTML=`<div class="fb good"><b>All correct.</b> Keep reviewing this module; it completes when the time in it reaches ${mods[m][1]} minutes.</div>`}}})}
+
+/* ---------- audience + state ---------- */
+function setupAudience(){
+ const sel=$('audSel');
+ if(ED.aud==='choose'){sel.hidden=false;sel.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===AUD);b.onclick=()=>{AUD=b.dataset.v;try{localStorage.setItem('aegisXrAud-'+ED_ID,AUD)}catch(e){}setupAudience();renderKC();buildExam()}})}else sel.hidden=true;
+ document.querySelectorAll('.aud').forEach(el=>el.hidden=el.dataset.a!==AUD);
+ $('audTitle').textContent=AUD?'Safe practice: '+AUD_NAME[AUD].replace(' X-ray operators','').toLowerCase()+' radiography':'Choose your practice setting';
+ $('audHint').hidden=!!AUD;
+ $('edLine').textContent=ED.state+' edition'+(AUD?' · '+AUD_NAME[AUD]:'');}
+function setupState(){$('stTitle').textContent=ST.title;$('stBody').innerHTML=ST.body+`<p class="cite">Sources: ${esc(ST.cite)}</p>`}
+
+/* ---------- practice: tube ---------- */
+function tube(){const kv=+$('kv').value,ma=+$('ma').value,t=+$('tm').value,mas=ma*t,ref=200*0.1;
+ $('kvv').textContent=kv;$('mav').textContent=ma;$('tmv').textContent=t.toFixed(2);
+ const qty=mas/ref,rel=qty*Math.pow(kv/70,2);
+ const pen=kv<62?'low':kv<85?'moderate':'high';
+ const rays=Math.round(4+Math.min(10,qty*6));let s=`<rect x="10" y="60" width="90" height="70" rx="10" fill="var(--ink)"/><text x="55" y="100" font-size="12" fill="var(--bg)" text-anchor="middle" font-family="Archivo,Arial">TUBE</text>`;
+ for(let i=0;i<rays;i++){const y=95+(i-(rays-1)/2)*7;s+=`<line x1="100" y1="95" x2="${180+kv*1.6}" y2="${y+(y-95)*0.8}" stroke="var(--mag)" stroke-width="${1+kv/60}" opacity="${0.35+Math.min(.6,qty*.3)}"/>`}
+ s+=`<rect x="250" y="40" width="40" height="110" rx="12" fill="var(--kraft)" opacity=".85"/><text x="270" y="170" font-size="11" text-anchor="middle" fill="var(--soft)" font-family="Archivo,Arial">patient</text>`;
+ $('tubeSvg').innerHTML=s;
+ $('tubeOut').innerHTML=`<div class="math">mAs = ${ma} × ${t.toFixed(2)} = <b>${mas.toFixed(1)} mAs</b> · quantity ${qty.toFixed(2)}× · penetration <b>${pen}</b> · relative patient entrance dose about <b>${rel.toFixed(2)}×</b></div><p class="note" style="margin:8px 0 0">${kv>80?'Higher kVp: more penetration, lower contrast. You can often cut mAs and lower the dose.':kv<60?'Low kVp: high contrast but poor penetration of thick parts; dose to the skin rises.':'A middle kVp range suits many extremity and dental exams.'}${t>0.3?' Long exposure times risk motion blur and a repeat.':''}</p>`}
+['kv','ma','tm'].forEach(id=>$(id).addEventListener('input',tube));
+
+/* ---------- practice: room ---------- */
+function room(){const d=+$('dist').value,ap=$('apron').checked,bar=$('barrier').checked;$('distv').textContent=d.toFixed(1)+' m';
+ let rel=1/(d*d);if(ap)rel*=0.05;if(bar)rel*=0.001;
+ const x=60+d/3*280;let s=`<rect x="40" y="60" width="50" height="60" rx="10" fill="var(--kraft)"/><text x="65" y="140" font-size="11" text-anchor="middle" fill="var(--soft)" font-family="Archivo,Arial">patient</text>`;
+ for(let r=30;r<340;r+=40)s+=`<circle cx="65" cy="90" r="${r}" fill="none" stroke="var(--mag)" opacity="${Math.max(.05,.45-r/800)}"/>`;
+ if(bar)s+=`<rect x="${x-26}" y="40" width="8" height="100" fill="var(--soft)"/>`;
+ s+=`<circle cx="${x}" cy="72" r="9" fill="var(--ink)"/><rect x="${x-10}" y="82" width="20" height="38" rx="6" fill="${ap?'#5a6b7a':'var(--ink)'}"/><text x="${x}" y="140" font-size="11" text-anchor="middle" fill="var(--soft)" font-family="Archivo,Arial">you</text>`;
+ $('roomSvg').innerHTML=s;
+ const ok=bar||(d>=1.8&&!bar);
+ $('roomOut').innerHTML=`<div class="verdict ${ok?'ok':'bad'}"><b>Relative dose: ${rel>=0.01?rel.toFixed(2):rel.toExponential(1)} × the dose at 1 m</b>${bar?'Behind the barrier, scatter is nearly eliminated. This is the right place for fixed machines.':d>=1.8?'At least 1.8 m (6 feet) and out of the beam meets the dental, veterinary and portable rules.':'Too close. Step back to at least 1.8 m (6 feet), or go behind the barrier.'}${ap&&!bar?' The apron cuts scatter to your trunk by roughly 95%.':''}</div>`}
+['dist','apron','barrier'].forEach(id=>$(id).addEventListener('input',room));
+
+/* ---------- practice: collimation ---------- */
+function col(){const p=+$('fld').value/100,w=Math.round(10+25*p),h=Math.round(12+31*p),area=w*h,hand=18*24;$('fldv').textContent=`${w} × ${h} cm`;
+ const W=320*p*0.9+30,H=170*p*0.9+20;let s=`<rect x="${200-W/2}" y="${100-H/2}" width="${W}" height="${H}" fill="var(--yel)" opacity=".25" stroke="var(--yel)" stroke-width="2"/>`;
+ s+=`<path d="M175 160 v-60 q0-8 7-8 q7 0 7 8 v-30 q0-8 7-8 q7 0 7 8 v26 q0-8 7-8 q7 0 7 8 v4 q0-7 7-7 q7 0 7 8 v52 q0 16-16 16 h-30 q-14 0-14-14z" fill="var(--kraft)" stroke="var(--kraftd)"/>`;
+ $('colSvg').innerHTML=s;
+ const ok=area<=hand*1.35&&w>=18&&h>=24;
+ $('colOut').innerHTML=`<div class="verdict ${w<18||h<24?'bad':ok?'ok':'bad'}"><b>Field ${area} cm² · ${(area/hand).toFixed(1)}× the area needed</b>${w<18||h<24?'Too small: part of the hand is cut off, and the image would have to be repeated.':ok?'Well collimated: the whole hand with a small border. Less tissue exposed and less scatter.':'Wider than needed: extra tissue is exposed and extra scatter fogs the image. Close the collimator down.'}</div>`}
+$('fld').addEventListener('input',col);
+
+/* ---------- scenario practice ---------- */
+function cases(el,list){el.innerHTML=list.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${seed(c.slice(1,4),i*5+3).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`}}
+cases($('darkcases'),[
+ ['All of this morning\'s films are light and washed out, at the usual technique. The processor was just refilled with cold water lines open.',['Check developer temperature and chemistry before changing any technique',1],['Raise the mAs for every exam',0],['Use a slower film',0],'Raising technique to fix a processing problem raises every patient\'s dose.'],
+ ['Films have a gray haze, and a coin test shows the coin\'s outline.',['The safelight is fogging film: check the filter, bulb and distance',1],['The developer is too cold',0],['The kVp is too high',0]],
+ ['A digital system\'s exposure indicator reads well above target on most chest images, though they look fine.',['Review the technique chart: this is dose creep',1],['Ignore it, since the images look fine',0],['Turn off the indicator',0],'Digital software hides overexposure.']]);
+cases($('machcases'),[
+ ['You press the exposure switch and hear nothing, and no exposure light appears. The image is blank.',['Do not repeat; tag the unit and report the fault',1],['Repeat the exposure at double the time',0],['Try again with the door open',0]],
+ ['You notice a faint burning smell and crackling from the tube head during exposures.',['Stop using the machine, switch it off, tag it out of service and report it',1],['Finish the patient list first',0],['Open the housing to look',0]],
+ ['On a general unit, the light field is centered but the images keep cutting off the same edge of the part.',['Report a possible collimator or light-field misalignment',1],['Open the collimator wider for every exam',0],['Crop the images in the software',0]]]);
+
+/* ---------- final exam: 30 questions ---------- */
+const BANK=[
+['X-ray machines produce radiation:','Only while an exposure is being made',['Whenever they are switched on','For several minutes after each exposure','Continuously, at a low level']],
+['After an X-ray exam, the patient is:','Not radioactive',['Radioactive for about an hour','Radioactive until the next day','Radioactive only after CT']],
+['Most of the electron energy striking the anode becomes:','Heat',['X-rays','Light','Sound']],
+['Filtration in the tube housing removes:','Low-energy X-rays that would only add skin dose',['All scatter radiation','High-energy X-rays','Electrons']],
+['The half-value layer test checks:','Whether the beam has adequate filtration',['The darkroom safelight','The operator\'s dose','The exposure switch']],
+['Doubling the mAs while keeping kVp the same:','Doubles the patient dose',['Halves the dose','Has no effect on dose','Quadruples the contrast']],
+['Leakage radiation comes from:','Radiation escaping through the tube housing',['The patient','The image receptor','The control panel']],
+['Deterministic effects such as skin reddening:','Occur only above a threshold dose',['Can occur at any dose','Are the main risk of a dental X-ray','Never get worse at higher dose']],
+['The cautious model used for radiation protection assumes:','Any dose carries some risk, in proportion to dose',['Doses below 50 mSv carry no risk','Risk falls as dose rises','Only high doses matter']],
+['Which cells are most sensitive to radiation?','Rapidly dividing cells, such as blood-forming cells and the embryo',['Nerve cells in adults','Muscle cells','Bone in adults']],
+['The annual dose limit for a member of the public is:','1 mSv (100 mrem)',['50 mSv','5 mSv','0.1 mSv']],
+['A worker under 18 is limited to:','10% of the adult limits',['The same limits as adults','Half the adult limits','No exposure at all']],
+['ALARA means:','Keeping doses As Low As Reasonably Achievable',['Always Limit All Radiation Absolutely','A legal dose limit for patients','A type of dosimeter']],
+['A dosimeter should never be:','Left in the X-ray room or worn by someone else',['Worn at the collar','Returned for reading','Reported lost']],
+['Scatter dose to the operator is reduced most by:','Distance from the patient or a barrier',['Faster film alone','Wearing a dosimeter','Turning off the room lights']],
+['At three times the distance, dose from scatter is about:','One ninth',['One third','One sixth','The same']],
+['Lead aprons should be:','Hung on racks and checked for cracks regularly',['Folded for storage','Used only in fluoroscopy','Worn in the primary beam']],
+['Which person must never be used to hold a patient?','A pregnant woman or a minor',['A non-pregnant adult family member wearing protection','A different volunteer each time','Anyone wearing gloves']],
+['During an exposure, people who are not needed in the room should be:','Behind a barrier or at least 2 m from the tube and receptor',['Holding the patient','Next to the image receptor','Directly behind the patient']],
+['Using a wider X-ray field than needed:','Raises patient dose and scatter, and lowers image quality',['Improves the image','Lowers patient dose','Has no effect']],
+['The most common causes of repeat images are:','Positioning errors, motion and wrong technique',['Machine leakage','Clean screens','Correct collimation']],
+['Patient shielding requirements:','Follow your state\'s rule and your facility\'s written procedure, as professional guidance has changed',['Never apply anywhere','Always require a thyroid collar on every patient','Are decided by each operator alone']],
+['Developer that is too hot or development that runs too long makes films:','Too dark',['Too light','Clear','Yellow']],
+['Dust on an intensifying screen shows on the image as:','White specks',['Black lines','A foggy gray haze over the whole image','No change']],
+['Used fixer often must be:','Collected for silver recovery, not poured down the drain',['Mixed with developer','Reused as developer','Stored in the X-ray room']],
+['Digital dose creep happens because:','Software adjusts the brightness of overexposed images',['Digital sensors are less sensitive than film','Collimation is not possible','Digital systems have no exposure indicator']],
+['A dead-man exposure switch:','Makes an exposure only while it is held down',['Locks on after one press','Is used only in CT','Works only when the room is empty']],
+['If a machine malfunctions, the operator should:','Stop, tag it out of service and report it',['Repair it if trained','Keep using it carefully','Unplug the collimator']],
+['The control panel of an X-ray unit must carry:','A warning label that the unit may be dangerous to patient and operator',['The operator\'s dose record','The service company\'s phone number only','No label']],
+['Images that are suddenly much darker at the usual technique may mean:','A change in machine output, timer or processing',['Better patient cooperation','Correct collimation','Nothing to report']]];
+const PASS=24;let EXAM=[];
+function buildExam(){const roll=Math.floor(Math.random()*1e6)+1;const core=seed(BANK,roll).slice(0,22);const aq=(AUDQ[AUD]||[]).map(q=>[q[0],q[1],q[2]]);const extraA=[['Who decides which images a patient needs?','The licensed practitioner, based on the patient\'s need',['The operator, on a fixed schedule','The patient','The equipment vendor']]];const sq=ST.q.map(q=>[q[0],q[1],q[2]]);
+ EXAM=core.concat(aq,extraA,seed(sq,roll+3).slice(0,4));const rest=seed(BANK,roll).slice(22);while(EXAM.length<30&&rest.length)EXAM.push(rest.shift());EXAM=seed(EXAM.slice(0,30),roll+9);quiz()}
+function quiz(){$('quiz').innerHTML=EXAM.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b><ol>${seed([q[1],...q[2]],i*7+11).map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${o}</label></li>`).join('')}</ol></div>`).join('');$('score').innerHTML='';$('retry').hidden=true}
+function examGate(){const missing=mods.slice(0,10).map((_,i)=>i).filter(i=>!done.has(i));
+ $('examGate').innerHTML=missing.length?`<div class="fb bad"><b>Complete every module first.</b> Still open: ${missing.map(i=>esc(mods[i][0])).join(', ')}.</div>`:'';
+ $('quiz').hidden=$('grade').hidden=!!missing.length;if(!AUD)$('examGate').innerHTML+='<div class="fb bad"><b>Choose your practice setting in module 9 first.</b></div>'}
+let score=0,passed=false;try{score=+(localStorage.getItem(LS+'Score')||0);passed=score>=PASS}catch(e){}
+$('grade').onclick=()=>{let c=0,blank=0;EXAM.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(!v)blank++;if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=PASS;try{localStorage.setItem(LS+'Score',c)}catch(e){}
+ if(passed){secs[10]=Math.max(secs[10]||0,need(10));mark1(10)}
+ $('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of ${EXAM.length} correct.</b> ${passed?'Passed. Go to your certificate.':`Below the ${PASS} needed.${blank?` ${blank} left blank.`:''} Correct answers are outlined. Review the modules, then try a new set of questions.`}</div>`;$('retry').hidden=passed};
+$('retry').onclick=buildExam;
+
+/* ---------- certificate ---------- */
+const MODS_COVERED=['Regulation of X-ray machines; registrant and operator duties','X-ray production, technique factors, filtration and beam quality','Radiation units, dose and biological effects','Dose limits, ALARA and personnel monitoring','Protection against radiation: time, distance, shielding, protective clothing and holding','Patient protection: justification, beam limitation, technique and shielding','Image receptors, darkroom techniques and digital imaging','Machine safety and recognizing equipment problems'];
+function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass the final exam first.</b> The certificate is issued after a passing score.</div>';return}
+ const hrs=(totalSecs()/3600);
+ AegisComplete({mount:'recArea',course:'X-ray Operator Radiation Safety: '+ED.state+' Edition',courseId:'AEGIS-XR-'+ED_ID.toUpperCase(),version:'1.0',score,total:EXAM.length||30,
+  detail:(AUD?AUD_NAME[AUD]:'')+' · '+ED.hours.toFixed(1)+' hours of instruction'+' (time logged '+hrs.toFixed(1)+' h)',
+  modules:MODS_COVERED.concat([(AUD?AUD_NAME[AUD].replace('X-ray operators','practice'):'Practice')+' safety',ST.title]),
+  statement:ST.stmt,
+  note:'Give a copy to your employer for the facility\'s training records.',
+  onDone:()=>mark1(11)})}
+
+{const h=$('hero');let s=`<rect x="0" y="350" width="600" height="60" fill="#221c28"/>`;
+s+=`<rect x="70" y="250" width="330" height="22" rx="6" fill="#3a3242"/><rect x="90" y="272" width="16" height="78" fill="#3a3242"/><rect x="364" y="272" width="16" height="78" fill="#3a3242"/>`;
+s+=`<rect x="205" y="40" width="18" height="110" fill="#6b6472"/><rect x="160" y="140" width="110" height="56" rx="12" fill="#d9d1de"/><rect x="190" y="196" width="50" height="16" fill="#8d8a93"/>`;
+s+=`<polygon points="195,212 235,212 285,250 145,250" fill="#ffd400" opacity=".22"/>`;
+s+=`<rect x="140" y="238" width="160" height="14" rx="7" fill="#c9a46a"/>`;
+s+=`<rect x="470" y="150" width="16" height="200" fill="#8a1f7a"/><circle cx="530" cy="210" r="16" fill="#f4f0f6"/><rect x="514" y="228" width="32" height="80" rx="10" fill="#f4f0f6"/>`;
+s+=`<text x="530" y="335" font-size="16" text-anchor="middle" fill="#d9d1de" font-family="Archivo,Arial">behind the barrier</text>`;h.innerHTML=s}
+setupAudience();setupState();renderKC();rail();tube();room();col();buildExam();go(0);
+}
+</script>
+</body>
+</html>

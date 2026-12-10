@@ -14,6 +14,7 @@ export default async (req) => {
   if (body.course) {
     const c = COURSES[body.course];
     if (!c) return json({ error: "Unknown course." }, 400);
+    if (c.sellable === false) return json({ error: (c.status || "This course is not available yet") + ". We will email you when it opens." }, 409);
     const { data: owned } = await db.from("course_purchases").select("id").eq("user_id", user.id).eq("course_id", body.course).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
     if (owned && owned.length) return json({ error: "You already have this course." }, 409);
     const session = await s.checkout.sessions.create({

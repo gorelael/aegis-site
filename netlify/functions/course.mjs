@@ -2,12 +2,13 @@
 import { admin, json, userFrom, isAdminEmail } from "./_shared.mjs";
 import { COURSES } from "./_courses.mjs";
 import DOT_RAM from "./_course-dot-ram.mjs";
-const PAGES = { "dot-ram": DOT_RAM };
+import XRAY from "./_course-xray.mjs";
+const PAGES = { "dot-ram": DOT_RAM, "xray": XRAY };
 
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id");
   const c = COURSES[id];
-  if (!c || !PAGES[id]) return json({ error: "Unknown course." }, 404);
+  if (!c || !PAGES[c.page]) return json({ error: "Unknown course." }, 404);
   const user = await userFrom(req);
   if (!user) return json({ error: "Please sign in first." }, 401);
   let access = isAdminEmail(user.email) ? { admin: true } : null;
@@ -19,7 +20,9 @@ export default async (req) => {
     if (data && data.length) access = { until: data[0].access_until };
   }
   const open = String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live");
-  if (!access) return json({ error: "No access yet.", price: c.price, name: c.name, open }, 402);
-  return json({ html: PAGES[id], access });
+  if (!access) return json({ error: "No access yet.", price: c.price, name: c.name, open: open && c.sellable !== false, status: c.status || null }, 402);
+  let html = PAGES[c.page];
+  if (c.edition) html = html.replace("<head>", `<head><script>window.AEGIS_ED=${JSON.stringify(c.edition)};</script>`);
+  return json({ html, access });
 };
 export const config = { path: "/api/course" };
