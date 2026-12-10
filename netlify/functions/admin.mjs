@@ -74,8 +74,20 @@ export default async (req) => {
   // Purchases and study activity
   const { data: subs, error: subErr } = await db.from("subscriptions").select("*");
   if (subErr) out.problems.push("Purchases: " + subErr.message);
-  const { data: atts, error: attErr } = await db.from("attempts").select("user_id,correct,mode,created_at").order("created_at", { ascending: false }).limit(5000);
-  if (attErr) out.problems.push("Study activity: " + attErr.message);
+  // All study answers, read in pages (the database returns at most 1,000 rows per request).
+  const pageAll = async (table, cols, order) => {
+    let rows = [];
+    for (let from = 0; from < 200000; from += 1000) {
+      const { data, error } = await db.from(table).select(cols).order(order, { ascending: true }).range(from, from + 999);
+      if (error) throw error;
+      rows = rows.concat(data);
+      if (data.length < 1000) break;
+    }
+    return rows;
+  };
+  let atts = [], qs = [];
+  try { atts = await pageAll("attempts", "user_id,question_id,exam,mode,correct,created_at", "id"); } catch (e) { out.problems.push("Study activity: " + e.message); }
+  try { qs = await pageAll("questions", "id,topic,code", "id"); } catch (e) { out.problems.push("Questions: " + e.message); }
 
   const subBy = new Map((subs || []).map((s) => [s.user_id, s]));
   const actBy = new Map();
@@ -98,8 +110,45 @@ export default async (req) => {
     };
   }).sort((x, y) => (y.joined || "").localeCompare(x.joined || ""));
 
-  // Training course sales and completions
+  // CHP Part I study metrics per learner
   const emailOf = new Map(users.map((u) => [u.id, u.email]));
+  const topicOf = new Map(qs.map((q) => [q.id, q.topic]));
+  const byUser = new Map();
+  for (const a of atts) { if (!byUser.has(a.user_id)) byUser.set(a.user_id, []); byUser.get(a.user_id).push(a); }
+  out.chp = [...byUser.entries()].map(([uid, list]) => {
+    list.sort((x, y) => x.created_at.localeCompare(y.created_at));
+    const pr = list.filter((a) => a.mode === "practice"), ex = list.filter((a) => a.mode === "exam");
+    const pct = (arr) => (arr.length ? Math.round((100 * arr.filter((a) => a.correct).length) / arr.length) : null);
+    // Each exam submission shares one timestamp: group into runs.
+    const runs = {};
+    for (const a of ex) { const k = a.exam + "|" + a.created_at; (runs[k] = runs[k] || { exam: a.exam, at: a.created_at, n: 0, c: 0 }); runs[k].n++; if (a.correct) runs[k].c++; }
+    const exams = {};
+    for (const r of Object.values(runs)) {
+      const e = (exams[r.exam] = exams[r.exam] || { exam: r.exam, runs: 0, best: 0, last: null, lastAt: null });
+      e.runs++; const sc = Math.round((100 * r.c) / r.n); e.best = Math.max(e.best, sc);
+      if (!e.lastAt || r.at > e.lastAt) { e.lastAt = r.at; e.last = sc; }
+    }
+    const practiceByExam = {};
+    for (const a of pr) { const e = (practiceByExam[a.exam] = practiceByExam[a.exam] || { n: 0, c: 0, seen: new Set() }); e.n++; if (a.correct) e.c++; e.seen.add(a.question_id); }
+    const topics = {};
+    for (const a of list) { const t = topicOf.get(a.question_id) || "Other"; const o = (topics[t] = topics[t] || { topic: t, n: 0, c: 0 }); o.n++; if (a.correct) o.c++; }
+    const topicList = Object.values(topics).map((o) => ({ topic: o.topic, n: o.n, pct: Math.round((100 * o.c) / o.n) })).sort((x, y) => x.pct - y.pct);
+    // Study time estimate: gaps of 15 minutes or less count as study time; each new session adds 1 minute.
+    let ms = 0, sessions = 0, prev = null;
+    for (const a of list) { const t = Date.parse(a.created_at); if (prev !== null && t - prev <= 15 * 60e3) ms += t - prev; else { sessions++; ms += 60e3; } prev = t; }
+    const lastRuns = Object.values(exams).map((e) => e.last);
+    return {
+      email: emailOf.get(uid) || uid, answered: list.length, lastActive: list.length ? list[list.length - 1].created_at : null,
+      practice: { n: pr.length, pct: pct(pr), unique: new Set(pr.map((a) => a.question_id)).size },
+      exam: { n: ex.length, pct: pct(ex), runs: Object.keys(runs).length, avgLatest: lastRuns.length ? Math.round(lastRuns.reduce((a, b) => a + b, 0) / lastRuns.length) : null },
+      exams: Object.values(exams).sort((a, b) => a.exam - b.exam),
+      practiceByExam: Object.entries(practiceByExam).map(([k, v]) => ({ exam: +k, n: v.n, pct: Math.round((100 * v.c) / v.n), unique: v.seen.size })).sort((a, b) => a.exam - b.exam),
+      weakest: topicList.filter((t) => t.n >= 5).slice(0, 5), topics: topicList,
+      hours: Math.round(ms / 360000) / 10, sessions,
+    };
+  }).sort((a, b) => (b.lastActive || "").localeCompare(a.lastActive || ""));
+
+  // Training course sales and completions
   const { data: cp, error: cpErr } = await db.from("course_purchases").select("*").order("created_at", { ascending: false }).limit(500);
   if (cpErr) out.problems.push("Course sales: " + cpErr.message);
   out.coursePurchases = (cp || []).map((r) => ({ date: r.created_at, email: emailOf.get(r.user_id) || "", course: r.course_id, amount: r.amount_paid, status: r.status, until: r.access_until }));
