@@ -141,14 +141,14 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 <body style="margin:0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tre" viewBox="-5.2 -5.2 10.4 10.4"><circle r="1" fill="currentColor"/><path class="bl" fill="currentColor"/></symbol></svg>
 
-<div class="top g"><div class="wrap"><a class="logo" href="index.html" style="color:inherit;text-decoration:none"><svg><use href="#tre"/></svg>Aegis Health Physics</a><small>DOT hazmat training · 49 CFR 172, Subpart H</small></div></div>
+<div class="top g"><div class="wrap"><a class="logo" href="/education/" style="color:inherit;text-decoration:none"><svg><use href="#tre"/></svg>Aegis Health Physics</a><small>DOT hazmat training · 49 CFR 172, Subpart H</small></div></div>
 
 <header class="hero g"><div class="wrap">
   <div>
     <span class="kick">Radioactive materials · Highway and air</span>
     <h1>DOT Hazmat Shipper Training: Radioactive Materials</h1>
     <p>Required training for anyone who prepares, offers, transports or receives Class 7 shipments, under 49 CFR 172.704. Ten modules teach the rules in full, with practice after each lesson, then a role track for nuclear medicine, radiopharmacy, couriers or research labs.</p>
-    <div class="facts"><div><b>About 2 hours</b><span>self-paced, 10 modules</span></div><div><b>Highway + air</b><span>49 CFR, with ICAO and IATA</span></div><div><b>Record</b><span>ready for your employer to sign</span></div></div>
+    <div class="facts"><div><b>90–120 min</b><span>self-paced, 10 modules</span></div><div><b>Highway + air</b><span>49 CFR, with ICAO and IATA</span></div><div><b>Record</b><span>ready for your employer to sign</span></div></div>
   </div>
   <div class="scene"><svg id="hero" viewBox="0 0 600 410" role="img" aria-label="A Type A package with a Yellow-II label and a survey meter held one meter away"></svg></div>
 </div></header>
@@ -790,8 +790,8 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 
 <footer class="g"><div class="wrap"><p style="margin:0"><b>Aegis Health Physics</b> · Lael W. Gore, MS (Health Physics), CNMT, PET, RT(MR)(ARRT) · Knoxville, Tennessee · info@aegishealthphysics.com</p><p class="note" style="margin:0">Version 2.0, December 2026. Covers 49 CFR for highway and air, with rail and vessel limits and an ICAO/IATA overview. Employers of air shippers must still confirm competency every 24 months. Not an IATA-accredited course.</p></div></footer>
 
-<script src="aegis-config.js"></script>
-<script src="aegis-cert.js"></script>
+<script src="/courses/aegis-config.js"></script>
+<script src="/courses/aegis-cert.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1013,7 +1013,7 @@ $('retry').onclick=quiz;
 
 /* record */
 const MODS_COVERED=['Regulatory framework and hazmat employee training (49 CFR 171, 172.704)','Class 7 fundamentals: A₁/A₂, units, transport index, limits (173.403, 173.433–173.443)','Package selection: excepted, Type A, Type B (173.410–173.431)','Marking and labeling (172.301, 172.310, 172.403)','Shipping papers and emergency response information (172.200–172.604)','Highway, rail and vessel transport (172.504, 177.842, 174.700, 176.704)','Air transport (175.700–175.705; ICAO Technical Instructions and IATA DGR overview)','Safety, receiving and incident reporting (10 CFR 20.1906; 171.15–171.16)','Security awareness and security plans (172.704(a)(4), 172.800)'];
-const COURSE='DOT Hazmat Shipper Training: Radioactive Materials, version 2.0 (December 2026). Self-paced online course, about 2 hours, with a 20-question final exam. Materials and completion records are kept by Aegis Health Physics.';
+const COURSE='DOT Hazmat Shipper Training: Radioactive Materials, version 2.0 (December 2026). Self-paced online course, about 90 minutes to 2 hours, with a 20-question final exam. Materials and completion records are kept by Aegis Health Physics.';
 function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass the final exam first.</b> The training record is issued after a passing score.</div>';return}
  const t=TRACKS[track];
  AegisComplete({mount:'recArea',course:'DOT Hazmat Shipper Training: Radioactive Materials',courseId:'AEGIS-DOT-RAM',version:'2.0',score,total:Q.length,dot:true,materials:COURSE,modules:MODS_COVERED.concat(t?['Role track: '+t.name]:[]),detail:t?'Role track: '+t.name:'',functions:t?t.fn:Object.values(TRACKS).flatMap(x=>x.fn),statement:'Online training was completed and tested in accordance with 49 CFR Part 172, Subpart H, for general awareness, function-specific, safety and security awareness training in the transport of Class 7 (radioactive) material by highway and air.',onDone:()=>mark1(11)})}

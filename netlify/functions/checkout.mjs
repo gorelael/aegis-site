@@ -1,11 +1,34 @@
 // Starts a Stripe Checkout for the one-time purchase.
-import { stripe, admin, siteUrl, json, userFrom, env } from "./_shared.mjs";
+import { stripe, admin, siteUrl, json, userFrom, env, isAdminEmail } from "./_shared.mjs";
+import { COURSES } from "./_courses.mjs";
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   const user = await userFrom(req);
   if (!user) return json({ error: "Please sign in first." }, 401);
   const s = stripe();
   const db = admin();
+  const body = await req.json().catch(() => ({}));
+  if (body.course) {
+    const c = COURSES[body.course];
+    if (!c) return json({ error: "Unknown course." }, 400);
+    // While Stripe is in test mode, only owner accounts may check out, so no one unlocks a course with a test card.
+    if (!String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live") && !isAdminEmail(user.email))
+      return json({ error: "Online purchases open very soon. Email info@aegishealthphysics.com and we will let you know, or ask about group pricing." }, 503);
+    const { data: owned } = await db.from("course_purchases").select("id").eq("user_id", user.id).eq("course_id", body.course).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
+    if (owned && owned.length) return json({ error: "You already have this course." }, 409);
+    const session = await s.checkout.sessions.create({
+      mode: "payment",
+      customer_email: user.email,
+      client_reference_id: user.id,
+      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: c.price, product_data: { name: c.name, description: "Self-paced online course, " + Math.round(c.days / 30.4) + " months of access, with certificate and training record." } } }],
+      allow_promotion_codes: true,
+      metadata: { course_id: body.course, supabase_user_id: user.id },
+      payment_intent_data: { metadata: { course_id: body.course, supabase_user_id: user.id } },
+      success_url: `${siteUrl()}${c.path}?checkout=success`,
+      cancel_url: `${siteUrl()}${c.path}?checkout=cancel`,
+    });
+    return json({ url: session.url });
+  }
   const { data: existing } = await db.from("subscriptions").select("stripe_customer_id,status,current_period_end").eq("user_id", user.id).maybeSingle();
   if (existing?.status === "active" && (!existing.current_period_end || new Date(existing.current_period_end) > new Date()))
     return json({ error: "You already have access." }, 409);

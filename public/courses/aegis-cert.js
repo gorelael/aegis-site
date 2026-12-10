@@ -123,8 +123,15 @@
         try { localStorage.setItem("aegisCert-" + o.courseId, JSON.stringify({ f: f, id: id, when: when, sent: sent, score: o.score })); } catch (e) {}
         show(f, id, when, sent);
       };
-      if (!configured()) { done(false); return; }
-      fetch(C.endpoint, {
+      var toAegis = (window.AEGIS_SB ? window.AEGIS_SB.auth.getSession() : Promise.resolve({ data: {} })).then(function (r) {
+        var tok = r && r.data && r.data.session && r.data.session.access_token;
+        if (!tok) return false;
+        return fetch("/api/complete", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
+          body: JSON.stringify({ course_id: o.courseId, version: o.version || "", certificate_id: id, full_name: f.name, email: f.email, employer: f.employer, hazmat_function: f.role, track: o.detail || "", score: o.score, total: o.total })
+        }).then(function (x) { return x.ok; });
+      }).catch(function () { return false; });
+      if (!configured()) { toAegis.then(done); return; }
+      var toForm = fetch(C.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -135,7 +142,8 @@
           course: o.course, course_id: o.courseId, version: o.version || "", module: o.detail || "-",
           score: o.score + " of " + o.total, certificate_id: id, completed: when
         })
-      }).then(function (r) { return r.json(); }).then(function (j) { done(!!(j && j.success)); }).catch(function () { done(false); });
+      }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.success); }).catch(function () { return false; });
+      Promise.all([toAegis, toForm]).then(function (r) { done(r[0] || r[1]); });
     };
 
     function show(f, id, when, sent) {

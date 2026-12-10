@@ -86,3 +86,36 @@ grant usage, select on all sequences in schema public to service_role, authentic
 grant select on public.subscriptions, public.questions to authenticated;
 grant select, insert, delete on public.attempts to authenticated;
 grant execute on function public.is_subscriber() to authenticated;
+
+-- 8. Training course purchases and completions (written only by the server, using the service key)
+create table if not exists public.course_purchases (
+  id bigserial primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  course_id text not null,
+  stripe_session_id text unique,
+  stripe_payment_intent_id text,
+  amount_paid int,
+  status text not null default 'active',
+  access_until timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists course_purchases_user on public.course_purchases(user_id, course_id);
+alter table public.course_purchases enable row level security;
+create table if not exists public.course_completions (
+  id bigserial primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  course_id text not null,
+  version text,
+  certificate_id text unique not null,
+  full_name text not null,
+  email text not null,
+  employer text,
+  hazmat_function text,
+  track text,
+  score int,
+  total int,
+  completed_at timestamptz not null default now()
+);
+alter table public.course_completions enable row level security;
+grant all on public.course_purchases, public.course_completions to service_role;
+grant usage, select on all sequences in schema public to service_role;

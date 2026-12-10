@@ -47,7 +47,7 @@ export default async (req) => {
     { name: "Training course catalog (preview)", url: pv, note: "All courses, unlisted" },
     { name: "Radiation Safety for Hospital Ancillary Staff", url: pv + "ancillary-staff.html", note: "Course 1" },
     { name: "Radiopharmaceutical Therapy Safety for Clinical Staff", url: pv + "rpt-safety.html", note: "Course 2" },
-    { name: "DOT Hazmat Shipper Training: Radioactive Materials", url: pv + "dot-class7-shipper.html", note: "DOT course" },
+    { name: "DOT Hazmat Shipper Training: Radioactive Materials", url: "/courses/dot-ram/", note: "Paid course, $75 (you have free access)" },
     { name: "CHP Part I study app", url: "/app/", note: "If locked, use Give free access below" },
     { name: "CHP free sample (10 questions)", url: "/chp/sample/", note: "Public" },
   ];
@@ -89,6 +89,15 @@ export default async (req) => {
       answered: a?.answered || 0, correct: a?.correct || 0, lastStudied: a?.last || null,
     };
   }).sort((x, y) => (y.joined || "").localeCompare(x.joined || ""));
+
+  // Training course sales and completions
+  const emailOf = new Map(users.map((u) => [u.id, u.email]));
+  const { data: cp, error: cpErr } = await db.from("course_purchases").select("*").order("created_at", { ascending: false }).limit(500);
+  if (cpErr) out.problems.push("Course sales: " + cpErr.message);
+  out.coursePurchases = (cp || []).map((r) => ({ date: r.created_at, email: emailOf.get(r.user_id) || "", course: r.course_id, amount: r.amount_paid, status: r.status, until: r.access_until }));
+  const { data: cc, error: ccErr } = await db.from("course_completions").select("*").order("completed_at", { ascending: false }).limit(500);
+  if (ccErr) out.problems.push("Course completions: " + ccErr.message);
+  out.completions = (cc || []).map((r) => ({ date: r.completed_at, name: r.full_name, email: r.email, employer: r.employer, course: r.course_id, track: r.track, score: r.score, total: r.total, cert: r.certificate_id }));
 
   // Stripe payments (most recent 50)
   try {

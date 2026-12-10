@@ -44,3 +44,8 @@ export async function saveSubscription(sub, userId) {
     if (error) throw error;
   }
 }
+
+// Owner accounts (comma-separated ADMIN_EMAILS; defaults to the business inbox).
+export const isAdminEmail = (email) =>
+  (process.env.ADMIN_EMAILS || "info@aegishealthphysics.com").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)
+    .includes(String(email || "").toLowerCase());

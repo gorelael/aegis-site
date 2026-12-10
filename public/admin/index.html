@@ -98,6 +98,8 @@ function render(d){
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input id="ce" type="email" placeholder="Email (blank = you)" style="flex:1 1 240px;max-width:340px" aria-label="Email for free access">
     <button class="btn" id="cg" style="padding:0 16px">Give free access</button><button class="btn" id="cr" style="padding:0 16px;background:#fff;color:var(--navy);border:2px solid var(--navy)">Remove access</button></div><div id="cout" style="margin-top:10px"></div></div>
   <div class="panel"><h2>Students</h2><input class="filter" id="q" placeholder="Filter by email" aria-label="Filter by email"><div class="tw" id="st"></div></div>
+  <div class="panel"><h2>Course sales</h2><div class="tw">${simpleTable(d.coursePurchases||[],[["date","Date",day],["email","Buyer"],["course","Course"],["amount","Paid",v=>v==null?"—":money(v)],["status","Status"],["until","Access until",day]],"No course sales yet.")}</div></div>
+  <div class="panel"><h2>Course completions</h2><p class="sub" style="margin:0 0 10px">Look up a certificate ID here when an employer or inspector asks you to verify a training record.</p><input class="filter" id="cq" placeholder="Filter by name, email, employer or certificate ID" aria-label="Filter completions"><div class="tw" id="ct"></div></div>
   <div class="panel"><h2>Recent payments</h2><div class="tw">${payTable(d.payments||[])}</div></div>
   <div class="panel"><h2>Under the hood</h2><div class="links">
     <a href="https://dashboard.stripe.com/${mode==="live"?"":"test/"}payments" target="_blank" rel="noopener"><b>Stripe</b><small>Payments, refunds, receipts</small></a>
@@ -112,6 +114,8 @@ function render(d){
     const j=await r.json().catch(()=>({error:"No answer."}));out.innerHTML=`<p class="msg${r.ok?"":" err"}">${esc(j.message||j.error)}</p>`;if(r.ok)setTimeout(load,1500)};
   document.getElementById("cg").onclick=()=>act("grant");document.getElementById("cr").onclick=()=>act("revoke");
   document.getElementById("q").oninput=drawStudents;drawStudents();
+  const comps=d.completions||[],drawC=()=>{const q=(document.getElementById("cq").value||"").toLowerCase();document.getElementById("ct").innerHTML=simpleTable(comps.filter(c=>[c.name,c.email,c.employer,c.cert].join(" ").toLowerCase().includes(q)),[["date","Completed",day],["name","Name"],["email","Email"],["employer","Employer"],["course","Course"],["track","Track"],["score","Score",(v,r)=>v==null?"—":v+" / "+r.total],["cert","Certificate ID"]],"No completions yet.")};
+  document.getElementById("cq").oninput=drawC;drawC();
 }
 const cols=[["email","Email"],["joined","Joined"],["access","Access"],["accessUntil","Access until"],["answered","Answered","num"],["score","Score","num"],["lastStudied","Last studied"],["lastSignIn","Last sign-in"]];
 function drawStudents(){
@@ -127,6 +131,8 @@ function drawStudents(){
     <td>${day(s.lastStudied)}</td><td>${day(s.lastSignIn)}</td></tr>`).join("")}</tbody></table>`;
   el.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortKey===k?-sortDir:-1;sortKey=k;drawStudents()});
 }
+function simpleTable(rows,cols,empty){if(!rows.length)return `<p class="empty">${empty}</p>`;
+  return `<table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?esc(c[2](r[c[0]],r)):esc(r[c[0]]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
 function payTable(p){
   if(!p.length)return '<p class="empty">No payments yet.</p>';
   return `<table><thead><tr><th>Date</th><th>Customer</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${p.map(x=>`<tr>

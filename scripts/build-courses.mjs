@@ -1,0 +1,9 @@
+// Turns each paid course page in courses-src/ into a module the course function serves.
+// Run after editing a course: node scripts/build-courses.mjs
+import { readFileSync, writeFileSync } from "node:fs";
+const courses = { "dot-ram": "courses-src/dot-ram.html" };
+for (const [id, src] of Object.entries(courses)) {
+  const html = readFileSync(src, "utf8");
+  writeFileSync(`netlify/functions/_course-${id}.mjs`, `// Generated from ${src} by scripts/build-courses.mjs. Do not edit.\nexport default ${JSON.stringify(html)};\n`);
+  console.log(id, html.length);
+}
