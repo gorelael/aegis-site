@@ -8,12 +8,12 @@ export default async (req) => {
   const s = stripe();
   const db = admin();
   const body = await req.json().catch(() => ({}));
+  // While Stripe is in test mode, only owner accounts may check out, so no one unlocks anything with a test card.
+  if (!String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live") && !isAdminEmail(user.email))
+    return json({ error: "Purchases open in early January 2027. We will email you the day they open." }, 503);
   if (body.course) {
     const c = COURSES[body.course];
     if (!c) return json({ error: "Unknown course." }, 400);
-    // While Stripe is in test mode, only owner accounts may check out, so no one unlocks a course with a test card.
-    if (!String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live") && !isAdminEmail(user.email))
-      return json({ error: "Online purchases open very soon. Email info@aegishealthphysics.com and we will let you know, or ask about group pricing." }, 503);
     const { data: owned } = await db.from("course_purchases").select("id").eq("user_id", user.id).eq("course_id", body.course).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
     if (owned && owned.length) return json({ error: "You already have this course." }, 409);
     const session = await s.checkout.sessions.create({

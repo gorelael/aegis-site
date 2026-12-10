@@ -18,7 +18,8 @@ export default async (req) => {
     if (error) return json({ error: "Could not check your purchase. Please try again." }, 500);
     if (data && data.length) access = { until: data[0].access_until };
   }
-  if (!access) return json({ error: "No access yet.", price: c.price, name: c.name }, 402);
+  const open = String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live");
+  if (!access) return json({ error: "No access yet.", price: c.price, name: c.name, open }, 402);
   return json({ html: PAGES[id], access });
 };
 export const config = { path: "/api/course" };

@@ -1,7 +1,7 @@
 # Next push (saved, not yet published)
 
-## Queued for the next update (not started)
-1. Education page cleanup: it looks clunky. Put the courses available now at the top, above everything else. Keep a yellow-tinted background to set the available offerings apart from the ones not yet released (Lael likes that look).
+## Queued for the next update
+Nothing waiting.
 
 ## Paid courses
 - Each paid course lives in courses-src/ (not public). After editing one, run: node scripts/build-courses.mjs
