@@ -22,7 +22,7 @@ export default async (req) => {
   const open = String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live");
   if (!access) return json({ error: "No access yet.", price: c.price, name: c.name, open: open && c.sellable !== false, status: c.status || null }, 402);
   let html = PAGES[c.page];
-  html = html.replace("<head>", `<head><script>window.AEGIS_COURSE=${JSON.stringify(id)};${c.edition ? "window.AEGIS_ED=" + JSON.stringify(c.edition) + ";" : ""}</script>`);
+  html = html.replace("<head>", `<head><script>window.AEGIS_COURSE=${JSON.stringify(id)};${access.admin ? "window.AEGIS_OWNER=true;" : ""}${c.edition ? "window.AEGIS_ED=" + JSON.stringify(c.edition) + ";" : ""}</script>`);
   return json({ html, access });
 };
 export const config = { path: "/api/course" };

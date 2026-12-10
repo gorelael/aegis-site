@@ -37,6 +37,9 @@ h1{font-weight:800;font-stretch:72%;font-size:clamp(40px,6vw,72px);line-height:.
 .rail button:hover{background:var(--card)}
 .rail button[aria-current=true]{background:var(--ink);color:var(--bg)}
 .rail i{width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.rail .done{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.rail .done[aria-current=true]{background:var(--ok);color:#fff}
+.rail .done[aria-current=true] i{background:#fff;color:var(--ok);border-color:#fff}
 .rail .done i{background:var(--ok);border-color:var(--ok);color:#fff}
 .rail small{display:block;font-weight:400;font-size:13px;opacity:.75}
 .meter{margin-top:16px;font-size:14px;color:var(--soft)}
@@ -1193,9 +1196,9 @@ const PASS=24;let EXAM=[];
 function buildExam(){const roll=Math.floor(Math.random()*1e6)+1;const core=seed(BANK,roll).slice(0,22);const aq=(AUDQ[AUD]||[]).map(q=>[q[0],q[1],q[2]]);const extraA=[['Who decides which images a patient needs?','The licensed practitioner, based on the patient\'s need',['The operator, on a fixed schedule','The patient','The equipment vendor']]];const sq=ST.q.map(q=>[q[0],q[1],q[2]]);
  EXAM=core.concat(aq,extraA,seed(sq,roll+3).slice(0,4));const rest=seed(BANK,roll).slice(22);while(EXAM.length<30&&rest.length)EXAM.push(rest.shift());EXAM=seed(EXAM.slice(0,30),roll+9);quiz()}
 function quiz(){$('quiz').innerHTML=EXAM.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b><ol>${seed([q[1],...q[2]],i*7+11).map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${o}</label></li>`).join('')}</ol></div>`).join('');$('score').innerHTML='';$('retry').hidden=true}
-function examGate(){const missing=mods.slice(0,10).map((_,i)=>i).filter(i=>!done.has(i));const short=mods.slice(0,10).map((_,i)=>i).filter(i=>(secs[i]||0)<need(i));
+function examGate(){const missing=mods.slice(0,10).map((_,i)=>i).filter(i=>!done.has(i));const short=window.AEGIS_OWNER?[]:mods.slice(0,10).map((_,i)=>i).filter(i=>(secs[i]||0)<need(i));
  $('examGate').innerHTML=missing.length?`<div class="fb bad"><b>Complete every module first.</b> Still open: ${missing.map(i=>esc(mods[i][0])).join(', ')}.</div>`:short.length?`<div class="fb bad"><b>Your state requires ${ED.hours} hours of instruction.</b> These modules still need more time logged: ${short.map(i=>`<button class="linkbtn" type="button" data-go="${i}">${esc(mods[i][0])}</button> (${Math.ceil((need(i)-(secs[i]||0))/60)} min)`).join(', ')}. Review them, then come back to the exam.</div>`:'';
- $('quiz').hidden=$('grade').hidden=!!(missing.length||short.length);if(!AUD)$('examGate').innerHTML+='<div class="fb bad"><b>Choose your practice setting in module 9 first.</b></div>'}
+ $('quiz').hidden=$('grade').hidden=!!(missing.length||short.length);if(window.AEGIS_OWNER&&!missing.length)$('examGate').innerHTML='<div class="fb good"><b>Owner preview:</b> the 6-hour time requirement is skipped for your account. Learners must log the full time before the exam opens.</div>';if(!AUD)$('examGate').innerHTML+='<div class="fb bad"><b>Choose your practice setting in module 9 first.</b></div>'}
 let score=0,passed=false;try{score=+(localStorage.getItem(LS+'Score')||0);passed=score>=PASS}catch(e){}
 $('grade').onclick=()=>{let c=0,blank=0;EXAM.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(!v)blank++;if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=PASS;try{localStorage.setItem(LS+'Score',c)}catch(e){}
  if(passed){secs[10]=Math.max(secs[10]||0,need(10));mark1(10)}saveSoon();
