@@ -24,3 +24,6 @@ Nothing waiting.
   - 10% off for 3–5 seats
   - 15% off for 6–10 seats
   - 20% off for 11+ seats, plus a "contact us for an invoice" option
+
+## Done Dec 10 (pushed): prices, group seats, answer-length fix, privacy note, Contact page merge
+- Lael must run supabase/schema.sql section 10 (course_seats) in the Supabase SQL editor before group orders go live.

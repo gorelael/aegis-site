@@ -102,7 +102,7 @@
       '<div><label for="acEmail">Email</label><input id="acEmail" type="email" autocomplete="email" required></div>' +
       '<div><label for="acEmp">Employer' + (o.dot ? "" : " (optional)") + '</label><input id="acEmp" type="text" autocomplete="organization"' + (o.dot ? " required" : "") + "></div>" + fn +
       "</div>" +
-      '<p class="ac-note">Your name, email, employer and score are sent to Aegis Health Physics to keep your completion record.' + (o.note ? " " + esc(o.note) : "") + "</p>" +
+      '<p class="ac-note">Your name, email, employer and score are sent to Aegis Health Physics to keep your completion record. We do not sell this information or share it, except to confirm your training when you or your employer asks, and we use your email only about your course. To see or delete your record, email info@aegishealthphysics.com.' + (o.note ? " " + esc(o.note) : "") + "</p>" +
       '<div class="ac-row"><button class="ac-btn" id="acGo" type="button">Record completion and get certificate</button></div>' +
       '<div class="ac-msg" id="acMsg" aria-live="polite"></div>';
 

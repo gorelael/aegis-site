@@ -130,3 +130,22 @@ create table if not exists public.course_progress (
 );
 alter table public.course_progress enable row level security;
 grant all on public.course_progress to service_role;
+
+-- 10. Group seats: one code per seat bought; a learner redeems a code for access (written only by the server)
+create table if not exists public.course_seats (
+  code text primary key,
+  course_id text not null,
+  buyer_id uuid references auth.users(id) on delete set null,
+  buyer_email text,
+  stripe_session_id text not null,
+  stripe_payment_intent_id text,
+  status text not null default 'open',
+  redeemed_by uuid references auth.users(id) on delete set null,
+  redeemed_email text,
+  redeemed_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists course_seats_buyer on public.course_seats(buyer_id);
+create index if not exists course_seats_session on public.course_seats(stripe_session_id);
+alter table public.course_seats enable row level security;
+grant all on public.course_seats to service_role;

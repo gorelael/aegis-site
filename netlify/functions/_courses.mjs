@@ -6,12 +6,17 @@ const xr = (ed, state, aud, price, sellable, status) => ({
 });
 export const COURSES = {
   "dot-ram": { name: "DOT Hazmat Shipper Training: Radioactive Materials", price: 7500, days: 365, path: "/courses/dot-ram/", page: "dot-ram", sellable: true },
-  "xr-ga-med": xr("ga-med", "Georgia", "Medical", 12900, true),
-  "xr-ga-dent": xr("ga-dent", "Georgia", "Dental", 12900, true),
-  "xr-ga-vet": xr("ga-vet", "Georgia", "Veterinary", 12900, true),
-  "xr-al": xr("al", "Alabama", "", 9900, true),
-  "xr-sc-vet": xr("sc-vet", "South Carolina", "Veterinary", 8900, true),
-  "xr-ky-dent": xr("ky-dent", "Kentucky", "Dental", 12900, false, "Pending confirmation from the Kentucky Board of Dentistry"),
+  "xr-ga-med": xr("ga-med", "Georgia", "Medical", 15900, true),
+  "xr-ga-dent": xr("ga-dent", "Georgia", "Dental", 15900, true),
+  "xr-ga-vet": xr("ga-vet", "Georgia", "Veterinary", 15900, true),
+  "xr-al": xr("al", "Alabama", "", 12900, true),
+  "xr-sc-vet": xr("sc-vet", "South Carolina", "Veterinary", 9500, true),
+  "xr-ky-dent": xr("ky-dent", "Kentucky", "Dental", 15900, false, "Pending confirmation from the Kentucky Board of Dentistry"),
   "xr-tn": xr("tn", "Tennessee", "Medical", 9900, false, "Pending Tennessee Board of Medical Examiners approval"),
   "xr-ms": xr("ms", "Mississippi", "Limited operators", 12900, false, "Pending Mississippi Board of Medical Licensure approval"),
 };
+
+// Group pricing: discount by number of seats bought in one order. 11 or more: invoice by request.
+export const MAX_SEATS = 10;
+export const groupDiscount = (n) => (n >= 6 ? 0.15 : n >= 3 ? 0.10 : 0);
+export const unitPrice = (c, n) => Math.round(c.price * (1 - groupDiscount(n)));

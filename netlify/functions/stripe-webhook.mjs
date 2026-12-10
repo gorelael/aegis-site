@@ -1,5 +1,6 @@
 // Receives Stripe events: grants access after payment, removes it after a full refund.
 import { stripe, env, json, admin } from "./_shared.mjs";
+import { randomBytes } from "node:crypto";
 import { COURSES } from "./_courses.mjs";
 const accessDays = () => Number(process.env.ACCESS_DAYS || 365);
 export default async (req) => {
@@ -16,7 +17,22 @@ export default async (req) => {
     if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
       const cs = event.data.object;
       const courseId = cs.metadata && cs.metadata.course_id;
-      if (courseId && cs.payment_status === "paid" && cs.client_reference_id) {
+      const seats = Number((cs.metadata && cs.metadata.seats) || 1);
+      if (courseId && cs.payment_status === "paid" && cs.client_reference_id && seats > 1) {
+        // Group order: one redeemable code per seat (idempotent on retries).
+        const { data: have } = await db.from("course_seats").select("code").eq("stripe_session_id", cs.id);
+        const need = seats - ((have && have.length) || 0);
+        const rows = [];
+        for (let i = 0; i < need; i++) rows.push({
+          code: "AEG-" + randomBytes(4).toString("hex").toUpperCase(),
+          course_id: courseId,
+          buyer_id: cs.client_reference_id,
+          buyer_email: cs.customer_email || cs.customer_details?.email || null,
+          stripe_session_id: cs.id,
+          stripe_payment_intent_id: typeof cs.payment_intent === "string" ? cs.payment_intent : cs.payment_intent?.id,
+        });
+        if (rows.length) { const { error } = await db.from("course_seats").insert(rows); if (error) throw error; }
+      } else if (courseId && cs.payment_status === "paid" && cs.client_reference_id) {
         const days = (COURSES[courseId] && COURSES[courseId].days) || 365;
         const { error } = await db.from("course_purchases").upsert({
           user_id: cs.client_reference_id,
@@ -49,6 +65,8 @@ export default async (req) => {
         if (error) throw error;
         const { error: e2 } = await db.from("course_purchases").update({ status: "refunded" }).eq("stripe_payment_intent_id", pi);
         if (e2) throw e2;
+        const { error: e3 } = await db.from("course_seats").update({ status: "refunded" }).eq("stripe_payment_intent_id", pi);
+        if (e3) throw e3;
       }
     }
   } catch (e) {
