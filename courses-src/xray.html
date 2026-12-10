@@ -135,7 +135,12 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 .kc{margin-top:30px;padding:18px 20px;border:2px solid var(--ink);border-radius:12px}
 .kc>h3{font-size:20px;font-weight:800;font-stretch:85%;margin:0 0 4px}
 .kc .case:first-of-type{border-top:0}
-.opt.picked-ok{border-color:var(--ok)}.opt.picked-bad{border-color:var(--bad)}
+.opt.picked-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--ink)}
+.opt.picked-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--ink)}
+.opt.picked-ok::before{content:"✓  ";color:var(--ok);font-weight:900}
+.opt.picked-bad::before{content:"✗  ";color:var(--bad);font-weight:900}
+.opts.answered .opt:not(.picked-ok):not(.picked-bad){opacity:.6}
+.opts.answered .opt:hover{opacity:1}
 input[type=range]{width:100%;accent-color:var(--magd)}
 .tchip{font-size:14px;color:var(--soft);margin-top:10px}
 </style>
@@ -1090,7 +1095,7 @@ vet:[['The preferred way to keep an animal still for radiography is:','Sedation 
 function renderKC(){document.querySelectorAll('.kc').forEach(el=>{const m=+el.dataset.m;let list=m===8?AUDQ[AUD]:m===9?ST.q.slice(0,3).map(q=>[q[0],q[1],q[2],'']):KC[m];
  if(!list){el.innerHTML='';return}const got=new Set();
  el.innerHTML=`<h3>Check your understanding</h3><p class="note">Answer each question correctly to complete this module.</p>`+list.map((q,i)=>`<div class="case"><p><b>${i+1}. ${q[0]}</b></p><div class="opts" data-q="${i}">${seed([[q[1],1],...q[2].map(w=>[w,0])],i*13+7+m).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('')+'<div class="kcdone"></div>';
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok&&list[qi][3]?' '+list[qi][3]:''}</div>`;if(ok)got.add(qi);
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.classList.add('answered');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok&&list[qi][3]?' '+list[qi][3]:''}</div>`;if(ok)got.add(qi);
   if(got.size===list.length){kcOk[m]=true;if((secs[m]||0)>=need(m))tryComplete(m);else el.querySelector('.kcdone').innerHTML=`<div class="fb good"><b>All correct.</b> Keep reviewing this module; it completes when the time in it reaches ${mods[m][1]} minutes.</div>`}}})}
 
 /* ---------- audience + state ---------- */
@@ -1138,7 +1143,7 @@ $('fld').addEventListener('input',col);
 
 /* ---------- scenario practice ---------- */
 function cases(el,list){el.innerHTML=list.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${seed(c.slice(1,4),i*5+3).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`}}
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.classList.add('answered');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`}}
 cases($('darkcases'),[
  ['All of this morning\'s films are light and washed out, at the usual technique. The processor was just refilled with cold water lines open.',['Check developer temperature and chemistry before changing any technique',1],['Raise the mAs for every exam',0],['Use a slower film',0],'Raising technique to fix a processing problem raises every patient\'s dose.'],
  ['Films have a gray haze, and a coin test shows the coin\'s outline.',['The safelight is fogging film: check the filter, bulb and distance',1],['The developer is too cold',0],['The kVp is too high',0]],

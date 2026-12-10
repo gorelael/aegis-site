@@ -134,7 +134,12 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 .kc{margin-top:30px;padding:18px 20px;border:2px solid var(--ink);border-radius:12px}
 .kc>h3{font-size:20px;font-weight:800;font-stretch:85%;margin:0 0 4px}
 .kc .case:first-of-type{border-top:0}
-.opt.picked-ok{border-color:var(--ok)}.opt.picked-bad{border-color:var(--bad)}
+.opt.picked-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--ink)}
+.opt.picked-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--ink)}
+.opt.picked-ok::before{content:"✓  ";color:var(--ok);font-weight:900}
+.opt.picked-bad::before{content:"✗  ";color:var(--bad);font-weight:900}
+.opts.answered .opt:not(.picked-ok):not(.picked-bad){opacity:.6}
+.opts.answered .opt:hover{opacity:1}
 .track-body{margin-top:8px}
 </style>
 </head>
@@ -874,7 +879,7 @@ const KC={
 const kcDone={};
 function renderKC(){document.querySelectorAll('.kc').forEach(el=>{const key=el.dataset.t||el.dataset.m,list=KC[key];kcDone[key]=kcDone[key]||new Set();
  el.innerHTML=`<h3>Check your understanding</h3><p class="note">Answer each question correctly to complete this module.</p>`+list.map((q,i)=>`<div class="case"><p><b>${i+1}. ${q[0]}</b></p><div class="opts" data-q="${i}">${seed([[q[1],1],...q[2].map(w=>[w,0])],i*13+7+String(key).length).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok?' '+list[qi][3]:''}</div>`;if(ok)kcDone[key].add(qi);if(kcDone[key].size===list.length){const m=+el.dataset.m;if(!el.dataset.t||el.dataset.t===track)mark1(m)}}})}
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.classList.add('answered');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok?' '+list[qi][3]:''}</div>`;if(ok)kcDone[key].add(qi);if(kcDone[key].size===list.length){const m=+el.dataset.m;if(!el.dataset.t||el.dataset.t===track)mark1(m)}}})}
 
 /* module 3 practice: classify */
 const NUC=[['F-18',1,0.6],['Tc-99m',10,4],['I-123',6,3],['I-125',20,3],['I-131',3,0.7],['Lu-177',30,0.7],['Ga-68',0.5,0.5],['Mo-99 (domestic)',1,0.74],['Ra-223',0.4,0.007],['P-32',0.5,0.5],['H-3',40,40],['C-14',40,3],['S-35',40,3],['Cs-137',2,0.6],['Co-60',0.4,0.4],['Am-241',10,0.001]];
@@ -914,7 +919,7 @@ $('preset').onclick=()=>{flag.clear();paper(false);$('pfb').innerHTML=''};
 
 /* scenario practice (does not gate completion) */
 function cases(el,list){el.innerHTML=list.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${seed(c.slice(1,4),i*5+3).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`}}
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.classList.add('answered');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`}}
 cases($('pcases'),[
  ['One Yellow-III package of Co-60 sources goes on a delivery van.',['RADIOACTIVE placards on all four sides of the vehicle',1],['No placard; one package is under the weight threshold',0],['A placard on the front only',0],'Yellow-III means placards at any quantity (172.504, Table 1).'],
  ['Five Yellow-II packages with TIs of 0.4 each share one vehicle.',['No Class 7 placard is required for Yellow-II packages',1],['Placards, because there are five packages',0],['Placards, because the total TI exceeds 1',0],'Placarding follows the label category. The total TI of 2.0 sets the distance from the cab: 0.6 m.'],
