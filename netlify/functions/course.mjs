@@ -23,6 +23,6 @@ export default async (req) => {
   if (!access) return json({ error: "No access yet.", price: c.price, name: c.name, open: open && c.sellable !== false, status: c.status || null }, 402);
   let html = PAGES[c.page];
   html = html.replace("<head>", `<head><script>window.AEGIS_COURSE=${JSON.stringify(id)};${access.admin ? "window.AEGIS_OWNER=true;" : ""}${c.edition ? "window.AEGIS_ED=" + JSON.stringify(c.edition) + ";" : ""}</script>`);
-  return json({ html, access });
+  return json({ html, access, open: open && c.sellable !== false });
 };
 export const config = { path: "/api/course" };
