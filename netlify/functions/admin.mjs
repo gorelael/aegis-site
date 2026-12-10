@@ -107,6 +107,10 @@ export default async (req) => {
   if (ccErr) out.problems.push("Course completions: " + ccErr.message);
   out.completions = (cc || []).map((r) => ({ date: r.completed_at, name: r.full_name, email: r.email, employer: r.employer, course: r.course_id, track: r.track, score: r.score, total: r.total, cert: r.certificate_id }));
 
+  const { data: pg, error: pgErr } = await db.from("course_progress").select("*").order("updated_at", { ascending: false }).limit(500);
+  if (pgErr) out.problems.push("Course progress: " + pgErr.message);
+  out.progress = (pg || []).map((r) => ({ date: r.updated_at, email: emailOf.get(r.user_id) || "", course: r.course_id, modules: (r.data?.done || []).filter((x) => x < 10).length, score: r.data?.score ?? null, passed: (r.data?.done || []).includes(10), hours: r.data?.secs ? Math.round(Object.values(r.data.secs).reduce((a, b) => a + b, 0) / 360) / 10 : null }));
+
   // Stripe payments (most recent 50)
   try {
     const s = stripe();

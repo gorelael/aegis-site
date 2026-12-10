@@ -118,6 +118,8 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
 .pl.flag{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
 .pl.hit{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
 @media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr)}}
+.rail .locked{opacity:.55;cursor:not-allowed}
+.lockmsg{font-size:14px;color:var(--bad);margin:10px 0 0}
 .mnum{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mag);margin:0 0 6px}
 .lesson{margin-top:18px;font-size:16.5px}
 .lesson h3{font-size:20px;font-weight:800;font-stretch:85%;margin:26px 0 8px;padding-top:4px}
@@ -159,7 +161,7 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 </div></header>
 
 <div class="body g"><div class="wrap">
-  <nav class="rail" aria-label="Modules"><ol id="rail"></ol><div class="meter"><span id="pct">0% complete</span><div class="track"><i id="bar"></i></div></div></nav>
+  <nav class="rail" aria-label="Modules"><ol id="rail"></ol><div class="meter"><span id="pct">0% complete</span><div class="track"><i id="bar"></i></div><p class="lockmsg" id="lockMsg" hidden></p></div></nav>
   <main>
 
   <section id="m0">
@@ -778,6 +780,7 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
     <p class="mnum">Final exam</p>
     <h2>Final exam</h2>
     <p class="lede">Twenty questions drawn from all ten modules. You need 16 correct (80%) to pass. You may retake it.</p>
+    <div id="examGate"></div>
     <form id="quiz"></form>
     <div class="seg" style="margin-top:12px"><button class="btn main" id="grade" type="button">Submit answers</button><button class="btn" id="retry" type="button" hidden>Try again</button></div>
     <div id="score"></div>
@@ -833,9 +836,12 @@ const mods=[['The rules','10 min'],['Class 7 basics','12 min'],['Choosing the pa
 const LS='aegisDotRam2';
 const done=new Set();try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(x=>done.add(x))}catch(e){}
 let cur=0,track='';try{track=localStorage.getItem(LS+'Track')||''}catch(e){}
-function mark1(i){done.add(i);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}rail()}
-function rail(){$('rail').innerHTML=mods.map((m,i)=>`<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}"><i>${done.has(i)?'✓':i+1}</i><span>${m[0]}<small>${m[1]}</small></span></button></li>`).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
-function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();if(i===3)lab();if(i===6)modes();if(i===11)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
+function mark1(i){done.add(i);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}rail();saveSoon()}
+const unlocked=i=>i===0||done.has(i)||(i<10?done.has(i-1):i===10?[0,1,2,3,4,5,6,7,8,9].every(k=>done.has(k)):passed);
+function nextBtn(i){const n=i+1;return n<mods.length?`<button class="btn main" type="button" data-go="${n}" style="margin-top:10px">Continue to ${mods[n][0]} →</button>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,true)});
+function rail(){$('rail').innerHTML=mods.map((m,i)=>{const lk=!unlocked(i);return `<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}${lk?' locked':''}" ${lk?'aria-disabled="true" title="Complete the previous module first"':''}><i>${done.has(i)?'✓':lk?'🔒':i+1}</i><span>${m[0]}<small>${m[1]}</small></span></button></li>`}).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
+function go(i,jump){if(!unlocked(i)){const f=$('lockMsg');f.hidden=false;f.textContent='Finish "Check your understanding" in each earlier module to unlock '+mods[i][0]+'.';clearTimeout(go.t);go.t=setTimeout(()=>f.hidden=true,4000);return}cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();if(i===3)lab();if(i===6)modes();if(i===10)examGate();if(i===11)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
 $('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true)};
 const segs=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)};
 function seed(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
@@ -879,7 +885,8 @@ const KC={
 const kcDone={};
 function renderKC(){document.querySelectorAll('.kc').forEach(el=>{const key=el.dataset.t||el.dataset.m,list=KC[key];kcDone[key]=kcDone[key]||new Set();
  el.innerHTML=`<h3>Check your understanding</h3><p class="note">Answer each question correctly to complete this module.</p>`+list.map((q,i)=>`<div class="case"><p><b>${i+1}. ${q[0]}</b></p><div class="opts" data-q="${i}">${seed([[q[1],1],...q[2].map(w=>[w,0])],i*13+7+String(key).length).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.classList.add('answered');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok?' '+list[qi][3]:''}</div>`;if(ok)kcDone[key].add(qi);if(kcDone[key].size===list.length){const m=+el.dataset.m;if(!el.dataset.t||el.dataset.t===track)mark1(m)}}})}
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.classList.add('answered');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok?' '+list[qi][3]:''}</div>`;if(ok)kcDone[key].add(qi);if(kcDone[key].size===list.length){const m=+el.dataset.m;if(!el.dataset.t||el.dataset.t===track){mark1(m);el.querySelector('.kcdone').innerHTML='<div class="fb good"><b>Module complete.</b></div>'+nextBtn(m)}}};
+ const m0=+el.dataset.m;el.insertAdjacentHTML('beforeend','<div class="kcdone"></div>');if(done.has(m0)&&(!el.dataset.t||el.dataset.t===track))el.querySelector('.kcdone').innerHTML='<div class="fb good"><b>Module complete.</b> You can review the questions or continue.</div>'+nextBtn(m0)})}
 
 /* module 3 practice: classify */
 const NUC=[['F-18',1,0.6],['Tc-99m',10,4],['I-123',6,3],['I-125',20,3],['I-131',3,0.7],['Lu-177',30,0.7],['Ga-68',0.5,0.5],['Mo-99 (domestic)',1,0.74],['Ra-223',0.4,0.007],['P-32',0.5,0.5],['H-3',40,40],['C-14',40,3],['S-35',40,3],['Cs-137',2,0.6],['Co-60',0.4,0.4],['Am-241',10,0.001]];
@@ -982,7 +989,7 @@ const TRACKS={nm:{name:'Nuclear medicine department',fn:['Receives and surveys C
  rp:{name:'Radiopharmacy',fn:['Classifies, packages, labels and marks Type A and excepted packages','Prepares shipping papers and signs as shipper','Hands packages to carriers and accepts returns']},
  cr:{name:'Courier or driver',fn:['Accepts, loads and secures Class 7 packages','Transports Class 7 packages by highway and carries shipping papers','Delivers packages and responds to incidents']},
  rl:{name:'Research laboratory',fn:['Classifies and packages laboratory shipments, including mixtures','Prepares shipping papers with the RSO or EHS','Receives and opens Class 7 packages']}};
-function showTrack(t){track=t;try{localStorage.setItem(LS+'Track',t)}catch(e){}
+function showTrack(t){track=t;try{localStorage.setItem(LS+'Track',t)}catch(e){}saveSoon();
  document.querySelectorAll('.track-body').forEach(el=>el.hidden=el.dataset.t!==t);
  [...$('trackSel').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===t));
  $('trackHint').textContent=t?`Track: ${TRACKS[t].name}. You can switch tracks at any time; the one you finish appears on your record.`:'Choose a track to begin.';
@@ -1013,7 +1020,8 @@ const Q=[['Who must receive hazmat training?','Anyone whose job directly affects
 const PASS=16;
 function quiz(){$('quiz').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b><ol>${seed([q[1],...q[2]],i*7+11).map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${o}</label></li>`).join('')}</ol></div>`).join('');$('score').innerHTML='';$('retry').hidden=true}
 let score=0,passed=false;try{score=+(localStorage.getItem(LS+'Score')||0);passed=score>=PASS}catch(e){}
-$('grade').onclick=()=>{let c=0,blank=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(!v)blank++;if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=PASS;try{localStorage.setItem(LS+'Score',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of ${Q.length} correct.</b> ${passed?'Passed. Go to the training record.':`Below the ${PASS} needed.${blank?` ${blank} left blank.`:''} Correct answers are outlined; review the modules and try again.`}</div>`;$('retry').hidden=passed;if(passed)mark1(10)};
+function examGate(){const missing=[0,1,2,3,4,5,6,7,8,9].filter(i=>!done.has(i));$('examGate').innerHTML=missing.length?`<div class="fb bad"><b>Complete every module first.</b> Still open: ${missing.map(i=>mods[i][0]).join(', ')}.</div>`:'';$('quiz').hidden=$('grade').hidden=!!missing.length}
+$('grade').onclick=()=>{let c=0,blank=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(!v)blank++;if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=PASS;try{localStorage.setItem(LS+'Score',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of ${Q.length} correct.</b> ${passed?'Passed. Go to the training record.':`Below the ${PASS} needed.${blank?` ${blank} left blank.`:''} Correct answers are outlined; review the modules and try again.`}</div>`;$('retry').hidden=passed;if(passed)mark1(10);saveSoon()};
 $('retry').onclick=quiz;
 
 /* record */
@@ -1023,7 +1031,17 @@ function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass t
  const t=TRACKS[track];
  AegisComplete({mount:'recArea',course:'DOT Hazmat Shipper Training: Radioactive Materials',courseId:'AEGIS-DOT-RAM',version:'2.0',score,total:Q.length,dot:true,materials:COURSE,modules:MODS_COVERED.concat(t?['Role track: '+t.name]:[]),detail:t?'Role track: '+t.name:'',functions:t?t.fn:Object.values(TRACKS).flatMap(x=>x.fn),statement:'Online training was completed and tested in accordance with 49 CFR Part 172, Subpart H, for general awareness, function-specific, safety and security awareness training in the transport of Class 7 (radioactive) material by highway and air.',onDone:()=>mark1(11)})}
 
-renderKC();rail();cls();lab();paper(false);steps();pig();quiz();if(track)showTrack(track);go(0);
+/* ---------- account progress ---------- */
+const CID=window.AEGIS_COURSE||'dot-ram';let saveT=null,lastSaved='';
+async function tok(){try{const r=window.AEGIS_SB&&await window.AEGIS_SB.auth.getSession();return r&&r.data&&r.data.session&&r.data.session.access_token}catch(e){return null}}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(saveNow,2500)}
+async function saveNow(){const t=await tok();if(!t)return;const body=JSON.stringify({id:CID,data:{done:[...done],score,track,v:1}});if(body===lastSaved)return;try{const r=await fetch('/api/progress',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+t},body});if(r.ok)lastSaved=body}catch(e){}}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow()});
+async function loadRemote(){const t=await tok();if(!t)return;try{const r=await fetch('/api/progress?id='+encodeURIComponent(CID),{headers:{Authorization:'Bearer '+t}});if(!r.ok)return;const d=(await r.json()).data;if(!d)return;
+ (d.done||[]).forEach(x=>done.add(x));if((d.score||0)>score){score=d.score;passed=score>=PASS}if(!track&&d.track){showTrack(d.track)}
+ try{localStorage.setItem(LS,JSON.stringify([...done]));localStorage.setItem(LS+'Score',score)}catch(e){}
+ renderKC();rail();if(cur===10)examGate();if(cur===11)rec()}catch(e){}}
+renderKC();rail();cls();lab();paper(false);steps();pig();quiz();if(track)showTrack(track);go(0);loadRemote();
 }
 </script>
 </body>

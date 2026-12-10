@@ -119,3 +119,14 @@ create table if not exists public.course_completions (
 alter table public.course_completions enable row level security;
 grant all on public.course_purchases, public.course_completions to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- 9. Course progress per learner (written only by the server)
+create table if not exists public.course_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  course_id text not null,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, course_id)
+);
+alter table public.course_progress enable row level security;
+grant all on public.course_progress to service_role;

@@ -142,6 +142,9 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 .opts.answered .opt:not(.picked-ok):not(.picked-bad){opacity:.6}
 .opts.answered .opt:hover{opacity:1}
 input[type=range]{width:100%;accent-color:var(--magd)}
+.rail .locked{opacity:.55;cursor:not-allowed}
+.lockmsg{font-size:14px;color:var(--bad);margin:10px 0 0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--mag);text-decoration:underline;cursor:pointer}
 .tchip{font-size:14px;color:var(--soft);margin-top:10px}
 </style>
 </head>
@@ -158,7 +161,7 @@ input[type=range]{width:100%;accent-color:var(--magd)}
   <div class="scene"><svg id="hero" viewBox="0 0 600 410" role="img" aria-label="An X-ray tube head over a patient table with a protective barrier"></svg></div>
 </div></header>
 <div class="body g"><div class="wrap">
-  <nav class="rail" aria-label="Modules"><ol id="rail"></ol><div class="meter"><span id="pct">0% complete</span><div class="track"><i id="bar"></i></div><p class="tchip" id="tchip"></p><p class="tchip" id="ttot" style="margin-top:2px"></p></div></nav>
+  <nav class="rail" aria-label="Modules"><ol id="rail"></ol><div class="meter"><span id="pct">0% complete</span><div class="track"><i id="bar"></i></div><p class="lockmsg" id="lockMsg" hidden></p><p class="tchip" id="tchip"></p><p class="tchip" id="ttot" style="margin-top:2px"></p></div></nav>
   <main>
   <section id="m0">
     <p class="mnum">Module 1 · Orientation</p>
@@ -627,72 +630,69 @@ input[type=range]{width:100%;accent-color:var(--magd)}
   </section>
 
   <section id="m6" hidden>
-    <p class="mnum">Module 7 · Image receptors and processing</p>
-    <h2>Film, darkroom technique and digital imaging</h2>
-    <p class="lede">The image receptor captures the X-rays that pass through the patient. Whether your practice uses film or digital, handling and processing errors are a leading cause of repeated exposures.</p>
+    <p class="mnum">Module 7 · Digital imaging</p>
+    <h2>Digital image receptors and image quality</h2>
+    <p class="lede">Nearly every practice now captures images digitally. Digital systems can cut dose, but they also hide overexposure. Handling and technique errors with plates and sensors are a leading cause of repeated exposures.</p>
     <div class="lesson">
-      <h3>Film and intensifying screens</h3>
-      <p>X-ray film has a plastic base coated with an emulsion of silver halide crystals. X-rays and light change the crystals, and processing turns them into black metallic silver. Most general radiography uses film inside a <b>cassette</b> lined with <b>intensifying screens</b>, which glow when struck by X-rays and expose the film with light. Screens greatly cut the dose needed. Dental intraoral film is usually used without screens, in a light-tight packet.</p>
-      <h3>Care of cassettes, screens and film</h3>
-      <ul>
-        <li>Keep screens clean and free of scratches. Dust or hair on a screen shows as white specks on every image.</li>
-        <li>Check that cassettes close tightly. A warped cassette gives poor film-screen contact and blurry areas.</li>
-        <li>Store film upright, in a cool, dry place away from chemicals and radiation, and use it before its expiration date. Rotate stock: oldest first.</li>
-        <li>Unexposed film stored in the X-ray room, or anywhere scatter reaches it, becomes fogged.</li>
-      </ul>
-      <h3>Darkroom technique</h3>
-      <p>Film processing has four steps: <b>developer</b> (turns exposed crystals into black silver), <b>fixer</b> (removes unexposed crystals and hardens the emulsion), <b>wash</b>, and <b>dry</b>. Automatic processors do this in 90 seconds to a few minutes. Manual tanks use the time-temperature method.</p>
-      <ul>
-        <li><b>Light-tight room:</b> no white light leaks around doors or fans. Check by standing in the dark for a few minutes, letting your eyes adjust, and looking for light.</li>
-        <li><b>Safelight:</b> the correct filter for your film, the correct bulb wattage, and at least the recommended distance, usually about 4 feet. Check it with a <b>coin test</b>: place a coin on unwrapped film under the safelight for the length of a normal handling time, then process it. If the coin's outline shows, the safelight is fogging film.</li>
-        <li><b>Chemistry:</b> keep developer at the right temperature and replenish or replace it on schedule. Weak or cold developer gives light, washed-out images, and the usual mistaken fix is to raise the technique, which increases patient dose.</li>
-        <li><b>Chemical safety:</b> processing chemicals irritate skin, eyes and lungs. Wear gloves and eye protection when mixing or cleaning, keep the room ventilated, and know where the safety data sheets are. Used fixer contains silver and often must be collected for recycling, not poured down the drain.</li>
-        <li><b>Daily quality control:</b> run a test strip or reference film and compare it with a standard before processing patient films.</li>
-      </ul>
-      <h3>Troubleshooting film images</h3>
+      <h3>The three kinds of digital receptor</h3>
       <div class="scroll"><table>
-        <thead><tr><th>Problem</th><th>Likely causes</th></tr></thead>
+        <thead><tr><th>Type</th><th>How it works</th><th>Where you see it</th></tr></thead>
         <tbody>
-          <tr><td>Too light</td><td>Underexposure; developer too cold, weak or exhausted; too short a development time</td></tr>
-          <tr><td>Too dark</td><td>Overexposure; developer too hot; too long a development time</td></tr>
-          <tr><td>Gray, foggy, low contrast</td><td>Light leak or bad safelight; old or improperly stored film; scatter exposure in storage; contaminated developer</td></tr>
-          <tr><td>Brown or yellow stains over time</td><td>Poor fixing or washing</td></tr>
-          <tr><td>Clear film, no image</td><td>Film placed in fixer before developer, or no exposure made</td></tr>
-          <tr><td>Black film</td><td>Film exposed to white light</td></tr>
+          <tr><td><b>Computed radiography (CR)</b>, also called phosphor plates or PSP</td><td>A reusable plate stores the X-ray pattern. A scanner reads it with a laser and then erases it.</td><td>General radiography cassettes; dental phosphor plates</td></tr>
+          <tr><td><b>Direct or flat-panel radiography (DR)</b></td><td>A detector converts X-rays to an electronic signal immediately. The image appears in seconds.</td><td>Hospital and clinic rooms, wireless detectors, veterinary DR panels</td></tr>
+          <tr><td><b>Dental sensors</b> (CMOS or CCD)</td><td>A small wired or wireless sensor in the mouth produces an image at once</td><td>Intraoral imaging</td></tr>
         </tbody></table></div>
-      <h3>Digital imaging</h3>
-      <p>Most practices now use <b>computed radiography (CR)</b>, with reusable phosphor plates read by a scanner, or <b>direct digital radiography (DR)</b>, with a flat-panel detector or dental sensor that produces an image in seconds. Digital systems need less dose than film for many exams, but they bring a new risk:</p>
+      <h3>Exposure indicators and dose creep</h3>
+      <p>On film, too much exposure made the image too dark, so the operator saw the mistake at once. Digital software instead adjusts the brightness of almost any exposure, so an overexposed image can look perfect. Over time, operators drift toward higher techniques "to be safe," and patient doses climb without anyone noticing. This is called <b>dose creep</b>.</p>
+      <p>Every digital system reports an <b>exposure indicator</b>, such as an exposure index (EI), a deviation index (DI), an S number or a manufacturer's own scale. Learn your system's target range:</p>
       <ul>
-        <li><b>Dose creep.</b> Software adjusts the brightness of an overexposed digital image, so it still looks good. Operators may drift toward higher technique without noticing. Watch the <b>exposure indicator</b> (exposure index or deviation index) and keep it within the manufacturer's target range.</li>
-        <li>Follow the manufacturer's protocols for plate erasure, sensor handling, infection control barriers and calibration.</li>
-        <li>Never crop away a poorly collimated image to hide it. Collimate at the machine instead.</li>
-        <li>Handle sensors and plates gently. A cracked dental sensor or scratched plate produces artifacts and repeats.</li>
+        <li><b>In range:</b> correct exposure.</li>
+        <li><b>Too low:</b> the image looks grainy or noisy. Underexposure can hide detail and lead to a repeat.</li>
+        <li><b>Too high:</b> the image may look fine, but the patient received more dose than needed. Lower the technique next time; do not repeat an image just because the indicator is high.</li>
       </ul>
-            <h3>Automatic processors</h3>
+      <p>Facilities should review exposure indicators regularly and adjust technique charts so most images land in the target range.</p>
+      <h3>Technique with digital receptors</h3>
       <ul>
-        <li><b>Warm-up:</b> let the processor reach temperature before the first film, and run a cleanup or test film.</li>
-        <li><b>Replenishment:</b> the processor adds fresh chemistry as films go through. Too little replenishment exhausts the developer; too much wastes chemistry and can change contrast.</li>
-        <li><b>Cleaning:</b> clean rollers and crossover racks on the manufacturer's schedule. Dirty rollers leave marks and scratches.</li>
-        <li><b>Records:</b> keep a log of temperatures, test strip results, chemistry changes and cleaning. Inspectors may ask for it.</li>
+        <li>Use technique charts set for your digital system, not the old film chart. Digital sensors in dentistry often need half the exposure time of film, or less.</li>
+        <li>Collimate at the machine. Software cropping, called electronic masking, can hide a wide field on the image, but the patient was still exposed to it. Inspectors and reviewers look for this.</li>
+        <li>Center the anatomy on the detector and, with automatic exposure control, over the selected sensor.</li>
       </ul>
-      <h3>Manual tank processing</h3>
-      <p>Manual processing uses the <b>time-temperature method</b>: the warmer the developer, the shorter the development time. A typical chart calls for about 5 minutes at 68 °F (20 °C), with shorter times at higher temperatures. Always check the thermometer first, set a timer, and never "sight develop" by watching the film under the safelight. Rinse between developer and fixer, fix for at least twice the clearing time, then wash thoroughly and dry.</p>
-      <h3>Film identification and records</h3>
-      <p>Every image must carry the patient's identity, the date and the facility. On film, that is usually a printed label or a flash card; on digital systems, the worklist entry. Images are medical records and must be kept as your state and your licensing board require. Never discard a repeated or rejected image without following your facility's policy, because rejects are counted in repeat analysis.</p>
-      <h3>Phosphor plates and sensors</h3>
+      <h3>Handling plates and sensors</h3>
       <ul>
-        <li>Erase CR plates that have not been used for a few days before use. Stored plates pick up background radiation and can show noise.</li>
-        <li>Keep dental phosphor plates in their light-tight envelopes until scanned. Room light erases part of the image.</li>
-        <li>Never bend dental sensors or bite on cables, and check them for cracks and moisture.</li>
-        <li>Clean plates and detectors only with the products the manufacturer allows.</li>
+        <li>Erase CR plates that have sat unused for a few days. Stored plates pick up background radiation and show noise.</li>
+        <li>Keep dental phosphor plates in their light-tight envelopes until scanned. Room light partly erases the image.</li>
+        <li>Never bend plates, bite or kink sensor cables, or drop detectors. Cracks and scratches cause artifacts and repeats, and wireless detectors are expensive.</li>
+        <li>Use infection control barriers and clean only with products the manufacturer allows.</li>
+        <li>Match the right image to the right patient before you send it. A mislabeled image is a medical record error.</li>
       </ul>
-      <h3>Viewing images</h3>
-      <p>Images should be viewed on a monitor or view box in suitable lighting. A dim, uncalibrated monitor can make a good image look bad and lead to a needless repeat. Report display problems the same way you would report a machine problem.</p>
+      <h3>Image artifacts</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>What you see</th><th>Likely causes</th></tr></thead>
+        <tbody>
+          <tr><td>Grainy, noisy image</td><td>Underexposure; wrong technique for the patient's size; plate not erased</td></tr>
+          <tr><td>Lines or streaks in the same place on every image</td><td>A damaged plate or detector, or a scanner fault</td></tr>
+          <tr><td>White or dark spots in the same place</td><td>Dust, debris or damage on a plate, or dead detector elements; needs cleaning or recalibration</td></tr>
+          <tr><td>Part of a dental image missing or faded</td><td>Plate exposed to room light before scanning, or plate bent</td></tr>
+          <tr><td>Ghost image of a previous exam</td><td>Plate not fully erased</td></tr>
+          <tr><td>Exposure indicator far above target, image looks fine</td><td>Overexposure hidden by software: dose creep</td></tr>
+        </tbody></table></div>
+      <h3>Viewing and storing images</h3>
+      <p>View images on a suitable monitor in appropriate lighting; a dim or uncalibrated monitor can make a good image look bad and lead to a needless repeat. Images are medical records. They must carry the patient's identity, date and facility, and be kept as your state and licensing board require. Do not delete rejected images without following your facility's policy, because rejects are counted in repeat analysis.</p>
+      <div class="ga-only" hidden>
+        <h3>Darkroom basics (required by Georgia's rule)</h3>
+        <p>Georgia's operator training rule still lists darkroom techniques as a required topic: developing chemicals, film protection, cassettes and screens. Even if your practice is fully digital, you need to know the basics:</p>
+        <ul>
+          <li><b>Processing steps:</b> developer turns exposed crystals into black silver; fixer removes unexposed crystals and hardens the film; then wash and dry. Automatic processors do this in a few minutes; manual tanks use time and temperature, typically about 5 minutes at 68 °F (20 °C).</li>
+          <li><b>Developing chemicals:</b> they irritate skin, eyes and lungs. Wear gloves and eye protection, keep the room ventilated, and collect used fixer for silver recovery. Cold or exhausted developer makes films too light; raising technique to compensate raises patient dose.</li>
+          <li><b>Film protection:</b> store film in a cool, dry place away from chemicals and radiation, use it before it expires, and keep the darkroom light-tight. Check the safelight with a coin test: a coin's outline on processed film means the safelight is fogging film.</li>
+          <li><b>Cassettes and screens:</b> keep intensifying screens clean, since dust shows as white specks, and make sure cassettes close tightly for good film-screen contact.</li>
+        </ul>
+      </div>
       <div class="key act"><b>At your workplace</b>
         <p style="margin:0 0 6px">Take a few minutes to apply this module where you work:</p>
-        <ul><li>If you use film: find the processor log and the date of the last safelight test.</li><li>If you use digital: find where the exposure indicator appears on your images, and its target range.</li><li>Learn your facility's policy for rejected and repeated images.</li></ul>
+        <ul><li>Find where the exposure indicator appears on your images, and its target range.</li><li>Ask when your digital system was last calibrated, and who to call for artifacts.</li><li>Learn your facility's policy for rejected and repeated images.</li></ul>
       </div>
-      <p class="cite">Sources: Georgia 111-8-90-.04(2)(a)2 and South Carolina RHB 4.12.22.1 (darkroom and digital imaging training topics); film processing quality control guidance from manufacturers and the American College of Radiology; AAPM Report No. 116 (exposure index for digital systems).</p>
+      <p class="cite">Sources: AAPM Report No. 116 (exposure indicators for digital radiography); American Dental Association 2024 radiography recommendations; Georgia 111-8-90-.04(2)(a)2 and South Carolina RHB 4.12.22.1 (darkroom or digital imaging training topics).</p>
     </div>
     <h3 class="practice">Practice: what went wrong?</h3>
     <div id="darkcases"></div>
@@ -756,9 +756,9 @@ input[type=range]{width:100%;accent-color:var(--magd)}
       <div class="scroll"><table>
         <thead><tr><th>Check</th><th>Typical frequency</th><th>What it catches</th></tr></thead>
         <tbody>
-          <tr><td>Processor test strip or digital test image</td><td>Daily</td><td>Chemistry, temperature or detector drift</td></tr>
-          <tr><td>Darkroom fog (coin) test</td><td>Every 6 months, and after bulb or filter changes</td><td>Safelight or light-leak fogging</td></tr>
-          <tr><td>Screen and cassette cleaning and inspection</td><td>Monthly</td><td>Dust artifacts, poor contact</td></tr>
+          <tr><td>Digital detector or plate quality test image</td><td>As the manufacturer specifies, often weekly or monthly</td><td>Detector drift, artifacts, dead elements</td></tr>
+          <tr><td>Exposure indicator review</td><td>Monthly or quarterly</td><td>Dose creep, technique chart problems</td></tr>
+          <tr><td>Plate and detector cleaning and inspection</td><td>Monthly</td><td>Dust, scratches, cracks</td></tr>
           <tr><td>Apron and glove inspection</td><td>Yearly</td><td>Cracks and holes</td></tr>
           <tr><td>Repeat or reject analysis</td><td>Quarterly</td><td>Positioning, technique or equipment problems</td></tr>
           <tr><td>Machine performance survey</td><td>As the state requires, by an inspector or medical physicist</td><td>Output, timer, kVp, HVL, collimation, leakage</td></tr>
@@ -950,7 +950,7 @@ const STATE={
  'Georgia':{title:"Georgia's X-ray operator rule",
   body:`<h3>The rule</h3><p>Georgia's rule for X-rays in the healing arts, Ga. Comp. R. &amp; Regs. 111-8-90-.04, applies to medical, dental, chiropractic, podiatric and veterinary X-ray machines. The Georgia Department of Community Health administers it.</p>
   <ul><li>The registrant must make sure every operator is <b>instructed in safe operating procedures</b> and competent in the safe use of the equipment (.04(2)(a)1).</li>
-  <li>Each operator must complete <b>at least six hours</b> of instruction covering four areas: protection against radiation (protective clothing, patient holding, time, distance and shielding, and radiation protection standards), darkroom techniques, patient protection (beam limitation, technique, biological effects), and machine safety (machine functions, safety procedures, recognizing problems) (.04(2)(a)2). Modules 2 to 8 of this course cover all four.</li>
+  <li>Each operator must complete <b>at least six hours</b> of instruction covering four areas: protection against radiation (protective clothing, patient holding, time, distance and shielding, and radiation protection standards), darkroom techniques, patient protection (beam limitation, technique, biological effects), and machine safety (machine functions, safety procedures, recognizing problems) (.04(2)(a)2). Modules 2 to 8 of this course cover all four, including the darkroom basics section in module 7.</li>
   <li>Instruction must <b>begin within 30 days</b> of employment and be <b>completed within 90 days</b> (.04(2)(a)3).</li>
   <li>The registrant must keep a <b>training record for each operator</b> and show it to state inspectors (.04(2)(a)3). Your certificate is that record. Give a copy to your employer.</li>
   <li>Written proof of the same training from a previous job satisfies the rule (.04(2)(a)4), so keep your own copy.</li></ul>
@@ -1038,7 +1038,7 @@ const ST=STATE[ED.state];
 let AUD=ED.aud;try{if(AUD==='choose')AUD=localStorage.getItem('aegisXrAud-'+ED_ID)||''}catch(e){}
 
 /* ---------- modules, seat time ---------- */
-const mods=[['Orientation',25],['How X-rays are made',40],['Dose and biology',40],['Dose limits and ALARA',35],['Protecting yourself',40],['Protecting the patient',40],['Film and digital imaging',40],['Machine safety',35],['Your practice',35],['Your state',15],['Final exam',15],['Certificate',0]];
+const mods=[['Orientation',25],['How X-rays are made',40],['Dose and biology',40],['Dose limits and ALARA',35],['Protecting yourself',40],['Protecting the patient',40],['Digital imaging',40],['Machine safety',35],['Your practice',35],['Your state',15],['Final exam',15],['Certificate',0]];
 const LS='aegisXr-'+ED_ID;
 const done=new Set(),secs={};let kcOk={};
 try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(x=>done.add(x));Object.assign(secs,JSON.parse(localStorage.getItem(LS+'T')||'{}'))}catch(e){}
@@ -1049,10 +1049,13 @@ setInterval(()=>{if(document.visibilityState!=='visible'||Date.now()-lastAct>5*6
 const fmtMin=s=>Math.floor(s/60)+' min';
 function totalSecs(){return mods.reduce((a,m,i)=>a+Math.min(secs[i]||0,need(i)),0)}
 function timeChip(){const el=$('tchip');if(!el)return;const n=need(cur);if(!n){el.textContent='';return}const s=Math.min(secs[cur]||0,n);el.innerHTML=`Time in this module: <b>${fmtMin(s)}</b> of ${mods[cur][1]} min${s>=n?' ✓':''}`;$('ttot').textContent=`Total logged: ${(totalSecs()/3600).toFixed(1)} of 6.0 hours`}
-function mark1(i){done.add(i);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}rail()}
-function tryComplete(i){if(done.has(i)||i>=10)return;if(kcOk[i]&&(secs[i]||0)>=need(i)){mark1(i);const g=document.querySelector(`#m${i} .kc .kcdone`);if(g)g.innerHTML='<div class="fb good"><b>Module complete.</b></div>'}}
-function rail(){$('rail').innerHTML=mods.map((m,i)=>`<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}"><i>${done.has(i)?'✓':i+1}</i><span>${m[0]}<small>${m[1]?m[1]+' min':''}</small></span></button></li>`).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
-function go(i,jump){cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();timeChip();if(i===1)tube();if(i===4)room();if(i===5)col();if(i===10)examGate();if(i===11)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
+function mark1(i){done.add(i);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}rail();saveSoon()}
+function tryComplete(i){}
+const unlocked=i=>i===0||done.has(i)||(i<10?done.has(i-1):i===10?[0,1,2,3,4,5,6,7,8,9].every(k=>done.has(k)):passed);
+function nextBtn(i){const n=i+1;return n<mods.length?`<button class="btn main" type="button" data-go="${n}" style="margin-top:10px">Continue to ${esc(mods[n][0])} →</button>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,true)});
+function rail(){$('rail').innerHTML=mods.map((m,i)=>{const lk=!unlocked(i);return `<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}${lk?' locked':''}" ${lk?'aria-disabled="true" title="Complete the previous module first"':''}><i>${done.has(i)?'✓':lk?'🔒':i+1}</i><span>${m[0]}<small>${m[1]?m[1]+' min':''}</small></span></button></li>`}).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
+function go(i,jump){if(!unlocked(i)){const f=$('lockMsg');if(f){f.hidden=false;f.textContent='Finish "Check your understanding" in each earlier module to unlock '+mods[i][0]+'.';clearTimeout(go.t);go.t=setTimeout(()=>f.hidden=true,4000)}return}cur=i;mods.forEach((_,k)=>$('m'+k).hidden=k!==i);rail();timeChip();if(i===1)tube();if(i===4)room();if(i===5)col();if(i===10)examGate();if(i===11)rec();if(jump)window.scrollTo({top:Math.max(0,document.querySelector('.body').offsetTop-10)})}
 $('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true)};
 
 /* ---------- knowledge checks ---------- */
@@ -1075,9 +1078,9 @@ const KC={
 5:[['Tighter collimation to the area of interest:','Lowers patient dose and reduces scatter',['Raises patient dose','Has no effect on dose','Is only for CT'],'Less tissue irradiated, less scatter.'],
  ['On a digital system, an overexposed image:','May still look fine, so watch the exposure indicator',['Is always too dark to read','Is impossible','Lowers patient dose'],'This is "dose creep".'],
  ['Before an exam with the pelvis in the beam, you should ask a patient of reproductive age:','Whether she is or could be pregnant',['Her weight only','Whether she has had X-rays this year','Nothing'],'Document and notify the ordering practitioner if she may be pregnant.']],
-6:[['Developer that is too cold or exhausted produces films that are:','Too light',['Too dark','Black','Perfect but slow'],'The wrong fix is raising technique, which raises dose.'],
- ['A coin test checks:','Whether the safelight is fogging film',['The kVp of the machine','The speed of digital sensors','Developer temperature'],'Place a coin on unwrapped film under the safelight, then process it.'],
- ['Unexposed film stored in the X-ray room:','Can be fogged by scatter',['Is protected by its box','Becomes faster','Is required by rule'],'Store film away from radiation, heat and chemicals.']],
+6:[['An overexposed digital image:','Can look normal, so you must check the exposure indicator',['Is always too dark to read','Lowers the patient dose','Cannot happen with digital systems'],'Software adjusts brightness and hides overexposure: dose creep.'],
+ ['A dental phosphor plate left out of its envelope in room light before scanning will:','Lose part of its image',['Be unaffected','Become radioactive','Show a darker image'],'Room light partly erases the stored image.'],
+ ['Cropping a widely collimated image in software:','Hides the wide field on the image, but the patient was still exposed to it',['Lowers the dose the patient received','Is the preferred way to collimate','Is required by most states'],'Collimate at the machine.']],
 7:[['The exposure continues after you release the button. First:','Switch off the main power',['Wait for it to stop','Press the button again','Call the patient back'],'Then tag the machine out of service and report it.'],
  ['A dental tube head drifts after positioning. You should:','Stop using it, tag it and report it for repair',['Hold it steady during the exposure','Ask the patient to hold it','Tape it in place'],'Never hand-hold the tube head or cone.'],
  ['Who may repair or adjust an X-ray machine?','Only a registered service provider',['Any trained operator','The office manager','The patient\'s physician'],'Operators do not attempt repairs.']]};
@@ -1095,18 +1098,19 @@ vet:[['The preferred way to keep an animal still for radiography is:','Sedation 
 function renderKC(){document.querySelectorAll('.kc').forEach(el=>{const m=+el.dataset.m;let list=m===8?AUDQ[AUD]:m===9?ST.q.slice(0,3).map(q=>[q[0],q[1],q[2],'']):KC[m];
  if(!list){el.innerHTML='';return}const got=new Set();
  el.innerHTML=`<h3>Check your understanding</h3><p class="note">Answer each question correctly to complete this module.</p>`+list.map((q,i)=>`<div class="case"><p><b>${i+1}. ${q[0]}</b></p><div class="opts" data-q="${i}">${seed([[q[1],1],...q[2].map(w=>[w,0])],i*13+7+m).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('')+'<div class="kcdone"></div>';
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.classList.add('answered');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok&&list[qi][3]?' '+list[qi][3]:''}</div>`;if(ok)got.add(qi);
-  if(got.size===list.length){kcOk[m]=true;if((secs[m]||0)>=need(m))tryComplete(m);else el.querySelector('.kcdone').innerHTML=`<div class="fb good"><b>All correct.</b> Keep reviewing this module; it completes when the time in it reaches ${mods[m][1]} minutes.</div>`}}})}
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,qi=+box.dataset.q,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite. Review the lesson above and try again.'}</b>${ok&&list[qi][3]?' '+list[qi][3]:''}</div>`;if(ok)got.add(qi);
+  if(got.size===list.length&&(m!==8||AUD)){kcOk[m]=true;mark1(m);el.querySelector('.kcdone').innerHTML=`<div class="fb good"><b>Module complete.</b>${(secs[m]||0)<need(m)?` Keep in mind the final exam also requires ${mods[m][1]} minutes logged in this module; you can come back to it.`:''}</div>`+nextBtn(m)}};
+ if(done.has(m)){el.querySelector('.kcdone').innerHTML='<div class="fb good"><b>Module complete.</b> You can review the questions or continue.</div>'+nextBtn(m)}})}
 
 /* ---------- audience + state ---------- */
 function setupAudience(){
  const sel=$('audSel');
- if(ED.aud==='choose'){sel.hidden=false;sel.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===AUD);b.onclick=()=>{AUD=b.dataset.v;try{localStorage.setItem('aegisXrAud-'+ED_ID,AUD)}catch(e){}setupAudience();renderKC();buildExam()}})}else sel.hidden=true;
+ if(ED.aud==='choose'){sel.hidden=false;sel.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===AUD);b.onclick=()=>{AUD=b.dataset.v;try{localStorage.setItem('aegisXrAud-'+ED_ID,AUD)}catch(e){}setupAudience();renderKC();buildExam();saveSoon()}})}else sel.hidden=true;
  document.querySelectorAll('.aud').forEach(el=>el.hidden=el.dataset.a!==AUD);
  $('audTitle').textContent=AUD?'Safe practice: '+AUD_NAME[AUD].replace(' X-ray operators','').toLowerCase()+' radiography':'Choose your practice setting';
  $('audHint').hidden=!!AUD;
  $('edLine').textContent=ED.state+' edition'+(AUD?' · '+AUD_NAME[AUD]:'');}
-function setupState(){$('stTitle').textContent=ST.title;$('stBody').innerHTML=ST.body+`<p class="cite">Sources: ${esc(ST.cite)}</p>`}
+function setupState(){document.querySelectorAll('.ga-only').forEach(el=>el.hidden=ED.state!=='Georgia');$('stTitle').textContent=ST.title;$('stBody').innerHTML=ST.body+`<p class="cite">Sources: ${esc(ST.cite)}</p>`}
 
 /* ---------- practice: tube ---------- */
 function tube(){const kv=+$('kv').value,ma=+$('ma').value,t=+$('tm').value,mas=ma*t,ref=200*0.1;
@@ -1143,11 +1147,11 @@ $('fld').addEventListener('input',col);
 
 /* ---------- scenario practice ---------- */
 function cases(el,list){el.innerHTML=list.map((c,i)=>`<div class="case"><h3>Case ${i+1}</h3><p>${c[0]}</p><div class="opts" data-c="${i}">${seed(c.slice(1,4),i*5+3).map(o=>`<button class="opt" data-ok="${o[1]}">${o[0]}</button>`).join('')}</div><div></div></div>`).join('');
- el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked-ok','picked-bad'));b.classList.add(ok?'picked-ok':'picked-bad');box.classList.add('answered');box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`}}
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,ok=b.dataset.ok==='1';box.nextElementSibling.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite; try again.'}</b>${ok&&list[+box.dataset.c][4]?' '+list[+box.dataset.c][4]:''}</div>`}}
 cases($('darkcases'),[
- ['All of this morning\'s films are light and washed out, at the usual technique. The processor was just refilled with cold water lines open.',['Check developer temperature and chemistry before changing any technique',1],['Raise the mAs for every exam',0],['Use a slower film',0],'Raising technique to fix a processing problem raises every patient\'s dose.'],
- ['Films have a gray haze, and a coin test shows the coin\'s outline.',['The safelight is fogging film: check the filter, bulb and distance',1],['The developer is too cold',0],['The kVp is too high',0]],
- ['A digital system\'s exposure indicator reads well above target on most chest images, though they look fine.',['Review the technique chart: this is dose creep',1],['Ignore it, since the images look fine',0],['Turn off the indicator',0],'Digital software hides overexposure.']]);
+ ['Chest images on the new digital system all look good, but the exposure indicator reads far above the target range.',['Review the technique chart with your supervisor: this is dose creep',1],['Ignore it, since the images look fine',0],['Repeat the images at a higher technique',0],'Digital software hides overexposure.'],
+ ['Every image from one CR cassette shows a thin white line in the same place.',['Take the plate out of use and report a damaged plate or scanner',1],['Keep using it; the line is small',0],['Raise the technique',0]],
+ ['A dental bitewing image is faded on one side. The assistant scanned a stack of plates after setting them on the counter.',['Keep plates in their envelopes until scanned; room light erased part of the image',1],['The sensor needs higher kVp',0],['The patient moved',0]]]);
 cases($('machcases'),[
  ['You press the exposure switch and hear nothing, and no exposure light appears. The image is blank.',['Do not repeat; tag the unit and report the fault',1],['Repeat the exposure at double the time',0],['Try again with the door open',0]],
  ['You notice a faint burning smell and crackling from the tube head during exposures.',['Stop using the machine, switch it off, tag it out of service and report it',1],['Finish the patient list first',0],['Open the housing to look',0]],
@@ -1177,9 +1181,9 @@ const BANK=[
 ['Using a wider X-ray field than needed:','Raises patient dose and scatter, and lowers image quality',['Improves the image','Lowers patient dose','Has no effect']],
 ['The most common causes of repeat images are:','Positioning errors, motion and wrong technique',['Machine leakage','Clean screens','Correct collimation']],
 ['Patient shielding requirements:','Follow your state\'s rule and your facility\'s written procedure, as professional guidance has changed',['Never apply anywhere','Always require a thyroid collar on every patient','Are decided by each operator alone']],
-['Developer that is too hot or development that runs too long makes films:','Too dark',['Too light','Clear','Yellow']],
-['Dust on an intensifying screen shows on the image as:','White specks',['Black lines','A foggy gray haze over the whole image','No change']],
-['Used fixer often must be:','Collected for silver recovery, not poured down the drain',['Mixed with developer','Reused as developer','Stored in the X-ray room']],
+['A grainy, noisy digital image usually means:','Underexposure',['Overexposure','Correct exposure','A dirty monitor only']],
+['A line in the same place on every image from one CR plate suggests:','A damaged plate or scanner fault',['Patient motion','Correct collimation','Low kVp']],
+['The exposure indicator on a digital image tells you:','Whether the receptor received the right amount of exposure',['The patient\'s lifetime dose','The kVp setting','The image resolution only']],
 ['Digital dose creep happens because:','Software adjusts the brightness of overexposed images',['Digital sensors are less sensitive than film','Collimation is not possible','Digital systems have no exposure indicator']],
 ['A dead-man exposure switch:','Makes an exposure only while it is held down',['Locks on after one press','Is used only in CT','Works only when the room is empty']],
 ['If a machine malfunctions, the operator should:','Stop, tag it out of service and report it',['Repair it if trained','Keep using it carefully','Unplug the collimator']],
@@ -1189,17 +1193,17 @@ const PASS=24;let EXAM=[];
 function buildExam(){const roll=Math.floor(Math.random()*1e6)+1;const core=seed(BANK,roll).slice(0,22);const aq=(AUDQ[AUD]||[]).map(q=>[q[0],q[1],q[2]]);const extraA=[['Who decides which images a patient needs?','The licensed practitioner, based on the patient\'s need',['The operator, on a fixed schedule','The patient','The equipment vendor']]];const sq=ST.q.map(q=>[q[0],q[1],q[2]]);
  EXAM=core.concat(aq,extraA,seed(sq,roll+3).slice(0,4));const rest=seed(BANK,roll).slice(22);while(EXAM.length<30&&rest.length)EXAM.push(rest.shift());EXAM=seed(EXAM.slice(0,30),roll+9);quiz()}
 function quiz(){$('quiz').innerHTML=EXAM.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b><ol>${seed([q[1],...q[2]],i*7+11).map(o=>`<li><label class="${o===q[1]?'c':''}"><input type="radio" name="a${i}" value="${o===q[1]?1:0}">${o}</label></li>`).join('')}</ol></div>`).join('');$('score').innerHTML='';$('retry').hidden=true}
-function examGate(){const missing=mods.slice(0,10).map((_,i)=>i).filter(i=>!done.has(i));
- $('examGate').innerHTML=missing.length?`<div class="fb bad"><b>Complete every module first.</b> Still open: ${missing.map(i=>esc(mods[i][0])).join(', ')}.</div>`:'';
- $('quiz').hidden=$('grade').hidden=!!missing.length;if(!AUD)$('examGate').innerHTML+='<div class="fb bad"><b>Choose your practice setting in module 9 first.</b></div>'}
+function examGate(){const missing=mods.slice(0,10).map((_,i)=>i).filter(i=>!done.has(i));const short=mods.slice(0,10).map((_,i)=>i).filter(i=>(secs[i]||0)<need(i));
+ $('examGate').innerHTML=missing.length?`<div class="fb bad"><b>Complete every module first.</b> Still open: ${missing.map(i=>esc(mods[i][0])).join(', ')}.</div>`:short.length?`<div class="fb bad"><b>Your state requires ${ED.hours} hours of instruction.</b> These modules still need more time logged: ${short.map(i=>`<button class="linkbtn" type="button" data-go="${i}">${esc(mods[i][0])}</button> (${Math.ceil((need(i)-(secs[i]||0))/60)} min)`).join(', ')}. Review them, then come back to the exam.</div>`:'';
+ $('quiz').hidden=$('grade').hidden=!!(missing.length||short.length);if(!AUD)$('examGate').innerHTML+='<div class="fb bad"><b>Choose your practice setting in module 9 first.</b></div>'}
 let score=0,passed=false;try{score=+(localStorage.getItem(LS+'Score')||0);passed=score>=PASS}catch(e){}
 $('grade').onclick=()=>{let c=0,blank=0;EXAM.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(!v)blank++;if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=PASS;try{localStorage.setItem(LS+'Score',c)}catch(e){}
- if(passed){secs[10]=Math.max(secs[10]||0,need(10));mark1(10)}
+ if(passed){secs[10]=Math.max(secs[10]||0,need(10));mark1(10)}saveSoon();
  $('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of ${EXAM.length} correct.</b> ${passed?'Passed. Go to your certificate.':`Below the ${PASS} needed.${blank?` ${blank} left blank.`:''} Correct answers are outlined. Review the modules, then try a new set of questions.`}</div>`;$('retry').hidden=passed};
 $('retry').onclick=buildExam;
 
 /* ---------- certificate ---------- */
-const MODS_COVERED=['Regulation of X-ray machines; registrant and operator duties','X-ray production, technique factors, filtration and beam quality','Radiation units, dose and biological effects','Dose limits, ALARA and personnel monitoring','Protection against radiation: time, distance, shielding, protective clothing and holding','Patient protection: justification, beam limitation, technique and shielding','Image receptors, darkroom techniques and digital imaging','Machine safety and recognizing equipment problems'];
+const MODS_COVERED=['Regulation of X-ray machines; registrant and operator duties','X-ray production, technique factors, filtration and beam quality','Radiation units, dose and biological effects','Dose limits, ALARA and personnel monitoring','Protection against radiation: time, distance, shielding, protective clothing and holding','Patient protection: justification, beam limitation, technique and shielding','Digital image receptors and image quality'+(ED.state==='Georgia'?', with darkroom techniques':''),'Machine safety and recognizing equipment problems'];
 function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass the final exam first.</b> The certificate is issued after a passing score.</div>';return}
  const hrs=(totalSecs()/3600);
  AegisComplete({mount:'recArea',course:'X-ray Operator Radiation Safety: '+ED.state+' Edition',courseId:'AEGIS-XR-'+ED_ID.toUpperCase(),version:'1.0',score,total:EXAM.length||30,
@@ -1209,6 +1213,17 @@ function rec(){if(!passed){$('recArea').innerHTML='<div class="fb bad"><b>Pass t
   note:'Give a copy to your employer for the facility\'s training records.',
   onDone:()=>mark1(11)})}
 
+/* ---------- account progress ---------- */
+const CID=window.AEGIS_COURSE||('xr-'+ED_ID);let saveT=null,lastSaved='';
+async function tok(){try{const r=window.AEGIS_SB&&await window.AEGIS_SB.auth.getSession();return r&&r.data&&r.data.session&&r.data.session.access_token}catch(e){return null}}
+function snapshot(){return {done:[...done],secs,score,aud:AUD||'',v:1}}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(saveNow,2500)}
+async function saveNow(){const t=await tok();if(!t)return;const body=JSON.stringify({id:CID,data:snapshot()});if(body===lastSaved)return;try{const r=await fetch('/api/progress',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+t},body});if(r.ok)lastSaved=body}catch(e){}}
+setInterval(saveNow,60000);addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow()});
+async function loadRemote(){const t=await tok();if(!t)return;try{const r=await fetch('/api/progress?id='+encodeURIComponent(CID),{headers:{Authorization:'Bearer '+t}});if(!r.ok)return;const d=(await r.json()).data;if(!d)return;
+ (d.done||[]).forEach(x=>done.add(x));for(const k in (d.secs||{}))secs[k]=Math.max(secs[k]||0,d.secs[k]);if((d.score||0)>score){score=d.score;passed=score>=PASS}if(!AUD&&d.aud&&ED.aud==='choose'){AUD=d.aud;setupAudience()}
+ try{localStorage.setItem(LS,JSON.stringify([...done]));localStorage.setItem(LS+'T',JSON.stringify(secs));localStorage.setItem(LS+'Score',score)}catch(e){}
+ renderKC();rail();timeChip();if(cur===10)examGate();if(cur===11)rec()}catch(e){}}
 {const h=$('hero');let s=`<rect x="0" y="350" width="600" height="60" fill="#221c28"/>`;
 s+=`<rect x="70" y="250" width="330" height="22" rx="6" fill="#3a3242"/><rect x="90" y="272" width="16" height="78" fill="#3a3242"/><rect x="364" y="272" width="16" height="78" fill="#3a3242"/>`;
 s+=`<rect x="205" y="40" width="18" height="110" fill="#6b6472"/><rect x="160" y="140" width="110" height="56" rx="12" fill="#d9d1de"/><rect x="190" y="196" width="50" height="16" fill="#8d8a93"/>`;
@@ -1216,7 +1231,7 @@ s+=`<polygon points="195,212 235,212 285,250 145,250" fill="#ffd400" opacity=".2
 s+=`<rect x="140" y="238" width="160" height="14" rx="7" fill="#c9a46a"/>`;
 s+=`<rect x="470" y="150" width="16" height="200" fill="#8a1f7a"/><circle cx="530" cy="210" r="16" fill="#f4f0f6"/><rect x="514" y="228" width="32" height="80" rx="10" fill="#f4f0f6"/>`;
 s+=`<text x="530" y="335" font-size="16" text-anchor="middle" fill="#d9d1de" font-family="Archivo,Arial">behind the barrier</text>`;h.innerHTML=s}
-setupAudience();setupState();renderKC();rail();tube();room();col();buildExam();go(0);
+setupAudience();setupState();renderKC();rail();tube();room();col();buildExam();go(0);loadRemote();
 }
 </script>
 </body>
