@@ -68,7 +68,7 @@ async function init(){
   try{cfg=await (await fetch("/api/config")).json();sb=supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey)}
   catch(e){side.innerHTML=msg("The course store is not available right now. Please try again shortly.",true);return}
   session=(await sb.auth.getSession()).data.session;
-  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY")return newPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
+  sb.auth.onAuthStateChange((ev,s)=>{const was=session&&session.user&&session.user.id,now=s&&s.user&&s.user.id;session=s;if(ev==="SIGNED_IN"&&was===now)return;if(ev==="PASSWORD_RECOVERY")return newPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
   route();
 }
 async function courseCall(){const r=await fetch("/api/course?id="+COURSE,{headers:{Authorization:"Bearer "+session.access_token}});return {status:r.status,body:await r.json().catch(()=>({}))}}

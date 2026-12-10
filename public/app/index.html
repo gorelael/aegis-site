@@ -164,7 +164,7 @@ async function init(){
   try{const c=await (await fetch("/api/config")).json();sb=supabase.createClient(c.supabaseUrl,c.supabaseAnonKey)}
   catch(e){clear();root.append(msg("The study app isn't connected yet. Please try again later.",true));return}
   const {data}=await sb.auth.getSession();session=data.session;
-  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY")return showNewPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
+  sb.auth.onAuthStateChange((ev,s)=>{const was=session&&session.user&&session.user.id,now=s&&s.user&&s.user.id;session=s;if(ev==="SIGNED_IN"&&was===now)return;if(ev==="PASSWORD_RECOVERY")return showNewPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
   route();
 }
 async function route(){
