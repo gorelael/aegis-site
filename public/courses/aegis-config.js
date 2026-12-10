@@ -5,7 +5,7 @@
 window.AEGIS_CONFIG = {
   accessKey: "PASTE-YOUR-KEY-HERE",
   endpoint: "https://api.web3forms.com/submit",
-  trainer: "Lael W. Gore, MS (Health Physics), Aegis Health Physics, Knoxville, Tennessee",
+  trainer: "Aegis Health Physics, Knoxville, Tennessee",
   phone: "(865) 314-3893",
   email: "info@aegishealthphysics.com"
 };
