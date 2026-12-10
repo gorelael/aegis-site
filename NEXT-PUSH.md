@@ -12,3 +12,15 @@ Nothing waiting.
 - Count on Dec 9: X-ray 64 of 83 questions (77%), DOT 31 of 54 (57%) have the correct answer as the longest (or tied).
 - Fix: trim correct answers and lengthen wrong ones so length gives nothing away; target under ~35% longest.
 - Also check CHP Part I practice bank and the free sample for the same pattern.
+
+## Queued (Lael, Dec 10): pricing and group discounts. Build, but DO NOT push until Lael says.
+- Price X-ray editions just under the closest competitor:
+  - GA med/dent/vet $159 (competitor $169)
+  - SC vet $95 (competitor $99)
+  - AL $129 (no direct competitor)
+  - KY dent $159 (comparable courses $169)
+  - TN and MS: set when approved.
+- Group tiers, shown on every course page and applied at checkout (seat quantity in Stripe):
+  - 10% off for 3–5 seats
+  - 15% off for 6–10 seats
+  - 20% off for 11+ seats, plus a "contact us for an invoice" option
