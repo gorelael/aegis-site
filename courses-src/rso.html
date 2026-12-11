@@ -416,6 +416,16 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
         <li>Keep dosage records for 3 years (35.2063).</li>
       </ul>
 
+      <h3>Generator eluate testing (35.204)</h3>
+      <p>Most nuclear medicine departments elute a Mo-99/Tc-99m generator every day, and some PET centers run Sr-82/Rb-82 generators. Part 35 limits how much of the long-lived parent can reach a patient:</p>
+      <ul>
+        <li>A licensee may not administer a radiopharmaceutical containing more than 0.15 kBq of Mo-99 per MBq of Tc-99m (0.15 µCi per mCi), or more than 0.02 kBq of Sr-82 or 0.2 kBq of Sr-85 per MBq of Rb-82 chloride (0.02 and 0.2 µCi per mCi) (35.204(a)).</li>
+        <li>Measure Mo-99 in <b>each</b> eluate of a Mo-99/Tc-99m generator (35.204(b)). Measure Sr-82 and Sr-85 before the first patient use each day of a Sr-82/Rb-82 generator (35.204(c)). Record every measurement and keep it 3 years (35.2204).</li>
+        <li>If a measurement exceeds the limit at the time of elution, report it by telephone to the NRC Operations Center and the generator's distributor within 7 calendar days after discovery, and send a written report to the NRC Regional Office within 30 days, including a patient dose assessment if any of the eluate was given to patients (35.204(e), 35.3204).</li>
+      </ul>
+      <div class="key"><b>Worked example: the ratio grows with time</b>
+        <p style="margin:0">An eluate measures 0.09 µCi Mo-99 per mCi Tc-99m at elution, well under the limit. Tc-99m decays with a 6.0-hour half-life, Mo-99 with 66 hours. Six hours later the Tc-99m has fallen to about 50 percent and the Mo-99 to about 94 percent, so the ratio is 0.09 × 0.94 ÷ 0.50 ≈ 0.17 µCi/mCi, over the limit. Because 35.204(a) limits what may be administered, check the ratio at the time of administration for doses drawn late in the day.</p>
+      </div>
       <h3>Ambient surveys (35.70)</h3>
       <p>At the end of each day of use, survey with a radiation detection survey instrument all areas where unsealed byproduct material requiring a written directive was prepared for use or administered. This daily survey isn't required in a patient's room where the patient is confined while they can't be released. Keep records for 3 years (35.2070).</p>
 
@@ -437,7 +447,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
         <div class="bench"><div id="decOut"></div></div>
       </div>
       <div class="job"><b>On the job: The survey meter that reads low</b><p>At the annual calibration, a meter reads 0.75 times the true value on the 0–5 mR/h scale. It is used for package surveys and daily therapy-area surveys.</p><p><b>What to do.</b> The meter is off by 25 percent, outside the 20 percent allowed by 35.61. It can't be used on that scale until repaired and recalibrated. Look back: package and area surveys done with it may have under-read. Decide whether any results near action levels need repeating, document the review, and use a calibrated backup meter in the meantime.</p></div>
-      <p class="cite">References: 10 CFR 35.60, 35.61, 35.63, 35.70, 35.2060, 35.2061, 35.2063, 35.2070; 10 CFR 20.1501; NUREG-1556, Vol. 9, Rev. 3 (model survey procedures).</p>
+      <p class="cite">References: 10 CFR 35.60, 35.61, 35.63, 35.70, 35.204, 35.2060, 35.2061, 35.2063, 35.2070, 35.2204, 35.3204; 10 CFR 20.1501; NUREG-1556, Vol. 9, Rev. 3 (model survey procedures).</p>
     </div>
     <div class="kc" data-m="6"></div>
   </section>
@@ -481,7 +491,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
         <li>Only order radionuclides, forms and quantities the license authorizes, and keep possession within license limits.</li>
         <li>Arrange for packages to be picked up or received when they arrive, or, if the carrier is to hold them, notify the licensee when they arrive (20.1906(a)).</li>
         <li>Monitor the external surfaces of labeled packages for radioactive contamination, and labeled packages with more than a Type A quantity for radiation levels, as soon as practical and no later than 3 hours after receipt during normal working hours, or 3 hours from the start of the next working day (20.1906(b), (c)).</li>
-        <li>If removable contamination exceeds the 49 CFR 173.443 limits or radiation levels exceed 173.441 limits, immediately notify the final delivering carrier and the NRC Operations Center by telephone (20.1906(d)).</li>
+        <li>If removable contamination exceeds the limits of 10 CFR 71.87(i) (which refers to 49 CFR 173.443) or external radiation levels exceed the limits of 10 CFR 71.47, immediately notify the final delivering carrier and the NRC Operations Center by telephone (20.1906(d)).</li>
         <li>Establish, maintain and follow written procedures for safely opening packages (20.1906(e)).</li>
       </ul>
 
@@ -643,6 +653,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
         <tr><td>Doses above the occupational or public limits, or levels above other Part 20 limits</td><td>Written within 30 days</td><td>20.2203</td></tr>
         <tr><td>Events that prevent immediate protective actions</td><td>Within 4 hours</td><td>30.50(a)</td></tr>
         <tr><td>Unplanned contamination requiring restricted access for more than 24 hours (and above quantity thresholds); failure of equipment needed to prevent exposures; medical treatment of a person with spreadable contamination; fire or explosion damaging licensed material</td><td>Within 24 hours</td><td>30.50(b)</td></tr>
+        <tr><td>Generator eluate above the 35.204(a) limits at the time of elution</td><td>Phone NRC and the distributor within 7 calendar days; written within 30 days</td><td>35.3204</td></tr>
         <tr><td>Leaking sealed source (≥ 185 Bq removable)</td><td>Written within 5 days</td><td>35.3067</td></tr>
       </table>
       <p>Telephone reports go to the <b>NRC Operations Center</b>. Written reports under 30.50 are due within 30 days of the initial report. Keep a current reporting summary posted with the emergency procedures, and check the exact wording of each rule before you decide an event is not reportable.</p>
@@ -757,6 +768,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
           <li>Events: spills, medical events and reports reviewed; corrective actions verified.</li>
         </ul>
       </div>
+      <p style="font-size:15px;color:#5C6B7A">Want the full version? The Aegis <a href="/courses/rso-pkg/" target="_blank" rel="noopener">RSO Program Package</a> includes a 48-question annual review checklist with a corrective action log, along with editable templates for the committee charter, RSO delegation, ALARA program, core SOPs and logs covered in this course.</p>
 
       <h3>NRC inspections</h3>
       <ul>
@@ -860,7 +872,8 @@ const KC={
 6:[['Survey meters must be calibrated before first use, after repairs and:','Annually',['Every 5 years','Monthly','Only when they fail a check']],
  ['A survey meter may not be used if its readings differ from calculated values by more than:','20 percent',['5 percent','50 percent','10 percent on any scale']],
  ['Unless the AU directs otherwise, a dosage may not be used if it differs from the prescribed dosage by more than:','20 percent',['5 percent','10 percent of the prescribed dosage','50 percent']],
- ['Under 35.70, end-of-day surveys are required where:','Unsealed material requiring a written directive was prepared or given',['Any radioactive material was ordered','Only diagnostic doses were used','Any room where a patient is confined because they can\'t yet be released under 35.75']]],
+ ['Under 35.70, end-of-day surveys are required where:','Unsealed material requiring a written directive was prepared or given',['Any radioactive material was ordered','Only diagnostic doses were used','Any room where a patient is confined because they can\'t yet be released under 35.75']],
+ ['How often must Mo-99 be measured in Mo-99/Tc-99m generator eluate?','In each eluate',['Once a week','Only in the first eluate of a new generator','Each day before the first patient, like Sr-82']]],
 7:[['Sealed sources needing leak tests are tested at intervals of no more than:','6 months',['1 year','3 months, or monthly when in use','5 years']],
  ['A leak test must be able to detect:','185 Bq (0.005 µCi)',['37 kBq (1 µCi)','1 Bq (27 pCi)','3.7 MBq (100 µCi) of removable activity']],
  ['Which source is exempt from leak testing?','A beta or gamma source of 3.7 MBq (100 µCi) or less',['A 7.4 GBq (200 mCi) Cs-137 source','Any source older than 10 years','A Co-57 flood source of 370 MBq (10 mCi) in daily use']],
@@ -903,7 +916,7 @@ const KCW={0:['35.24(b).','35.24(g): identify problems, initiate corrective acti
 3:['35.27.','35.27(a).','35.24(a).','The AU stays responsible for the authorized use.'],
 4:['20.1101(c).','20.1101(d).','Level II usually triggers a documented investigation.','20.2102.'],
 5:['20.1201.','20.1201.','20.1502(a).','20.2106.'],
-6:['35.61.','35.61.','35.63.','35.70; patients who can\'t be released are excluded.'],
+6:['35.61.','35.61.','35.63.','35.70; patients who can\'t be released are excluded.','35.204(b); the limit is 0.15 µCi Mo-99 per mCi Tc-99m.'],
 7:['35.67, unless the SSDR specifies another interval.','35.67.','35.67(f).','35.3067.'],
 8:['20.1906(c); or 3 hours from the start of the next working day.','20.1802.','30.41.','20.1906(d).'],
 9:['35.40.','35.40.','35.3045.','35.3045, unless the referring physician decides telling the patient would be harmful.'],
@@ -941,7 +954,7 @@ const Q=[['The RSO\'s authority, duties and responsibilities must be:','Establis
 ['The dose limit to the embryo or fetus of a declared pregnant worker is:','5 mSv (0.5 rem) for the pregnancy',['1 mSv (0.1 rem) a month','50 mSv (5 rem) a year','0.5 mSv (50 mrem) a week for the whole pregnancy']],
 ['The public dose limit from external sources in an unrestricted area includes no more than:','0.02 mSv (2 mrem) in any one hour',['1 mSv (100 mrem) in any hour','0.5 mSv (50 mrem) in any day','5 mSv (500 mrem) in any month, averaged over the year']],
 ['Each monitored worker must be advised of their dose:','Annually',['Only on request','Every 5 years','Only when they leave']],
-['Survey meter calibration records are kept for:','3 years',['1 year','Until the license is terminated','5 years']],
+['The most Mo-99 that may be present in a Tc-99m radiopharmaceutical given to a patient is:','0.15 µCi per mCi of Tc-99m',['1.5 µCi per mCi of Tc-99m','0.015 µCi per mCi of Tc-99m','15 µCi per mCi, measured weekly']],
 ['A 10 mCi F-18 unit dose measured at 07:00 is given at 08:50. The activity is about:','5 mCi',['10 mCi','2.5 mCi','7.5 mCi']],
 ['Which is exempt from 35.67 leak testing?','A source with a half-life of 30 days or less',['A 100 mCi Cs-137 source in use','A 370 MBq (10 mCi) Co-57 flood source used every day','Any source made before 2000']],
 ['Physical inventory of sealed sources is required:','Every 6 months',['Every year','Every month','Only at license renewal']],
