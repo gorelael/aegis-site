@@ -4,7 +4,8 @@ import { COURSES } from "./_courses.mjs";
 import DOT_RAM from "./_course-dot-ram.mjs";
 import XRAY from "./_course-xray.mjs";
 import RPT from "./_course-rpt.mjs";
-const PAGES = { "dot-ram": DOT_RAM, "xray": XRAY, "rpt": RPT };
+import ANC from "./_course-anc.mjs";
+const PAGES = { "dot-ram": DOT_RAM, "xray": XRAY, "rpt": RPT, "anc": ANC };
 
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id");
