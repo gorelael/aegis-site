@@ -50,6 +50,7 @@ export default async (req) => {
     { name: "DOT Hazmat Shipper Training: Radioactive Materials", url: "/courses/dot-ram/?preview=1", note: "Paid course, $75 (you have free access)" },
     { name: "Radiopharmaceutical Therapy Safety (clinical and outpatient staff)", url: "/courses/rpt/?preview=1", note: "Paid course, $150 (you have free access)" },
     { name: "Radiation Safety for Hospital Ancillary Staff", url: "/courses/anc/?preview=1", note: "Paid course, $150 (you have free access)" },
+    { name: "The Medical RSO: Running a Radiation Safety Program", url: "/courses/rso/?preview=1", note: "Paid course, $150 (you have free access)" },
     { name: "X-ray: Georgia Medical", url: "/courses/xr-ga-med/?preview=1", note: "X-ray operator course" },
     { name: "X-ray: Georgia Dental", url: "/courses/xr-ga-dent/?preview=1", note: "X-ray operator course" },
     { name: "X-ray: Georgia Veterinary", url: "/courses/xr-ga-vet/?preview=1", note: "X-ray operator course" },
