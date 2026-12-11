@@ -16,6 +16,7 @@ export default async (req) => {
     if (!c) return json({ error: "Unknown course." }, 400);
     if (c.sellable === false) return json({ error: (c.status || "This course is not available yet") + ". We will email you when it opens." }, 409);
     const seats = Math.floor(Number(body.seats) || 1);
+    if (c.kind === "download" && seats !== 1) return json({ error: "The package is licensed per facility. Buy one copy for each facility." }, 400);
     if (seats < 1 || seats > MAX_SEATS) return json({ error: `Choose 1 to ${MAX_SEATS} seats. For 11 or more, email info@aegishealthphysics.com for an invoice.` }, 400);
     if (seats === 1) {
       const { data: owned } = await db.from("course_purchases").select("id").eq("user_id", user.id).eq("course_id", body.course).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
