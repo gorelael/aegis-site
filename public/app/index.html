@@ -20,6 +20,7 @@ button.btn{border:0;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
 .msg{font-size:15px;padding:10px 12px;border-radius:8px;background:#F3F6F9}
 .msg.err{background:#FCEBEA;color:#8a1c15}
+.top.demo{background:#FFF7DB;border:1px solid #E5AC00;border-radius:8px;padding:10px 14px;color:#263746}.top.demo a{font-weight:700;color:#0B2A4A}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-size:14px;color:#5C6B7A}
 .exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .exam{border:1px solid #D5DEE7;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;background:#fff}
@@ -50,7 +51,7 @@ table.dom{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}table
 .test{background:#FFF8E1;border:1px solid #E5AC00;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:16px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .fsel{display:flex;flex-direction:column;gap:4px}.fsel label{font-size:13px;font-weight:600;color:#5C6B7A}
-.fsel select,.trow input{min-height:42px;border:1px solid #C9D5E2;border-radius:8px;font:inherit;padding:0 8px;background:#fff}
+.fsel select,.fsel input,.trow input{min-height:42px;border:1px solid #C9D5E2;border-radius:8px;font:inherit;padding:0 8px;background:#fff}
 .trow input{width:90px}
 .count{font-weight:700;margin:16px 0 8px}.acts{display:flex;gap:10px;flex-wrap:wrap}
 .acts button,.trow button{min-height:46px;padding:0 18px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
@@ -178,12 +179,15 @@ const SUBS={"1.1":"Types of Measurements","1.2":"Selection of Instruments","1.3"
 const subName=c=>c+" "+(SUBS[c]||"");
 const root=document.getElementById("app");
 let sb=null,session=null,state={};
+// The free sample page sets window.AEGIS_DEMO with 10 questions and a browser-only data store; the app is otherwise identical.
+const DEMO=window.AEGIS_DEMO||null,MIN_READY=DEMO?5:25,FKEY=DEMO?"chpSampleF":"chpF",examLabel=e=>DEMO?"Sample":"Exam "+e;
 const h=(tag,cls,txt)=>el(tag,cls,txt);
 function clear(){root.innerHTML="";window.scrollTo({top:0})}
 function msg(text,err){const m=h("p","msg"+(err?" err":""),text);return m}
 async function api(path,method="POST",body){const r=await fetch(path,{method,headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed");return j}
 
 async function init(){
+  if(DEMO){sb=DEMO.client;session={user:{id:"demo",email:""},access_token:""};return showDashboard()}
   try{const c=await (await fetch("/api/config")).json();sb=supabase.createClient(c.supabaseUrl,c.supabaseAnonKey)}
   catch(e){clear();root.append(msg("The study app isn't connected yet. Please try again later.",true));return}
   const {data}=await sb.auth.getSession();session=data.session;
@@ -223,7 +227,8 @@ function showAuth(mode){
 function showNewPassword(){clear();const pnl=h("div","panel");root.append(pnl);pnl.append(h("h1",null,"Choose a new password"));
   const f=h("form","auth");f.innerHTML='<label for="pw">New password</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required>';const b=h("button","btn","Save password");b.type="submit";f.append(b);pnl.append(f);const out=h("div");pnl.append(out);
   f.onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:f.querySelector("#pw").value});if(error)return out.append(msg(error.message,true));route()}}
-function topBar(){const t=h("div","top");const who=h("span",null,"Signed in as "+session.user.email);t.append(who);const r=h("span");
+function topBar(){if(DEMO){const t=h("div","top demo");t.append(h("span",null,"Free sample: 10 of the 1,200 questions. Your answers stay in this browser."));const a=h("a",null,"Get the full bank, $299");a.href="/chp/";t.append(a);return t}
+  const t=h("div","top");const who=h("span",null,"Signed in as "+session.user.email);t.append(who);const r=h("span");
   sb.from("subscriptions").select("status,current_period_end").maybeSingle().then(({data})=>{if(data?.status==="active"&&data.current_period_end)who.textContent+=" · Access through "+new Date(data.current_period_end).toLocaleDateString()});
   const out=h("button","link","Sign out");out.onclick=()=>sb.auth.signOut();r.append(out);t.append(r);return t}
 function showSubscribe(){clear();root.append(topBar());const pnl=h("div","panel");root.append(pnl);
@@ -237,7 +242,7 @@ const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMont
 async function loadNotes(){if(state.notes)return;state.notes=new Map();try{const {data,error}=await sb.from("topic_notes").select("topic,body,refs");if(!error)(data||[]).forEach(n=>state.notes.set(n.topic,n))}catch(e){}}
 function noteBlock(code){const n=state.notes&&state.notes.get(code);if(!n)return null;const d=h("details","note");const s=h("summary",null,"Concept note: "+subName(code));d.append(s);
   String(n.body).split(/\n\s*\n/).forEach(p=>d.append(h("p",null,p.trim())));if((n.refs||[]).length){const r=h("p","refs","References: "+n.refs.join("; "));d.append(r)}return d}
-function reportBlock(q){const w=h("div","report");const b=h("button","link","Report a problem with this question");w.append(b);
+function reportBlock(q){if(DEMO)return document.createComment("");const w=h("div","report");const b=h("button","link","Report a problem with this question");w.append(b);
   b.onclick=()=>{b.remove();const l=h("label",null,"What looks wrong? For example, the keyed answer, a calculation, a reference or the wording.");l.htmlFor="rp";const t=h("textarea");t.id="rp";t.rows=3;t.maxLength=2000;
     const go=h("button","b2","Send report");const out=h("span","fine");go.onclick=async()=>{const m=t.value.trim();if(m.length<3){out.textContent=" Please describe the problem.";return}go.disabled=true;
       const {error}=await sb.from("question_reports").insert({question_id:q.id,message:m});if(error){go.disabled=false;out.textContent=" Couldn't send it. Email info@aegishealthphysics.com instead."}else{w.innerHTML="";w.append(h("p","fine","Thanks. Your report was sent for review."))}};
@@ -253,7 +258,7 @@ function analytics(){const M=state.meta,wrap=h("div","an");
   // readiness
   const rd=h("div","an-card an-ready");top.append(rd);rd.append(h("h3",null,"Your readiness"));
   const byDom={};ans.forEach(q=>{const k=q.code.split(".")[0];const o=byDom[k]||(byDom[k]={n:0,c:0});o.n++;if(stat(q.id)==="ok")o.c++});
-  if(n<25){rd.append(h("p","big",n+" / 25"),h("p","fine",`Answer ${25-n} more question${25-n===1?"":"s"} to see your readiness and domain scores.`))}
+  if(n<MIN_READY){rd.append(h("p","big",n+" / "+MIN_READY),h("p","fine",`Answer ${MIN_READY-n} more question${MIN_READY-n===1?"":"s"} to see your readiness and domain scores.`))}
   else{let sw=0,sa=0;Object.keys(WEIGHT).forEach(k=>{if(byDom[k]){sw+=WEIGHT[k];sa+=WEIGHT[k]*byDom[k].c/byDom[k].n}});const r=sw?Math.round(sa/sw*100):0;
     const C=2*Math.PI*52;rd.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 128 128" width="140" height="140" role="img" aria-label="Readiness ${r} percent"><circle cx="64" cy="64" r="52" fill="none" stroke="#E9EEF3" stroke-width="12"/><circle cx="64" cy="64" r="52" fill="none" stroke="${r>=75?"#1d7a46":r>=60?"#E5AC00":"#b3261e"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*r/100} ${C}" transform="rotate(-90 64 64)"/><text x="64" y="70" text-anchor="middle" font-size="28" font-weight="700" fill="#0B2A4A">${r}%</text></svg>`);
     rd.append(h("p","fine",`Accuracy weighted by the ABHP Part I domain shares, across the ${n} questions you've answered (your latest answer to each). An estimate of how prepared you are, not a prediction of passing.`))}
@@ -268,7 +273,7 @@ function analytics(){const M=state.meta,wrap=h("div","an");
     const dm=h("div","an-card");wrap.append(dm);dm.append(h("h3",null,"Domain performance"));
     Object.keys(WEIGHT).forEach(k=>{const o=byDom[k];const pct=o?Math.round(100*o.c/o.n):null;const row=h("button","an-bar");row.type="button";
       row.innerHTML=`<span class="an-lab">${gesc(DOMAINS[k])} (${WEIGHT[k]}%)</span><span class="an-val">${pct==null?"—":pct+"%"}</span><span class="an-track"><i style="width:${pct||0}%;background:${pct==null?"#E9EEF3":pct>=75?"#1d7a46":pct>=60?"#E5AC00":"#b3261e"}"></i></span><span class="fine">${o?`${o.c} of ${o.n} correct`:"Not started"}</span>`;
-      row.onclick=()=>{Object.assign(state.F,{exam:"",dom:k,sub:"",q:"",diff:"",status:""});try{localStorage.setItem("chpF",JSON.stringify(state.F))}catch(e){}showDashboard()};dm.append(row)});
+      row.onclick=()=>{Object.assign(state.F,{exam:"",dom:k,sub:"",q:"",diff:"",status:""});try{localStorage.setItem(FKEY,JSON.stringify(state.F))}catch(e){}showDashboard().then(()=>window.scrollTo(0,0))};dm.append(row)});
     dm.append(h("p","fine","Tap a domain to filter the bank to it."));
     // weak topics
     const tp={};ans.forEach(q=>{const o=tp[q.code]||(tp[q.code]={n:0,c:0,dom:q.code.split(".")[0]});o.n++;if(stat(q.id)==="ok")o.c++});
@@ -276,7 +281,7 @@ function analytics(){const M=state.meta,wrap=h("div","an");
     const wk=h("div","an-card");wrap.append(wk);wk.append(h("h3",null,"Weak areas, by ABHP sub-area"));
     if(!weak.length)wk.append(h("p","fine","No weak sub-areas yet: every ABHP sub-area with at least 5 answers is at 80% or better."));
     weak.forEach(([t,o])=>{const r=h("div","an-weak");r.append(h("span",null,`${subName(t)} · ${Math.round(100*o.c/o.n)}% (${o.c} of ${o.n})`));
-      const s=h("button","b2","Study this sub-area");s.onclick=()=>{Object.assign(state.F,{exam:"",dom:o.dom,sub:t,q:"",diff:"",status:""});try{localStorage.setItem("chpF",JSON.stringify(state.F))}catch(e){}startCards(filtered(),0)};r.append(s);
+      const s=h("button","b2","Study this sub-area");s.onclick=()=>{Object.assign(state.F,{exam:"",dom:o.dom,sub:t,q:"",diff:"",status:""});try{localStorage.setItem(FKEY,JSON.stringify(state.F))}catch(e){}startCards(filtered(),0).then?.(()=>window.scrollTo(0,0));window.scrollTo(0,0)};r.append(s);
       if(state.notes&&state.notes.has(t)){const nb=noteBlock(t);r.append(nb)}wk.append(r)});
     // trend
     const per={};state.attempts.forEach(a=>{const k=dayKey(a.created_at);const o=per[k]||(per[k]={n:0,c:0});o.n++;if(a.correct)o.c++});
@@ -299,7 +304,7 @@ async function loadBank(force){
   state.meta=meta;state.byId=new Map(meta.map(q=>[q.id,q]));state.attempts=att;state.flagsOk=!fl.error;
   state.flags=new Set((fl.data||[]).map(x=>x.question_id));state.full=state.full||new Map();
   state.last=new Map();att.forEach(a=>state.last.set(a.question_id,a));
-  try{state.F=Object.assign({exam:"",dom:"",sub:"",q:"",diff:"",status:"",sort:"exam"},JSON.parse(localStorage.getItem("chpF")||"{}"))}catch(e){state.F={exam:"",dom:"",sub:"",q:"",diff:"",status:"",sort:"exam"}}
+  try{state.F=Object.assign({exam:"",dom:"",sub:"",q:"",diff:"",status:"",sort:"exam"},JSON.parse(localStorage.getItem(FKEY)||"{}"))}catch(e){state.F={exam:"",dom:"",sub:"",q:"",diff:"",status:"",sort:"exam"}}
   state.seed=state.seed||Math.floor(Math.random()*2147483646)+1}
 const stat=id=>{const a=state.last.get(id);return a?(a.correct?"ok":"no"):"new"};
 function shuffle(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
@@ -316,29 +321,29 @@ async function showDashboard(){
   clear();root.append(topBar());root.append(msg("Loading the question bank…"));
   try{await loadBank();await loadNotes()}catch(e){clear();root.append(topBar(),msg("Couldn't load the question bank. Please refresh.",true));return}
   clear();root.append(topBar());const F=state.F,M=state.meta;
-  root.append(h("h1",null,"CHP Part I question bank"));
+  root.append(h("h1",null,DEMO?"Free sample: CHP Part I question bank":"CHP Part I question bank"));
   const seen=M.filter(q=>state.last.has(q.id)),okN=seen.filter(q=>stat(q.id)==="ok").length;
-  root.append(h("p","fine",`${seen.length} of ${M.length} answered · ${seen.length?Math.round(100*okN/seen.length):0}% correct · ${state.flags.size} flagged`));root.append(analytics());root.append(h("h2",null,"Study the bank"));
+  root.append(h("p","fine",`${seen.length} of ${M.length} answered · ${seen.length?Math.round(100*okN/seen.length):0}% correct · ${state.flags.size} flagged`));
   const box=h("div","panel bank");root.append(box);
   const exams=[...new Set(M.map(q=>q.exam))].sort((a,b)=>a-b),doms=[...new Set(M.map(q=>q.code.split(".")[0]))].sort();
   const subs=[...new Set(M.filter(q=>!F.dom||q.code.split(".")[0]===F.dom).map(q=>q.code))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),diffs=[...new Set(M.map(q=>q.diff))].sort();
   if(F.sub&&!subs.includes(F.sub))F.sub="";
   const grid=h("div","fgrid");box.append(grid);
-  const sels=[selBox("fExam","Original exam",[["","All exams"],...exams.map(e=>[String(e),"Exam "+e])],F.exam),
+  const sels=[selBox("fExam","Original exam",[["","All exams"],...exams.map(e=>[String(e),examLabel(e)])],F.exam),
     selBox("fDom","Domain",[["","All domains"],...doms.map(d=>[d,DOMAINS[d]||"Domain "+d])],F.dom),
     selBox("fSub","Sub-area",[["","All sub-areas"],...subs.map(c=>[c,subName(c)])],F.sub),
     selBox("fDiff","Difficulty",[["","All"],...diffs.map(d=>[d,d])],F.diff),
     selBox("fStatus","Status",[["","All"],["new","Not seen"],["no","Missed"],["ok","Correct"],...(state.flagsOk?[["flag","Flagged"]]:[])],F.status),
     selBox("fSort","Sort",[["exam","Exam order"],["topic","Topic"],["diff","Difficulty"],["missed","Missed first"],["random","Random"]],F.sort)];
   const keys=["exam","dom","sub","diff","status","sort"];
-  sels.forEach(([w,s],i)=>{grid.append(w);s.onchange=()=>{F[keys[i]]=s.value;if(keys[i]==="dom")F.sub="";if(s.value==="random")state.seed=Math.floor(Math.random()*2147483646)+1;try{localStorage.setItem("chpF",JSON.stringify(F))}catch(e){}showDashboard()}});
+  sels.forEach(([w,s],i)=>{grid.append(w);s.onchange=()=>{F[keys[i]]=s.value;if(keys[i]==="dom")F.sub="";if(s.value==="random")state.seed=Math.floor(Math.random()*2147483646)+1;try{localStorage.setItem(FKEY,JSON.stringify(F))}catch(e){}showDashboard()}});
   const sw=h("div","fsel");const sl=h("label",null,"Search topics");sl.htmlFor="fQ";const si=h("input");si.id="fQ";si.type="search";si.value=F.q||"";si.placeholder="e.g. bioassay, GM, shielding";sw.append(sl,si);grid.append(sw);
-  si.oninput=()=>{clearTimeout(si.t);si.t=setTimeout(()=>{F.q=si.value.trim();try{localStorage.setItem("chpF",JSON.stringify(F))}catch(e){}showDashboard();const n=document.getElementById("fQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},450)};
+  si.oninput=()=>{clearTimeout(si.t);si.t=setTimeout(()=>{F.q=si.value.trim();try{localStorage.setItem(FKEY,JSON.stringify(F))}catch(e){}showDashboard();const n=document.getElementById("fQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},450)};
   const list=filtered();state.list=list;
   const cnt=h("p","count",`${list.length} question${list.length===1?"":"s"} match.`);box.append(cnt);
   const act=h("div","acts");box.append(act);
   const fc=h("button","b1","Study as flashcards");fc.disabled=!list.length;fc.onclick=()=>startCards(list,0);
-  const reset=h("button","b2","Clear filters");reset.onclick=()=>{Object.assign(F,{exam:"",dom:"",sub:"",q:"",diff:"",status:"",sort:"exam"});try{localStorage.setItem("chpF",JSON.stringify(F))}catch(e){}showDashboard()};
+  const reset=h("button","b2","Clear filters");reset.onclick=()=>{Object.assign(F,{exam:"",dom:"",sub:"",q:"",diff:"",status:"",sort:"exam"});try{localStorage.setItem(FKEY,JSON.stringify(F))}catch(e){}showDashboard()};
   act.append(fc,reset);
   const tx=h("div","timed");box.append(tx);tx.append(h("h3",null,"Timed exam from these questions"));
   const n0=Math.min(150,list.length);
@@ -350,10 +355,11 @@ async function showDashboard(){
   tx.append(h("p","fine","Answers stay hidden until you submit. The real exam allows 3 hours for 150 questions, about 1.2 minutes each. If you ask for fewer questions than match, a random set is drawn."));
   if(!state.flagsOk)box.append(h("p","fine","Flagging isn't available yet."));
   if(list.length){box.append(h("p","fine","Tap a number to open that question. Green: correct. Red: missed. Gold bar: flagged."));
-    const g=h("div","grid150");list.forEach((q,i)=>{const s=stat(q.id),b=h("button",s==="ok"?"ok":s==="no"?"no":null,String(i+1));b.type="button";if(state.flags.has(q.id))b.classList.add("flag");b.title=`Exam ${q.exam} #${q.seq} · ${q.topic}`;b.onclick=()=>startCards(list,i);g.append(b)});box.append(g)}
+    const g=h("div","grid150");list.forEach((q,i)=>{const s=stat(q.id),b=h("button",s==="ok"?"ok":s==="no"?"no":null,String(i+1));b.type="button";if(state.flags.has(q.id))b.classList.add("flag");b.title=`${examLabel(q.exam)} #${q.seq} · ${q.topic}`;b.onclick=()=>startCards(list,i);g.append(b)});box.append(g)}
   const hist=state.attempts.filter(a=>a.mode==="exam");if(hist.length){const runs=new Map();hist.forEach(a=>{const r=runs.get(a.created_at)||{n:0,c:0};r.n++;if(a.correct)r.c++;runs.set(a.created_at,r)});
     const t=h("table","dom");t.innerHTML="<tr><th>Timed exam</th><th>Score</th><th>%</th></tr>";[...runs].slice(-8).reverse().forEach(([d,r])=>{const row=h("tr");row.append(h("td",null,new Date(d).toLocaleDateString()),h("td",null,`${r.c}/${r.n}`),h("td",null,Math.round(100*r.c/r.n)+"%"));t.append(row)});
-    root.append(h("h2",null,"Recent timed exams"),t)}}
+    root.append(h("h2",null,"Recent timed exams"),t)}
+  root.append(h("h2",null,"Your progress"),analytics())}
 async function fetchFull(ids){const need=ids.filter(id=>!state.full.has(id));for(let i=0;i<need.length;i+=60){const {data,error}=await sb.from("questions").select("*").in("id",need.slice(i,i+60));if(error)throw error;data.forEach(q=>state.full.set(q.id,q))}}
 async function toggleFlag(id){if(!state.flagsOk)return;const on=state.flags.has(id);
   if(on){state.flags.delete(id);const {error}=await sb.from("flags").delete().eq("question_id",id);if(error)state.flags.add(id)}
@@ -368,7 +374,7 @@ async function showQ(k){
   if(!state.full.has(mq.id)){clear();root.append(msg("Loading…"));try{await fetchFull(R.qs.slice(k,k+25).map(q=>q.id))}catch(e){clear();root.append(msg("Couldn't load this question. Please refresh.",true));return}}
   const q=state.full.get(mq.id);clear();
   const back=h("button","link","← Question bank");back.onclick=()=>{if(R.mode==="exam"&&!confirm("Leave this exam? Your answers won't be saved."))return;clearInterval(state.tick);state.run=null;showDashboard()};root.append(back);
-  const m=h("div","meta");m.append(h("span",null,`${R.mode==="exam"?"Timed exam":"Flashcards"} · Question ${k+1} of ${R.qs.length} · Exam ${q.exam} #${q.seq}`),h("span",null,`${q.code} · ${q.topic} · ${q.diff}`));root.append(m);
+  const m=h("div","meta");m.append(h("span",null,`${R.mode==="exam"?"Timed exam":"Flashcards"} · Question ${k+1} of ${R.qs.length} · ${examLabel(q.exam)} #${q.seq}`),h("span",null,`${q.code} · ${q.topic} · ${q.diff}`));root.append(m);
   if(R.mode==="exam"){const c=h("div","clock",clockTxt(R.end-Date.now()));c.id="clock";root.append(c)}
   root.append(h("p","qtext",q.q));const box=h("div","opts");root.append(box);
   const btns=q.o.map((t,i)=>{const b=h("button","opt");b.type="button";b.textContent=L[i]+") "+t;box.append(b);return b});
@@ -414,7 +420,7 @@ async function submitExam(timeUp){
   const d=h("button","b2","Back to question bank");d.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700;margin-left:8px";d.onclick=()=>{state.run=null;showDashboard()};root.append(rv,d)}
 function showReview(k){const R=state.run,q=state.full.get(R.qs[k].id);R.cur=k;clear();
   const back=h("button","link","← Question bank");back.onclick=()=>{state.run=null;showDashboard()};root.append(back);
-  root.append(h("div","meta",`Review · Question ${k+1} of ${R.qs.length} · Exam ${q.exam} #${q.seq} · ${q.topic}`),h("p","qtext",q.q));const box=h("div","opts");root.append(box);
+  root.append(h("div","meta",`Review · Question ${k+1} of ${R.qs.length} · ${examLabel(q.exam)} #${q.seq} · ${q.topic}`),h("p","qtext",q.q));const box=h("div","opts");root.append(box);
   q.o.forEach((t,i)=>{const b=h("button","opt");b.disabled=true;b.textContent=L[i]+") "+t;if(i===q.a)b.classList.add("right");if(i===R.ans[k]&&i!==q.a)b.classList.add("wrong");b.append(h("small",null,q.why[i]));box.append(b)});
   const s=h("div","sol");s.append(h("h3",null,R.ans[k]==null?`Not answered. The answer is ${L[q.a]}.`:R.ans[k]===q.a?"Correct.":`Your answer: ${L[R.ans[k]]}. The answer is ${L[q.a]}.`),h("div",null,q.ex));root.append(s);
   if(q.vizp){const v=h("div","viz");root.append(v);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
