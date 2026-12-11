@@ -25,12 +25,12 @@ export default async (req) => {
   try {
     if (req.method === "GET") {
       if (url.searchParams.get("notes")) {
-        const qs = await all(db, "questions", "code,topic");
+        const qs = await all(db, "questions", "code");
         const topics = new Map();
-        qs.forEach((q) => { const t = topics.get(q.topic) || { topic: q.topic, code: q.code, n: 0 }; t.n++; topics.set(q.topic, t); });
+        qs.forEach((q) => { const t = topics.get(q.code) || { topic: q.code, code: q.code, n: 0 }; t.n++; topics.set(q.code, t); });
         let notes = [];
         try { notes = await all(db, "topic_notes", "topic,body,refs,updated_at"); } catch (e) { if (!missing(e)) throw e; }
-        return json({ topics: [...topics.values()].sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }) || a.topic.localeCompare(b.topic)), notes });
+        return json({ topics: [...topics.values()].sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true })), notes });
       }
       const id = url.searchParams.get("id");
       if (id) {

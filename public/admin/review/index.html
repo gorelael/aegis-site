@@ -60,6 +60,7 @@ td.num,th.num{text-align:right}
 const root=document.getElementById("root"),who=document.getElementById("who");let sb,session,items=[],view=[],cur=-1;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const L="abcde";
+const SUBS={"1.1":"Types of Measurements","1.2":"Selection of Instruments","1.3":"Analytical Techniques for Sampling","1.4":"Measurement Methods","1.5":"Interpretation and Reporting of Results","1.6":"Quality Control and Data Quality Objectives","1.7":"Instrument Calibration, Maintenance, and Performance Testing","2.1":"Maintenance of Licenses, Permits and Regulations","2.2":"History and Development","2.3":"Use and Application","2.4":"Types of Regulations","2.5":"Interpretation and Knowledge","3.1":"Hazard Identification","3.2":"Evaluate and Assess Significance/Consequence","3.3":"Devise and Implement Controls","3.4":"Types of Engineered Controls","3.5":"Designs and Specifications","3.6":"Selection and Evaluations","3.7":"Use and Operations","3.8":"Document and Communicate","4.1":"Standard Operating Practices and Procedures","4.2":"Emergency Response","4.3":"Basis for Operations and Program","4.4":"Program Types","4.5":"Records","5.1":"Skills of the Trade","5.2":"Types"};
 const F={exam:"",q:"",a:"",r:"",s:"",rep:""};
 async function init(){
   try{const c=await (await fetch("/api/config")).json();sb=supabase.createClient(c.supabaseUrl,c.supabaseAnonKey)}
@@ -128,11 +129,11 @@ let NT=null;
 async function openNotes(){root.innerHTML='<div class="panel"><p class="msg">Loading topics…</p></div>';
   try{NT=await api("/api/vet?notes=1")}catch(e){root.innerHTML=`<div class="panel"><p class="msg err">${esc(e.message)}</p><button class="btn2" onclick="drawList()">Back</button></div>`;return}
   const nm=new Map(NT.notes.map(n=>[n.topic,n]));
-  root.innerHTML=`<div class="panel"><button class="btn2" id="back">← Back to questions</button><h1 style="margin-top:14px">Concept notes</h1><p class="sub">One short note per topic. Learners see it after answering a question on that topic and from their weak-area list. ${NT.notes.length} of ${NT.topics.length} topics have a note.</p>
-  <div class="tw"><table><tr><th>Code</th><th>Topic</th><th class="num">Questions</th><th>Note</th></tr>${NT.topics.map((t,i)=>`<tr style="cursor:pointer" data-t="${i}"><td>${esc(t.code)}</td><td>${esc(t.topic)}</td><td class="num">${t.n}</td><td>${nm.has(t.topic)?'<span class="pill y">Written</span>':'<span class="pill n">None</span>'}</td></tr>`).join("")}</table></div></div>`;
+  root.innerHTML=`<div class="panel"><button class="btn2" id="back">← Back to questions</button><h1 style="margin-top:14px">Concept notes</h1><p class="sub">One note per ABHP sub-area. Learners see it after answering any question in that sub-area, and in their weak-area list. ${NT.notes.length} of ${NT.topics.length} sub-areas have a note.</p>
+  <div class="tw"><table><tr><th>Code</th><th>Sub-area</th><th class="num">Questions</th><th>Note</th></tr>${NT.topics.map((t,i)=>`<tr style="cursor:pointer" data-t="${i}"><td>${esc(t.code)}</td><td>${esc(SUBS[t.code]||"")}</td><td class="num">${t.n}</td><td>${nm.has(t.topic)?'<span class="pill y">Written</span>':'<span class="pill n">None</span>'}</td></tr>`).join("")}</table></div></div>`;
   document.getElementById("back").onclick=drawList;
   document.querySelectorAll("[data-t]").forEach(r=>r.onclick=()=>editNote(NT.topics[+r.dataset.t],nm.get(NT.topics[+r.dataset.t].topic)))}
-function editNote(t,n){root.innerHTML=`<div class="panel"><button class="btn2" id="back">← All topics</button><h1 style="margin-top:14px">${esc(t.topic)}</h1><p class="sub">${esc(t.code)} · ${t.n} questions</p>
+function editNote(t,n){root.innerHTML=`<div class="panel"><button class="btn2" id="back">← All topics</button><h1 style="margin-top:14px">${esc(t.code)} ${esc(SUBS[t.code]||"")}</h1><p class="sub">${t.n} questions in the bank</p>
   <label for="nb">Note (plain text; blank lines start new paragraphs)</label><textarea id="nb" style="min-height:240px">${esc(n?n.body:"")}</textarea>
   <label for="nr" style="display:block;margin-top:12px">References, one per line</label><textarea id="nr">${esc(n?(n.refs||[]).join("\n"):"")}</textarea>
   <div class="row"><button class="btn" id="ns">Save note</button><span id="nsv"></span></div><p class="sub">Saving an empty note removes it.</p></div>`;
