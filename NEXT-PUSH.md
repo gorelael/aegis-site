@@ -29,4 +29,4 @@ Nothing waiting.
 - Lael must run supabase/schema.sql section 10 (course_seats) in the Supabase SQL editor before group orders go live.
 
 ## Held for one combined push (Lael, Dec 11): therapy, ancillary and RSO courses
-- Each new course lists at $150. Therapy, ancillary and RSO courses built and committed (local only); student and regulator review pending with Lael.
+Therapy, ancillary and RSO courses reviewed and pushed Dec 11, 2026. RSO $250; others $150.
