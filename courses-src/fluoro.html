@@ -334,13 +334,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
           <div id="burnTxt"></div>
         </div>
       </div>
-      <h3>Real cases</h3>
-      <p class="note">The two photographs below show late radiation injuries after coronary interventions, both on the upper back where the beam entered. They are clinical photographs of open skin wounds. They stay hidden until you choose to view them.</p>
-      <button class="btn" type="button" id="photoBtn" aria-expanded="false">Show photographs</button>
-      <div id="photos" hidden>
-        <figure class="cphoto"><img src="/courses/fluoro/img/burn-1.jpg" alt="Sharp-edged red-brown patch with a central ulcer below the right shoulder blade, seven months after a long coronary intervention" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A sharply demarcated, red-to-brown patch with a central ulcer below the right shoulder blade, seven months after a prolonged coronary intervention for a chronic total occlusion. From Lai C-C, Wei K-C, Chen W-Y, Mar G-Y, Wang W-H, Wu C-S, Tseng C-J, Yang K-C, Chen L-W, Liu C-P. Risk factors for radiation-induced skin ulceration in percutaneous coronary interventions of chronic total occluded lesions: a 2-year observational study. <i>Scientific Reports</i> 2017;7:8408, Figure 2. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.nature.com/articles/s41598-017-08945-4" target="_blank" rel="noopener">Source</a>.</figcaption></figure>
-        <figure class="cphoto"><img src="/courses/fluoro/img/burn-2.jpg" alt="Ulcerated, discolored plaque with fine visible vessels over the left shoulder blade, months after a stent procedure" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>An ulcerated, atrophic plaque with lightened and darkened skin and fine visible vessels over the left shoulder blade, about 8 × 5 cm, after a fluoroscopically guided stent placement. From Herz-Ruelas ME, Gómez-Flores M, Moxica-del Angel J, Miranda-Maldonado I, Gutiérrez-Villarreal IM, Guerrero-González GA, Villarreal-Rodríguez AO. Ulcerated radiodermatitis induced after fluoroscopically guided stent implantation angioplasty. <i>Case Reports in Dermatological Medicine</i> 2014;2014:768624, Figure 1. Licensed under the <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons Attribution License</a>. <a href="https://doi.org/10.1155/2014/768624" target="_blank" rel="noopener">Source</a>.</figcaption></figure>
-      </div>
+      <p class="note">To see photographs of real fluoroscopy injuries, two free, open-access case reports show late injuries on the upper back after coronary interventions: <a href="https://www.nature.com/articles/s41598-017-08945-4" target="_blank" rel="noopener">Lai and colleagues, Scientific Reports 2017</a>, and <a href="https://doi.org/10.1155/2014/768624" target="_blank" rel="noopener">Herz-Ruelas and colleagues, Case Reports in Dermatological Medicine 2014</a>. They are clinical photographs of open wounds and may be distressing.</p>
 
 
       <h3>Why the injury is delayed</h3>
@@ -859,7 +853,6 @@ function burn(){const t=+$('burnT').value,[when,txt,col,a,stage]=BURN[t];
  s+=`<text x="150" y="275" font-size="11" text-anchor="middle" fill="#5a5361" font-family="Arial">Drawing for teaching. Not to scale.</text></svg>`;
  $('burnPic').innerHTML=s;$('burnTxt').innerHTML=`<div class="verdict ${t>=2?'bad':'ok'}"><b>${when}</b>${txt}</div><p class="note" style="margin-top:8px">Timing and severity depend on peak skin dose. See the table above.</p>`}
 $('burnT').oninput=burn;burn();
-$('photoBtn').onclick=()=>{const o=$('photos').hidden;$('photos').hidden=!o;$('photoBtn').setAttribute('aria-expanded',o);$('photoBtn').textContent=o?'Hide photographs':'Show photographs'};
 
 /* module 5 practice: dose simulator (teaching model) */
 function sim(){const th=+$('sThick').value,ssd=+$('sSSD').value,mag=+$('sMag').value,pps=+$('sPps').value,min=+$('sMin').value;
