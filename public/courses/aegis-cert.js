@@ -193,6 +193,14 @@
           a.download = fname + ".html"; document.body.appendChild(a); a.click(); a.remove();
         }).then(function () { btn.textContent = label; btn.classList.remove("ac-busy"); });
       };
+      var wrap = el.querySelector(".ac-wrap"), inner = wrap && wrap.firstElementChild;
+      var fit = function () {
+        if (!inner) return;
+        inner.style.transform = ""; wrap.style.height = "";
+        var k = Math.min(1, wrap.clientWidth / 1000);
+        if (k < 1) { wrap.style.overflow = "hidden"; inner.style.transformOrigin = "top left"; inner.style.transform = "scale(" + k + ")"; wrap.style.height = Math.ceil(inner.offsetHeight * k) + "px"; }
+      };
+      fit(); window.addEventListener("resize", fit);
       if (o.onDone) o.onDone();
     }
   };
