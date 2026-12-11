@@ -175,7 +175,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
     <p class="lede">Radiation is used in more places in a hospital than most people realize. Knowing where it is, and which areas are controlled, is the first step to working safely around it.</p>
     <div class="lesson">
       <h3>Why you are taking this course</h3>
-      <p>Federal rules require hospitals to instruct workers who may be exposed to radiation in the course of their jobs. Under <b>10 CFR 19.12</b>, those workers must be told where radioactive material is stored and used, the health risks, the precautions and procedures to follow, the rules that apply, what to report, and how to respond to warnings. Hospitals also describe this training in their radioactive materials license. Most repeat it every year for everyone who cleans, guards, transports or maintains areas where radiation is used.</p>
+      <p>Federal rules require hospitals to instruct workers who are likely to receive more than 1 mSv (100 mrem) a year at work. Under <b>10 CFR 19.12</b>, those workers must be told where radioactive material is stored and used, the health risks, the precautions and procedures to follow, the rules that apply, what to report, and how to respond to warnings. Hospitals describe this training in their radioactive materials license, and most extend it to everyone who cleans, guards, transports or maintains areas where radiation is used, even though those doses usually stay far below that level. Most repeat it every year.</p>
 
       <h3>Two kinds of radiation sources</h3>
       <ul>
@@ -321,7 +321,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
         <li>Enter only if nursing or radiation safety has told you to, and follow the instructions on the door.</li>
         <li><b>Don't remove trash, linens, meal trays or anything else</b> from the room unless radiation safety has cleared it. Items stay in the labeled bins in the room.</li>
         <li>Don't clean the room after the patient leaves until radiation safety has surveyed it and released it.</li>
-        <li>If you are pregnant, tell your supervisor before being assigned to these rooms.</li>
+        <li>If you are pregnant, you may choose to declare it (module 7) so radiation safety can review assignments like these rooms.</li>
       </ul>
 
       <h3>Trash and waste</h3>
@@ -491,7 +491,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
         <h3>Equipment</h3>
         <ul>
           <li>Don't move, repair or dispose of any equipment that carries a radiation label. Some contain sealed sources.</li>
-          <li>Old exit signs may contain tritium, and old smoke detectors may contain americium. They are disposed of through radiation safety, not regular trash.</li>
+          <li>Self-lit exit signs contain tritium and are generally licensed devices: they must be returned through radiation safety, never thrown away. Smoke detectors may contain a tiny americium source; follow your hospital's disposal procedure for them.</li>
         </ul>
         <p class="cite">References: 10 CFR 20.1501 (surveys); 10 CFR 20.2001 (waste disposal); 10 CFR 31.5 (generally licensed devices).</p>
       </div>
@@ -608,7 +608,7 @@ function showTrack(t){track=t;try{localStorage.setItem(LS+'Track',t)}catch(e){}s
 segs('trackSel',showTrack);
 
 /* final exam: 15 questions */
-const Q=[['Federal rules require hospitals to instruct workers likely to be exposed to radiation under:','10 CFR 19.12',['49 CFR 172.704','10 CFR 35.50','29 CFR 1910.97']],
+const Q=[['Instruction for workers likely to receive more than 1 mSv a year is required by:','10 CFR 19.12',['49 CFR 172.704','10 CFR 35.50','29 CFR 1910.97']],
 ['Machines such as X-ray and CT units produce radiation:','Only while they are switched on and exposing',['All the time, even when unplugged','For one hour after each use','For about an hour after each patient while the tube cools down']],
 ['Average U.S. natural background radiation is about:','3 mSv (300 mrem) a year',['0.3 mSv a day','30 mSv a year','Zero indoors, because buildings block it']],
 ['The worker dose limit for the whole body is:','50 mSv (5,000 mrem) a year',['1 mSv a year','500 mSv a year','No limit, as long as a dosimeter is worn']],
