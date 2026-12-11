@@ -32,6 +32,7 @@
     ".ac-course{text-align:center;font-size:21px;font-weight:700;margin:8px auto 0;max-width:820px;line-height:1.25}" +
     ".ac-track{text-align:center;font-size:16px;color:#8a1f7a;font-weight:700;margin-top:4px}" +
     ".ac-date{text-align:center;font-family:Georgia,serif;font-size:17px;margin:8px 0 14px}" +
+    ".ac-ce{text-align:center;font-size:13px;font-weight:700;color:#15111a;margin:-8px 0 10px}" +
     ".ac-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:end;padding-right:30px}" +
     ".ac-mods h4{font-family:Georgia,serif;color:#8a1f7a;font-size:16px;margin:0 0 6px}.ac-mods ul{margin:0;padding-left:18px;font-size:12px;line-height:1.38}" +
     ".ac-stmt{font-size:12px;font-style:italic;line-height:1.4;margin:0 0 18px;color:#2c2531}" +
@@ -70,6 +71,7 @@
       '<div class="ac-course">' + esc(o.course) + '</div>' +
       (o.detail ? '<div class="ac-track">' + esc(o.detail) + '</div>' : '') +
       '<div class="ac-date">' + esc(when) + ' &nbsp;·&nbsp; Final exam ' + esc(o.score) + ' of ' + esc(o.total) + ', passed</div>' +
+      (o.ce && o.ce.ref ? '<div class="ac-ce">' + esc(o.ce.category || "Category A") + ' · ' + esc(o.ce.credits) + ' credits · Activity approved by ' + esc(o.ce.approver || "ASRT") + '. · Reference ' + esc(o.ce.ref) + ' · Expires ' + esc(o.ce.expires || "") + (f.asrt ? ' · ASRT ID ' + esc(f.asrt) : '') + '</div>' : '') +
       '<div class="ac-grid"><div class="ac-mods">' + (mods ? '<h4>Modules covered in this course</h4><ul>' + mods + '</ul>' : '') + '</div>' +
       '<div><p class="ac-stmt">' + esc(stmt) + '</p>' +
       '<img class="ac-sigimg" alt="Signature of Lael W. Gore" src="' + SIG + '">' +
@@ -101,6 +103,7 @@
       '<div><label for="acName">Full name, as it should appear</label><input id="acName" type="text" autocomplete="name" required></div>' +
       '<div><label for="acEmail">Email</label><input id="acEmail" type="email" autocomplete="email" required></div>' +
       '<div><label for="acEmp">Employer' + (o.dot ? "" : " (optional)") + '</label><input id="acEmp" type="text" autocomplete="organization"' + (o.dot ? " required" : "") + "></div>" + fn +
+      (o.ce && o.ce.ref ? '<div><label for="acAsrt">ASRT member ID (optional, for CE records)</label><input id="acAsrt" type="text" maxlength="20"></div>' : '') +
       "</div>" +
       '<p class="ac-note">Your name, email, employer and score are sent to Aegis Health Physics to keep your completion record. We do not sell this information or share it, except to confirm your training when you or your employer asks, and we use your email only about your course. To see or delete your record, email info@aegishealthphysics.com.' + (o.note ? " " + esc(o.note) : "") + "</p>" +
       '<div class="ac-row"><button class="ac-btn" id="acGo" type="button">Record completion and get certificate</button></div>' +
@@ -111,7 +114,8 @@
         name: document.getElementById("acName").value.trim(),
         email: document.getElementById("acEmail").value.trim(),
         employer: document.getElementById("acEmp").value.trim(),
-        role: o.functions ? document.getElementById("acRole").value : ""
+        role: o.functions ? document.getElementById("acRole").value : "",
+        asrt: (o.ce && o.ce.ref && document.getElementById("acAsrt")) ? document.getElementById("acAsrt").value.trim() : ""
       };
       var msg = document.getElementById("acMsg");
       if (!f.name || !/^\S+@\S+\.\S+$/.test(f.email) || (o.dot && !f.employer)) {

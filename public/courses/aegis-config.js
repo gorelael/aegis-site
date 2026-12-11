@@ -9,3 +9,8 @@ window.AEGIS_CONFIG = {
   phone: "(865) 314-3893",
   email: "info@aegishealthphysics.com"
 };
+
+/* Continuing education approval, filled in only after an approver (for example ASRT) approves a course.
+   Until then leave it null, and the certificate shows no CE credit.
+   Example: fluoro: { approver: "ASRT", category: "Category A", credits: "4.0", ref: "XXXXXX", expires: "2029-12-31" } */
+window.AEGIS_CE = { fluoro: null };

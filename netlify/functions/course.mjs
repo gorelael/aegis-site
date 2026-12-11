@@ -6,7 +6,8 @@ import XRAY from "./_course-xray.mjs";
 import RPT from "./_course-rpt.mjs";
 import ANC from "./_course-anc.mjs";
 import RSO from "./_course-rso.mjs";
-const PAGES = { "dot-ram": DOT_RAM, "xray": XRAY, "rpt": RPT, "anc": ANC, "rso": RSO };
+import FLUORO from "./_course-fluoro.mjs";
+const PAGES = { "dot-ram": DOT_RAM, "xray": XRAY, "rpt": RPT, "anc": ANC, "rso": RSO, "fluoro": FLUORO };
 
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id");
