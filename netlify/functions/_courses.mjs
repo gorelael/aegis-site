@@ -5,7 +5,7 @@ const xr = (ed, state, aud, price, sellable, status) => ({
   price, days: 365, path: `/courses/xr-${ed}/`, page: "xray", edition: ed, sellable, status,
 });
 export const COURSES = {
-  "dot-ram": { name: "DOT Hazmat Shipper Training: Radioactive Materials", price: 7500, days: 365, path: "/courses/dot-ram/", page: "dot-ram", sellable: true },
+  "dot-ram": { name: "DOT Hazmat Shipper Training: Radioactive Materials", price: 14900, days: 365, path: "/courses/dot-ram/", page: "dot-ram", sellable: true },
   "rpt": { name: "Radiopharmaceutical Therapy Safety for Clinical and Outpatient Staff", price: 15000, days: 365, path: "/courses/rpt/", page: "rpt", sellable: true },
   // license: optional facility license (unlimited staff at one facility for its term). cert: course_id recorded on completions.
   "anc": { name: "Radiation Safety for Hospital Ancillary Staff", price: 4900, days: 365, path: "/courses/anc/", page: "anc", sellable: true, cert: "AEGIS-ANC", license: { price: 75000, days: 365 } },
@@ -17,7 +17,7 @@ export const COURSES = {
   "xr-ga-dent": xr("ga-dent", "Georgia", "Dental", 15900, true),
   "xr-ga-vet": xr("ga-vet", "Georgia", "Veterinary", 15900, true),
   "xr-al": xr("al", "Alabama", "", 12900, true),
-  "xr-sc-vet": xr("sc-vet", "South Carolina", "Veterinary", 9500, true),
+  "xr-sc-vet": xr("sc-vet", "South Carolina", "Veterinary", 12900, true),
   "xr-ky-dent": xr("ky-dent", "Kentucky", "Dental", 15900, false, "Pending confirmation from the Kentucky Board of Dentistry"),
   "xr-tn": xr("tn", "Tennessee", "Medical", 9900, false, "Pending Tennessee Board of Medical Examiners approval"),
   "xr-ms": xr("ms", "Mississippi", "Limited operators", 12900, false, "Pending Mississippi Board of Medical Licensure approval"),
