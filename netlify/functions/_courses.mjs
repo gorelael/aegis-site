@@ -8,7 +8,7 @@ export const COURSES = {
   "dot-ram": { name: "DOT Hazmat Shipper Training: Radioactive Materials", price: 7500, days: 365, path: "/courses/dot-ram/", page: "dot-ram", sellable: true },
   "rpt": { name: "Radiopharmaceutical Therapy Safety for Clinical and Outpatient Staff", price: 15000, days: 365, path: "/courses/rpt/", page: "rpt", sellable: true },
   "anc": { name: "Radiation Safety for Hospital Ancillary Staff", price: 15000, days: 365, path: "/courses/anc/", page: "anc", sellable: true },
-  "rso": { name: "The Medical RSO: Running a Radiation Safety Program", price: 15000, days: 365, path: "/courses/rso/", page: "rso", sellable: true },
+  "rso": { name: "The Medical RSO: Running a Radiation Safety Program", price: 25000, days: 365, path: "/courses/rso/", page: "rso", sellable: true },
   "xr-ga-med": xr("ga-med", "Georgia", "Medical", 15900, true),
   "xr-ga-dent": xr("ga-dent", "Georgia", "Dental", 15900, true),
   "xr-ga-vet": xr("ga-vet", "Georgia", "Veterinary", 15900, true),

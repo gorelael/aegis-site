@@ -340,7 +340,7 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
 
       <h3>ALARA in practice</h3>
       <ul>
-        <li><b>Investigation levels.</b> Many licensees set two levels below the limits. A common model sets Level I at 10 percent and Level II at 30 percent of the applicable quarterly limit. Exceeding Level I triggers a review by the RSO; exceeding Level II triggers an investigation and documented corrective action.</li>
+        <li><b>Investigation levels.</b> Many licensees set two levels below the limits. A common practice sets Level I at 10 percent and Level II at 30 percent of the applicable quarterly limit. Exceeding Level I triggers a review by the RSO; exceeding Level II triggers an investigation and documented corrective action.</li>
         <li><b>Engineering controls</b>: syringe and vial shields, L-block shields in the hot lab, fume hoods for volatile iodine, shielded waste containers.</li>
         <li><b>Work practices</b>: tongs and remote handling, rotating staff for therapy patients, minimizing time at the bedside.</li>
         <li><b>Trend data</b>: compare each person's dose with their workload and with peers. An unusually high or low badge is worth a conversation.</li>
@@ -424,6 +424,17 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
 
       <div class="key"><b>Worked example: decay-corrected dosage</b>
         <p style="margin:0">A unit dose of F-18 measured 10.0 mCi at 07:00. It is administered at 08:50, 110 minutes later. F-18 half-life is 109.8 minutes, so activity is 10.0 × 0.5^(110 ÷ 109.8) ≈ 5.0 mCi. If the prescription is 10 mCi ± 20 percent, this dosage is outside the range and needs the authorized user's direction before use.</p>
+      </div>
+      <h3 class="practice">Check a dosage before use</h3>
+      <p>Pick a radionuclide, enter the measured activity and how long ago it was measured, and the prescribed dosage. The calculator decay-corrects the activity and checks it against the 20 percent rule of 35.63.</p>
+      <div class="lab">
+        <div class="bench">
+          <label class="f" for="dnuc">Radionuclide</label><select id="dnuc"><option value="109.77">F-18 (109.8 min)</option><option value="67.71">Ga-68 (67.7 min)</option><option value="360.6" selected>Tc-99m (6.01 h)</option><option value="11549">I-131 (8.02 d)</option><option value="9576">Lu-177 (6.65 d)</option></select>
+          <label class="f" for="dact">Measured activity (mCi)</label><input id="dact" type="number" min="0" step="0.1" value="25">
+          <label class="f" for="dmin">Minutes since it was measured</label><input id="dmin" type="number" min="0" step="1" value="120">
+          <label class="f" for="drx">Prescribed dosage (mCi)</label><input id="drx" type="number" min="0" step="0.1" value="20">
+        </div>
+        <div class="bench"><div id="decOut"></div></div>
       </div>
       <div class="job"><b>On the job: The survey meter that reads low</b><p>At the annual calibration, a meter reads 0.75 times the true value on the 0–5 mR/h scale. It is used for package surveys and daily therapy-area surveys.</p><p><b>What to do.</b> The meter is off by 25 percent, outside the 20 percent allowed by 35.61. It can't be used on that scale until repaired and recalibrated. Look back: package and area surveys done with it may have under-read. Decide whether any results near action levels need repeating, document the review, and use a calibrated backup meter in the meantime.</p></div>
       <p class="cite">References: 10 CFR 35.60, 35.61, 35.63, 35.70, 35.2060, 35.2061, 35.2063, 35.2070; 10 CFR 20.1501; NUREG-1556, Vol. 9, Rev. 3 (model survey procedures).</p>
@@ -626,6 +637,8 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
         <tr><td>Medical event; dose to embryo, fetus or nursing child above threshold</td><td>Phone by the next calendar day; written within 15 days</td><td>35.3045, 35.3047</td></tr>
         <tr><td>Exposure of an individual: TEDE ≥ 0.25 Sv (25 rem), lens ≥ 0.75 Sv (75 rem), or shallow dose to skin or extremity ≥ 2.5 Gy (250 rad)</td><td>Immediately</td><td>20.2202(a)</td></tr>
         <tr><td>Exposure in a 24-hour period: TEDE &gt; 0.05 Sv (5 rem), lens &gt; 0.15 Sv (15 rem), or shallow dose &gt; 0.5 Sv (50 rem)</td><td>Within 24 hours</td><td>20.2202(b)</td></tr>
+        <tr><td>Release of material such that a person present for 24 hours could have taken in 5 times the annual limit on intake (ALI)</td><td>Immediately</td><td>20.2202(a)</td></tr>
+        <tr><td>Release of material such that a person present for 24 hours could have taken in more than 1 ALI</td><td>Within 24 hours</td><td>20.2202(b)</td></tr>
         <tr><td>Lost, stolen or missing material above thresholds</td><td>Immediately or within 30 days, depending on quantity</td><td>20.2201</td></tr>
         <tr><td>Doses above the occupational or public limits, or levels above other Part 20 limits</td><td>Written within 30 days</td><td>20.2203</td></tr>
         <tr><td>Events that prevent immediate protective actions</td><td>Within 4 hours</td><td>30.50(a)</td></tr>
@@ -952,6 +965,13 @@ let score=0,passed=false;try{score=+(localStorage.getItem(LS+'Score')||0);passed
 function examGate(){const missing=all(EX).filter(i=>!done.has(i));$('examGate').innerHTML=missing.length?`<div class="fb bad"><b>Complete every module first.</b> Still open: ${missing.map(i=>mods[i][0]).join(', ')}.</div>`:'';$('quiz').hidden=$('grade').hidden=!!missing.length}
 $('grade').onclick=()=>{let c=0,blank=0;Q.forEach((_,i)=>{const v=document.querySelector(`input[name=a${i}]:checked`),ok=v&&v.value==='1';if(!v)blank++;if(ok)c++;$('q'+i).className='q '+(ok?'ok':'miss')});score=c;passed=c>=PASS;try{localStorage.setItem(LS+'Score',c)}catch(e){}$('score').innerHTML=`<div class="fb ${passed?'good':'bad'}"><b>${c} of ${Q.length} correct.</b> ${passed?'Passed. Go to your certificate.':`Below the ${PASS} needed.${blank?` ${blank} left blank.`:''} Correct answers are outlined; review the modules and try again.`}</div>`;$('retry').hidden=passed;if(passed)mark1(EX);saveSoon()};
 $('retry').onclick=quiz;
+
+/* module 7 practice: decay-corrected dosage */
+function decay(){const T=+$('dnuc').value,A0=Math.max(0,+$('dact').value||0),t=Math.max(0,+$('dmin').value||0),rx=Math.max(0,+$('drx').value||0);
+ const f=Math.pow(0.5,t/T),A=A0*f,dev=rx>0?(A-rx)/rx*100:0,ok=rx>0&&Math.abs(dev)<=20,name=$('dnuc').selectedOptions[0].textContent.split(' ')[0];
+ $('decOut').innerHTML=`<div class="verdict ${ok?'ok':'bad'}"><b>${A.toFixed(2)} mCi now</b>${rx>0?(ok?`Within 20 percent of the ${rx} mCi prescribed (${dev>=0?'+':''}${dev.toFixed(0)}%). It may be used.`:`${dev>=0?'+':''}${dev.toFixed(0)}% from the ${rx} mCi prescribed. Outside 20 percent: don't use it unless the authorized user directs otherwise.`):'Enter the prescribed dosage.'}</div>
+ <div class="math">${name} half-life = ${T} min<br>Decay factor = 0.5^(${t} ÷ ${T}) = <b>${f.toFixed(3)}</b><br>Activity = ${A0} × ${f.toFixed(3)} = <b>${A.toFixed(2)} mCi</b><br>Allowed range: ${(rx*0.8).toFixed(1)} to ${(rx*1.2).toFixed(1)} mCi</div>`}
+['dnuc','dact','dmin','drx'].forEach(id=>{$(id).oninput=decay;$(id).onchange=decay});decay();
 
 /* certificate */
 const MODS_COVERED=['RSO role and authority (10 CFR 35.24)','Management and the Radiation Safety Committee (35.24(a), (f))','License amendments, notifications and program changes (35.13, 35.14, 35.26)','Authorized individuals and supervision (35.27, 35.50)','Radiation protection program and ALARA (20.1101)','Dose limits and monitoring (20.1201–20.1208, 20.1301, 20.1502)','Instruments, dosage measurement and surveys (35.60, 35.61, 35.63, 35.70, 20.1501)','Sealed sources (35.67)','Receipt, security, transfer and shipping (20.1801–20.1906, 30.41, Part 37, 49 CFR 172.704)','Written directives and medical events (35.40, 35.41, 35.3045, 35.3047)','Patient release (35.75, RG 8.39)','Waste (35.92, 20.2001–20.2003)','Emergencies and reports (20.2201–20.2203, 30.50)','Training the workforce (19.12, 35.310, 35.410)','Postings, labels and records (19.11, 20.1902–20.1905, Subpart L)','Audits and inspections (20.1101(c), 19.14, 30.9, 30.10)'];
