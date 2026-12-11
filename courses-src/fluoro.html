@@ -325,12 +325,13 @@ h1{font-size:clamp(32px,4.4vw,58px);hyphens:manual;overflow-wrap:break-word}
       </table>
       <p>Specialized wound care may be needed above about 10 Gy. Skin irradiated to 3–5 Gy often looks normal afterward but can react abnormally if it is irradiated again, so earlier procedures matter when planning a repeat.</p>
 
-      <h3 class="practice">How a fluoroscopy skin injury develops</h3>
-      <p class="note">These are drawings, not photographs. Drag the slider to see the expected appearance at each stage after a high peak skin dose to the back. Notice the sharp, rectangular edges: the injury matches the shape of the collimated beam, which is how clinicians recognize it as radiation, not a rash or a pressure sore.</p>
+      <h3 class="practice">Skin dose explorer</h3>
+      <p class="note">These are drawings, not photographs. Set a peak skin dose and a time after the procedure to see what the skin of the back would be expected to look like, following the table above. Notice the sharp, rectangular edges: the injury matches the shape of the collimated beam, which is how clinicians recognize it as radiation, not a rash or a pressure sore. Real reactions vary from person to person.</p>
       <div class="lab">
-        <div class="bench"><div id="burnPic" role="img" aria-label="Drawing of a patient's back showing a radiation skin reaction"></div></div>
+        <div class="bench"><div id="burnPic" role="img" aria-label="Drawing of a patient's back showing the expected skin reaction"></div></div>
         <div class="bench">
-          <label class="f" for="burnT">Time after the procedure</label><input id="burnT" type="range" min="0" max="4" step="1" value="0">
+          <label class="f" for="burnD">Peak skin dose, single site</label><input id="burnD" type="range" min="0" max="4" step="1" value="2"><span class="note" id="burnDV"></span>
+          <label class="f" for="burnT">Time after the procedure</label><input id="burnT" type="range" min="0" max="3" step="1" value="1"><span class="note" id="burnTV"></span>
           <div id="burnTxt"></div>
         </div>
       </div>
@@ -839,20 +840,30 @@ function conv(){const v=Math.max(0,+$('cvVal').value||0),[kind,f]=$('cvUnit').va
   $('cvOut').innerHTML=`<div class="verdict ${x>=5?'bad':'ok'}"><b>${x.toLocaleString(undefined,{maximumFractionDigits:3})} Gy reference air kerma</b>${lvl}</div><div class="math">${v.toLocaleString()} ÷ ${div.toLocaleString()} = ${x.toLocaleString(undefined,{maximumFractionDigits:3})} Gy</div>`}}
 ['cvVal','cvUnit'].forEach(id=>{$(id).oninput=conv;$(id).onchange=conv});conv();
 
-/* module 4 practice: skin reaction drawing (illustration, not a photograph) */
-const BURN=[['During and just after the procedure','Nothing visible, or faint transient redness within hours. The patient goes home feeling fine.','#e9b9a0',0,0],
- ['2 to 3 weeks','Redness (erythema) in a sharp-edged rectangle matching the collimated field. Hair in the area may start to fall out.','#e08f86',.45,0],
- ['4 to 8 weeks','At higher doses the redness deepens and the skin may peel (desquamation). This is often when patients see a doctor, who may not think of radiation.','#c96a6a',.7,1],
- ['3 to 12 months','Mild cases heal. At high doses the area may stay discolored, with permanent hair loss and thin, tight skin.','#b98585',.5,2],
- ['A year or more','Late effects at high doses: a discolored patch with fine visible vessels (telangiectasia), thinning, and skin that breaks down easily.','#a88a92',.35,3]];
-function burn(){const t=+$('burnT').value,[when,txt,col,a,stage]=BURN[t];
+/* module 4 practice: skin dose explorer (drawing, after Balter et al. 2010) */
+const BD=['0 to 2 Gy','2 to 5 Gy','5 to 10 Gy','10 to 15 Gy','Over 15 Gy'],BT=['Prompt: under 2 weeks','Early: 2 to 8 weeks','Mid term: 6 to 52 weeks','Long term: over 40 weeks'];
+const BX=[['No observable effects expected','No observable effects expected','No observable effects expected','No observable effects expected'],
+['Transient erythema','Epilation (hair loss)','Recovery from hair loss','None expected'],
+['Transient erythema','Erythema, epilation','Recovery; at higher doses prolonged erythema and permanent partial epilation','Recovery; at higher doses dermal atrophy or induration'],
+['Transient erythema','Erythema, epilation; possible dry or moist desquamation','Prolonged erythema; permanent epilation','Telangiectasia; dermal atrophy or induration; skin likely to be weak'],
+['Transient erythema; at very high doses edema and acute ulceration','Erythema, epilation; moist desquamation','Dermal atrophy, secondary ulceration; at the highest doses dermal necrosis, surgery likely','Telangiectasia, atrophy; possible late skin breakdown']];
+/* [patch opacity, color, peel, telangiectasia, ulcer, hair loss] */
+const BV=[[[0,'#e08f86',0,0,0,0],[0,'#e08f86',0,0,0,0],[0,'#e08f86',0,0,0,0],[0,'#e08f86',0,0,0,0]],
+[[.22,'#e59a8c',0,0,0,0],[.12,'#e59a8c',0,0,0,1],[0,'#e08f86',0,0,0,0],[0,'#e08f86',0,0,0,0]],
+[[.28,'#e08f86',0,0,0,0],[.5,'#d9776f',0,0,0,1],[.32,'#c98479',0,0,0,1],[.18,'#b48d86',0,0,0,1]],
+[[.32,'#e08f86',0,0,0,0],[.62,'#cf6a63',1,0,0,1],[.5,'#b9716b',0,0,0,1],[.42,'#a7817f',0,1,0,1]],
+[[.42,'#d9776f',0,0,1,0],[.72,'#c55e58',1,0,0,1],[.6,'#a8655f',0,1,1,1],[.5,'#9c7a7c',0,1,1,1]]];
+function burn(){const d=+$('burnD').value,t=+$('burnT').value,[op,col,peel,tel,ulc,hair]=BV[d][t];
+ $('burnDV').textContent=BD[d];$('burnTV').textContent=BT[t];
  let s=`<svg viewBox="0 0 300 280" width="100%" style="max-width:340px;display:block;margin:auto"><path d="M70 20 Q150 0 230 20 L260 260 Q150 280 40 260 Z" fill="#e9c4a8" stroke="#a5806a" stroke-width="2"/><path d="M150 18 L150 262" stroke="#cfa58b" stroke-width="2" stroke-dasharray="4 6"/>`;
- if(t>0)s+=`<rect x="105" y="95" width="100" height="80" rx="3" fill="${col}" opacity="${a}"/>`;
- if(stage>=1)s+=`<rect x="125" y="112" width="60" height="44" rx="6" fill="#f3e1d6" opacity=".55"/>`;
- if(stage>=3)s+=`<path d="M112 110 q12 8 22 0 t22 4 M118 150 q14 -6 26 2 t28 -2 M130 128 q10 10 22 2" stroke="#9b4b5a" stroke-width="1.4" fill="none"/>`;
+ for(let y=40;y<250;y+=14)for(let x=70;x<240;x+=16){const inF=x>=105&&x<=205&&y>=95&&y<=175;if(hair&&inF)continue;if(((x*7+y*3)%5)===0)s+=`<line x1="${x}" y1="${y}" x2="${x+3}" y2="${y-5}" stroke="#8b6a55" stroke-width="1" opacity=".5"/>`}
+ if(op)s+=`<rect x="105" y="95" width="100" height="80" rx="2" fill="${col}" opacity="${op}"/>`;
+ if(peel)s+=`<path d="M120 110 l10 -4 l6 7 l9 -3 M150 150 l12 -5 l5 6 l8 -4 M125 160 l8 -3 l6 5" stroke="#f3e1d6" stroke-width="3" fill="none" opacity=".8"/>`;
+ if(tel)s+=`<path d="M112 110 q12 8 22 0 t22 4 M118 150 q14 -6 26 2 t28 -2 M130 128 q10 10 22 2 M170 112 q8 6 18 0" stroke="#9b4b5a" stroke-width="1.3" fill="none"/>`;
+ if(ulc)s+=`<ellipse cx="155" cy="135" rx="${t===0?8:16}" ry="${t===0?6:11}" fill="#8f4a46" opacity=".75"/>`;
  s+=`<text x="150" y="275" font-size="11" text-anchor="middle" fill="#5a5361" font-family="Arial">Drawing for teaching. Not to scale.</text></svg>`;
- $('burnPic').innerHTML=s;$('burnTxt').innerHTML=`<div class="verdict ${t>=2?'bad':'ok'}"><b>${when}</b>${txt}</div><p class="note" style="margin-top:8px">Timing and severity depend on peak skin dose. See the table above.</p>`}
-$('burnT').oninput=burn;burn();
+ $('burnPic').innerHTML=s;$('burnTxt').innerHTML=`<div class="verdict ${d>=3?'bad':d>=1?'ok':'ok'}"><b>${BD[d]}, ${BT[t].split(':')[0].toLowerCase()}</b>${BX[d][t]}.</div><p class="note" style="margin-top:8px">${d>=3?'Specialized wound care may be needed above about 10 Gy. ':''}${d>=2?'This is above the 3 Gy peak skin dose follow-up level (module 7).':d===1?'Peak skin doses of 3 Gy or more trigger patient follow-up (module 7).':'Most diagnostic fluoroscopy stays in this range.'}</p>`}
+['burnD','burnT'].forEach(id=>$(id).oninput=burn);burn();
 
 /* module 5 practice: dose simulator (teaching model) */
 function sim(){const th=+$('sThick').value,ssd=+$('sSSD').value,mag=+$('sMag').value,pps=+$('sPps').value,min=+$('sMin').value;
