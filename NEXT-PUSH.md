@@ -27,3 +27,6 @@ Nothing waiting.
 
 ## Done Dec 10 (pushed): prices, group seats, answer-length fix, privacy note, Contact page merge
 - Lael must run supabase/schema.sql section 10 (course_seats) in the Supabase SQL editor before group orders go live.
+
+## Held for one combined push (Lael, Dec 11): therapy, ancillary and RSO courses
+- Each new course lists at $150. Therapy course built and committed; ancillary and RSO next.
