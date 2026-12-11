@@ -30,3 +30,4 @@ Nothing waiting.
 
 ## Held for one combined push (Lael, Dec 11): therapy, ancillary and RSO courses
 Therapy, ancillary and RSO courses reviewed and pushed Dec 11, 2026. RSO $250; others $150.
+Held: fluoroscopy course; CHP question bank (filters, flashcards, timed exams, flags); owner question review at /admin/review/. Run supabase/chp-bank-update.sql in Supabase before or right after this push.

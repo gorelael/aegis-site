@@ -48,6 +48,17 @@ button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:
 .grid150 .cur{outline:3px solid #E5AC00}.grid150 .flag{box-shadow:inset 0 -4px 0 #E5AC00}
 table.dom{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}table.dom td,table.dom th{padding:8px;border-bottom:1px solid #D5DEE7;text-align:left}
 .test{background:#FFF8E1;border:1px solid #E5AC00;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fsel{display:flex;flex-direction:column;gap:4px}.fsel label{font-size:13px;font-weight:600;color:#5C6B7A}
+.fsel select,.trow input{min-height:42px;border:1px solid #C9D5E2;border-radius:8px;font:inherit;padding:0 8px;background:#fff}
+.trow input{width:90px}
+.count{font-weight:700;margin:16px 0 8px}.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts button,.trow button{min-height:46px;padding:0 18px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.acts button[disabled],.trow button[disabled]{opacity:.5;cursor:default}
+.timed{margin-top:20px;border-top:1px solid #D5DEE7;padding-top:14px}.timed h3{margin:0 0 8px;color:#0B2A4A;font-size:17px}
+.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.trow label{font-size:14px;font-weight:600}
+.clock{position:sticky;top:0;z-index:2;background:#0B2A4A;color:#fff;display:inline-block;padding:6px 12px;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.fine{font-size:14px;color:#5C6B7A}
 </style>
 </head>
 <body>
@@ -208,82 +219,140 @@ function showSubscribe(){clear();root.append(topBar());const pnl=h("div","panel"
   const b=h("button","btn","Buy access");const out=h("div");b.onclick=async()=>{b.disabled=true;try{location.href=(await api("/api/checkout")).url}catch(e){out.append(msg(e.message,true));b.disabled=false}};
   pnl.append(b,out);const s=h("p");s.innerHTML='Want a look first? <a href="/chp/sample/">Try 10 free sample questions</a>.';pnl.append(s)}
 
+// ---- Question bank: filters, flashcards, timed exams ----
+async function pageAll(mk){const out=[];for(let f=0;;f+=1000){const {data,error}=await mk().range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
+async function loadBank(force){
+  if(state.meta&&!force)return;
+  const [meta,att,fl]=await Promise.all([
+    pageAll(()=>sb.from("questions").select("id,exam,seq,code,topic,diff").order("exam").order("seq")),
+    pageAll(()=>sb.from("attempts").select("question_id,exam,mode,correct,created_at").order("created_at")),
+    sb.from("flags").select("question_id")]);
+  state.meta=meta;state.byId=new Map(meta.map(q=>[q.id,q]));state.attempts=att;state.flagsOk=!fl.error;
+  state.flags=new Set((fl.data||[]).map(x=>x.question_id));state.full=state.full||new Map();
+  state.last=new Map();att.forEach(a=>state.last.set(a.question_id,a));
+  try{state.F=Object.assign({exam:"",dom:"",topic:"",diff:"",status:"",sort:"exam"},JSON.parse(localStorage.getItem("chpF")||"{}"))}catch(e){state.F={exam:"",dom:"",topic:"",diff:"",status:"",sort:"exam"}}
+  state.seed=state.seed||Math.floor(Math.random()*2147483646)+1}
+const stat=id=>{const a=state.last.get(id);return a?(a.correct?"ok":"no"):"new"};
+function shuffle(a,s){const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
+function filtered(){const F=state.F;let list=state.meta.filter(q=>(!F.exam||String(q.exam)===F.exam)&&(!F.dom||q.code.split(".")[0]===F.dom)&&(!F.topic||q.topic===F.topic)&&(!F.diff||q.diff===F.diff)&&
+  (!F.status||(F.status==="flag"?state.flags.has(q.id):stat(q.id)===F.status)));
+  const ex=(a,b)=>a.exam-b.exam||a.seq-b.seq;
+  if(F.sort==="topic")list.sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true})||ex(a,b));
+  else if(F.sort==="diff")list.sort((a,b)=>a.diff.localeCompare(b.diff)||ex(a,b));
+  else if(F.sort==="missed"){const r={no:0,new:1,ok:2};list.sort((a,b)=>r[stat(a.id)]-r[stat(b.id)]||ex(a,b))}
+  else if(F.sort==="random")list=shuffle(list.sort(ex),state.seed);
+  else list.sort(ex);return list}
+function selBox(id,label,opts,val){const w=h("div","fsel");const l=h("label",null,label);l.htmlFor=id;const s=h("select");s.id=id;opts.forEach(([v,t])=>{const o=h("option",null,t);o.value=v;if(v===val)o.selected=true;s.append(o)});w.append(l,s);return [w,s]}
 async function showDashboard(){
-  clear();root.append(topBar());root.append(h("h1",null,"Your exams"));
-  const [{data:sum},{data:att}]=await Promise.all([sb.from("exam_summary").select("*"),sb.from("attempts").select("question_id,exam,mode,correct,created_at").order("created_at")]);
-  state.attempts=att||[];
-  const grid=h("div","exams");root.append(grid);
-  (sum||[]).forEach(e=>{const latest=latestByQ(e.exam,"practice");const n=Object.keys(latest).length,ok=Object.values(latest).filter(x=>x.correct).length;
-    const c=h("div","exam");c.append(h("h3",null,"Exam "+e.exam),h("span",null,`${n} of ${e.n} answered in practice`+(n?` · ${Math.round(100*ok/n)}% correct`:"")));
-    const pr=h("div","prog");const i=h("i");i.style.width=(100*n/e.n)+"%";pr.append(i);c.append(pr);
-    const lastExam=examScores(e.exam);if(lastExam)c.append(h("span",null,"Last timed attempt: "+lastExam));
-    const row=h("div","row");const p=h("button","b1",n?"Continue practice":"Start practice");p.onclick=()=>openExam(e.exam,"practice");const x=h("button","b2","Exam mode");x.onclick=()=>openExam(e.exam,"exam");row.append(p,x);c.append(row);grid.append(c)});
-  const note=h("p","fine","Practice mode shows the answer after each question. Exam mode hides answers until you submit, like the real test.");note.style.marginTop="16px";root.append(note)}
-function latestByQ(exam,mode){const m={};state.attempts.filter(a=>a.exam===exam&&a.mode===mode).forEach(a=>m[a.question_id]=a);return m}
-function examScores(exam){const ex=state.attempts.filter(a=>a.exam===exam&&a.mode==="exam");if(!ex.length)return null;const t=ex[ex.length-1].created_at;const run=ex.filter(a=>a.created_at===t);return `${run.filter(a=>a.correct).length}/${run.length}`}
-
-async function openExam(exam,mode){
-  clear();root.append(msg("Loading exam "+exam+"…"));
-  const {data,error}=await sb.from("questions").select("*").eq("exam",exam).order("seq");
-  if(error||!data?.length){clear();root.append(msg("Couldn't load questions. Please refresh.",true));return}
-  const prior=mode==="practice"?latestByQ(exam,"practice"):{};
-  state.run={exam,mode,qs:data,ans:{},flag:{},prior};
-  let start=0;if(mode==="practice"){const f=data.findIndex(q=>!prior[q.id]);start=f<0?0:f}
-  state.run.start=Date.now();showQ(start)}
-function showQ(k){
-  const R=state.run,q=R.qs[k];R.cur=k;clear();
-  const back=h("button","link","← All exams");back.onclick=()=>{if(R.mode==="exam"&&Object.keys(R.ans).length&&!confirm("Leave this exam? Your answers in exam mode won't be saved."))return;showDashboard()};root.append(back);
-  const m=h("div","meta");m.append(h("span",null,`Exam ${R.exam} · ${R.mode==="exam"?"Exam mode":"Practice"} · Question ${k+1} of ${R.qs.length}`),h("span",null,`${q.topic} · ${q.diff}`));root.append(m);
+  clear();root.append(topBar());root.append(msg("Loading the question bank…"));
+  try{await loadBank()}catch(e){clear();root.append(topBar(),msg("Couldn't load the question bank. Please refresh.",true));return}
+  clear();root.append(topBar());const F=state.F,M=state.meta;
+  root.append(h("h1",null,"CHP Part I question bank"));
+  const seen=M.filter(q=>state.last.has(q.id)),okN=seen.filter(q=>stat(q.id)==="ok").length;
+  root.append(h("p","fine",`${seen.length} of ${M.length} answered · ${seen.length?Math.round(100*okN/seen.length):0}% correct · ${state.flags.size} flagged`));
+  const box=h("div","panel bank");root.append(box);
+  const exams=[...new Set(M.map(q=>q.exam))].sort((a,b)=>a-b),doms=[...new Set(M.map(q=>q.code.split(".")[0]))].sort();
+  const topics=[...new Set(M.filter(q=>!F.dom||q.code.split(".")[0]===F.dom).map(q=>q.topic))].sort(),diffs=[...new Set(M.map(q=>q.diff))].sort();
+  if(F.topic&&!topics.includes(F.topic))F.topic="";
+  const grid=h("div","fgrid");box.append(grid);
+  const sels=[selBox("fExam","Original exam",[["","All exams"],...exams.map(e=>[String(e),"Exam "+e])],F.exam),
+    selBox("fDom","Domain",[["","All domains"],...doms.map(d=>[d,DOMAINS[d]||"Domain "+d])],F.dom),
+    selBox("fTopic","Topic",[["","All topics"],...topics.map(t=>[t,t])],F.topic),
+    selBox("fDiff","Difficulty",[["","All"],...diffs.map(d=>[d,d])],F.diff),
+    selBox("fStatus","Status",[["","All"],["new","Not seen"],["no","Missed"],["ok","Correct"],...(state.flagsOk?[["flag","Flagged"]]:[])],F.status),
+    selBox("fSort","Sort",[["exam","Exam order"],["topic","Topic"],["diff","Difficulty"],["missed","Missed first"],["random","Random"]],F.sort)];
+  const keys=["exam","dom","topic","diff","status","sort"];
+  sels.forEach(([w,s],i)=>{grid.append(w);s.onchange=()=>{F[keys[i]]=s.value;if(keys[i]==="dom")F.topic="";if(s.value==="random")state.seed=Math.floor(Math.random()*2147483646)+1;try{localStorage.setItem("chpF",JSON.stringify(F))}catch(e){}showDashboard()}});
+  const list=filtered();state.list=list;
+  const cnt=h("p","count",`${list.length} question${list.length===1?"":"s"} match.`);box.append(cnt);
+  const act=h("div","acts");box.append(act);
+  const fc=h("button","b1","Study as flashcards");fc.disabled=!list.length;fc.onclick=()=>startCards(list,0);
+  const reset=h("button","b2","Clear filters");reset.onclick=()=>{Object.assign(F,{exam:"",dom:"",topic:"",diff:"",status:"",sort:"exam"});try{localStorage.setItem("chpF",JSON.stringify(F))}catch(e){}showDashboard()};
+  act.append(fc,reset);
+  const tx=h("div","timed");box.append(tx);tx.append(h("h3",null,"Timed exam from these questions"));
+  const n0=Math.min(150,list.length);
+  const ni=h("input");ni.type="number";ni.min=1;ni.max=list.length;ni.value=n0;ni.id="tN";const mi=h("input");mi.type="number";mi.min=1;mi.max=600;mi.value=Math.max(1,Math.round(n0*1.2));mi.id="tM";
+  ni.oninput=()=>{mi.value=Math.max(1,Math.round((+ni.value||0)*1.2))};
+  const l1=h("label",null,"Questions");l1.htmlFor="tN";const l2=h("label",null,"Minutes");l2.htmlFor="tM";
+  const go=h("button","b1","Start timed exam");go.disabled=!list.length;go.onclick=()=>startExam(list,Math.max(1,Math.min(list.length,+ni.value||n0)),Math.max(1,+mi.value||60));
+  const tr=h("div","trow");[l1,ni,l2,mi,go].forEach(x=>tr.append(x));tx.append(tr);
+  tx.append(h("p","fine","Answers stay hidden until you submit. The real exam allows 3 hours for 150 questions, about 1.2 minutes each. If you ask for fewer questions than match, a random set is drawn."));
+  if(!state.flagsOk)box.append(h("p","fine","Flagging isn't available yet."));
+  if(list.length){box.append(h("p","fine","Tap a number to open that question. Green: correct. Red: missed. Gold bar: flagged."));
+    const g=h("div","grid150");list.forEach((q,i)=>{const s=stat(q.id),b=h("button",s==="ok"?"ok":s==="no"?"no":null,String(i+1));b.type="button";if(state.flags.has(q.id))b.classList.add("flag");b.title=`Exam ${q.exam} #${q.seq} · ${q.topic}`;b.onclick=()=>startCards(list,i);g.append(b)});box.append(g)}
+  const hist=state.attempts.filter(a=>a.mode==="exam");if(hist.length){const runs=new Map();hist.forEach(a=>{const r=runs.get(a.created_at)||{n:0,c:0};r.n++;if(a.correct)r.c++;runs.set(a.created_at,r)});
+    const t=h("table","dom");t.innerHTML="<tr><th>Timed exam</th><th>Score</th><th>%</th></tr>";[...runs].slice(-8).reverse().forEach(([d,r])=>{const row=h("tr");row.append(h("td",null,new Date(d).toLocaleDateString()),h("td",null,`${r.c}/${r.n}`),h("td",null,Math.round(100*r.c/r.n)+"%"));t.append(row)});
+    root.append(h("h2",null,"Recent timed exams"),t)}}
+async function fetchFull(ids){const need=ids.filter(id=>!state.full.has(id));for(let i=0;i<need.length;i+=60){const {data,error}=await sb.from("questions").select("*").in("id",need.slice(i,i+60));if(error)throw error;data.forEach(q=>state.full.set(q.id,q))}}
+async function toggleFlag(id){if(!state.flagsOk)return;const on=state.flags.has(id);
+  if(on){state.flags.delete(id);const {error}=await sb.from("flags").delete().eq("question_id",id);if(error)state.flags.add(id)}
+  else{state.flags.add(id);const {error}=await sb.from("flags").insert({question_id:id});if(error)state.flags.delete(id)}}
+function startCards(list,k){state.run={mode:"practice",qs:list.slice()};showQ(k)}
+async function startExam(list,n,mins){let qs=list.length>n?shuffle(list,Math.floor(Math.random()*2147483646)+1).slice(0,n):list.slice();
+  clear();root.append(msg("Preparing your exam…"));try{await fetchFull(qs.map(q=>q.id))}catch(e){clear();root.append(msg("Couldn't load the questions. Please refresh.",true));return}
+  state.run={mode:"exam",qs,ans:{},start:Date.now(),end:Date.now()+mins*60000,mins};clearInterval(state.tick);state.tick=setInterval(()=>{const R=state.run;if(!R||R.mode!=="exam"){clearInterval(state.tick);return}const t=document.getElementById("clock");const left=R.end-Date.now();if(t)t.textContent=clockTxt(left);if(left<=0){clearInterval(state.tick);submitExam(true)}},1000);showQ(0)}
+const clockTxt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return `${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")} left`};
+async function showQ(k){
+  const R=state.run;R.cur=k;const mq=R.qs[k];
+  if(!state.full.has(mq.id)){clear();root.append(msg("Loading…"));try{await fetchFull(R.qs.slice(k,k+25).map(q=>q.id))}catch(e){clear();root.append(msg("Couldn't load this question. Please refresh.",true));return}}
+  const q=state.full.get(mq.id);clear();
+  const back=h("button","link","← Question bank");back.onclick=()=>{if(R.mode==="exam"&&!confirm("Leave this exam? Your answers won't be saved."))return;clearInterval(state.tick);state.run=null;showDashboard()};root.append(back);
+  const m=h("div","meta");m.append(h("span",null,`${R.mode==="exam"?"Timed exam":"Flashcards"} · Question ${k+1} of ${R.qs.length} · Exam ${q.exam} #${q.seq}`),h("span",null,`${q.topic} · ${q.diff}`));root.append(m);
+  if(R.mode==="exam"){const c=h("div","clock",clockTxt(R.end-Date.now()));c.id="clock";root.append(c)}
   root.append(h("p","qtext",q.q));const box=h("div","opts");root.append(box);
-  const prior=R.prior[q.id];
   const btns=q.o.map((t,i)=>{const b=h("button","opt");b.type="button";b.textContent=L[i]+") "+t;box.append(b);return b});
-  const reveal=(choice)=>{btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("right");if(i===choice&&choice!==q.a)b.classList.add("wrong");b.append(h("small",null,q.why[i]))});
-    const s=h("div","sol");s.append(h("h3",null,choice===q.a?"Correct.":`Not quite. The answer is ${L[q.a]}.`),h("div",null,q.ex));root.insertBefore(s,nav);
+  const nav=h("div","navrow");
+  const reveal=(choice)=>{btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("right");if(choice!=null&&i===choice&&choice!==q.a)b.classList.add("wrong");b.append(h("small",null,q.why[i]))});
+    const s=h("div","sol");s.append(h("h3",null,choice==null?`The answer is ${L[q.a]}.`:choice===q.a?"Correct.":`Not quite. The answer is ${L[q.a]}.`),h("div",null,q.ex));root.insertBefore(s,nav);
     if(q.vizp){const v=h("div","viz");root.insertBefore(v,nav);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
-    const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.insertBefore(r,nav)};
+    const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.insertBefore(r,nav);if(show)show.remove()};
+  let show=null;
   if(R.mode==="practice"){
-    btns.forEach((b,i)=>b.onclick=async()=>{reveal(i);const correct=i===q.a;R.prior[q.id]={correct};
-      const {error}=await sb.from("attempts").insert({question_id:q.id,exam:R.exam,mode:"practice",choice:i,correct});
-      state.attempts.push({question_id:q.id,exam:R.exam,mode:"practice",correct,created_at:new Date().toISOString()});
-      paintGrid();if(error)root.insertBefore(msg("Your answer couldn't be saved. Check your connection.",true),nav)});
-    if(prior){const p=h("p","fine",`You answered this before (${prior.correct?"correct":"incorrect"}). Answer again to update.`);root.insertBefore(p,box)}
+    const prior=state.last.get(q.id);if(prior){const p=h("p","fine",`You answered this before (${prior.correct?"correct":"missed"}). Answer again to update.`);root.insertBefore(p,box)}
+    btns.forEach((b,i)=>b.onclick=async()=>{reveal(i);const correct=i===q.a;const row={question_id:q.id,exam:q.exam,mode:"practice",choice:i,correct};
+      state.last.set(q.id,{...row,created_at:new Date().toISOString()});paintGrid();
+      const {error}=await sb.from("attempts").insert(row);if(error)root.insertBefore(msg("Your answer couldn't be saved. Check your connection.",true),nav);else state.attempts.push({...row,created_at:new Date().toISOString()})});
+    show=h("button","link","Show the answer without answering");show.onclick=()=>reveal(null);root.insertBefore(show,null);
   }else{
     if(R.ans[k]!=null)btns[R.ans[k]].classList.add("sel");
     btns.forEach((b,i)=>b.onclick=()=>{R.ans[k]=i;btns.forEach(x=>x.classList.remove("sel"));b.classList.add("sel");paintGrid()});
   }
-  const nav=h("div","navrow");const left=h("span");const right=h("span");
+  const left=h("span");const right=h("span");
   const prev=h("button","b2","Previous");prev.disabled=k===0;prev.onclick=()=>showQ(k-1);left.append(prev);
-  if(R.mode==="exam"){const fl=h("button","b2",R.flag[k]?"Unflag":"Flag");fl.style.marginLeft="8px";fl.onclick=()=>{R.flag[k]=!R.flag[k];showQ(k)};left.append(fl)}
+  if(state.flagsOk){const fl=h("button","b2",state.flags.has(q.id)?"Unflag":"Flag");fl.style.marginLeft="8px";fl.onclick=async()=>{await toggleFlag(q.id);fl.textContent=state.flags.has(q.id)?"Unflag":"Flag";paintGrid()};left.append(fl)}
   if(k<R.qs.length-1){const nx=h("button","b1","Next");nx.onclick=()=>showQ(k+1);right.append(nx)}
-  if(R.mode==="exam"){const sub=h("button","b1","Submit exam");sub.style.marginLeft="8px";sub.onclick=submitExam;right.append(sub)}
+  if(R.mode==="exam"){const sub=h("button","b1","Submit exam");sub.style.marginLeft="8px";sub.onclick=()=>submitExam(false);right.append(sub)}
   nav.append(left,right);root.append(nav);
   const g=h("div","grid150");root.append(g);R.grid=g;paintGrid()}
-function paintGrid(){const R=state.run,g=R.grid;g.innerHTML="";R.qs.forEach((q,i)=>{const b=h("button",null,String(i+1));b.type="button";
-  if(R.mode==="practice"){const p=R.prior[q.id];if(p)b.className=p.correct?"ok":"no"}else{if(R.ans[i]!=null)b.className="done";if(R.flag[i])b.classList.add("flag")}
-  if(i===R.cur)b.classList.add("cur");b.setAttribute("aria-label","Question "+(i+1));b.onclick=()=>showQ(i);g.append(b)})}
-async function submitExam(){
+function paintGrid(){const R=state.run,g=R&&R.grid;if(!g)return;g.innerHTML="";R.qs.forEach((q,i)=>{const b=h("button",null,String(i+1));b.type="button";
+  if(R.mode==="practice"){const s=stat(q.id);if(s!=="new")b.className=s==="ok"?"ok":"no"}else if(R.ans[i]!=null)b.className="done";
+  if(state.flags.has(q.id))b.classList.add("flag");if(i===R.cur)b.classList.add("cur");b.setAttribute("aria-label","Question "+(i+1));b.onclick=()=>showQ(i);g.append(b)})}
+async function submitExam(timeUp){
   const R=state.run;const n=Object.keys(R.ans).length;
-  if(!confirm(n<R.qs.length?`You've answered ${n} of ${R.qs.length}. Submit anyway?`:"Submit your exam?"))return;
-  const ts=new Date().toISOString();
-  const rows=R.qs.map((q,i)=>R.ans[i]==null?null:{question_id:q.id,exam:R.exam,mode:"exam",choice:R.ans[i],correct:R.ans[i]===q.a,created_at:ts}).filter(Boolean);
-  if(rows.length){const {error}=await sb.from("attempts").insert(rows);if(error)alert("Your results couldn't be saved, but here is your score.");else state.attempts.push(...rows)}
-  const mins=Math.round((Date.now()-R.start)/60000);
-  clear();root.append(h("h1",null,`Exam ${R.exam} results`));
+  if(!timeUp&&!confirm(n<R.qs.length?`You've answered ${n} of ${R.qs.length}. Submit anyway?`:"Submit your exam?"))return;
+  clearInterval(state.tick);const ts=new Date().toISOString();
+  const rows=R.qs.map((mq,i)=>{const q=state.full.get(mq.id);return R.ans[i]==null?null:{question_id:q.id,exam:q.exam,mode:"exam",choice:R.ans[i],correct:R.ans[i]===q.a,created_at:ts}}).filter(Boolean);
+  if(rows.length){const {error}=await sb.from("attempts").insert(rows);if(error)alert("Your results couldn't be saved, but here is your score.");else{state.attempts.push(...rows);rows.forEach(r=>state.last.set(r.question_id,r))}}
+  const mins=Math.round((Date.now()-R.start)/60000);R.mode="review";
+  clear();root.append(h("h1",null,"Timed exam results"));if(timeUp)root.append(msg("Time ran out, so your exam was submitted."));
   const ok=rows.filter(r=>r.correct).length;root.append(h("p",null,`${ok} of ${R.qs.length} correct (${Math.round(100*ok/R.qs.length)}%) · ${mins} minutes`));
   const t=h("table","dom");t.innerHTML="<tr><th>Domain</th><th>Correct</th><th>%</th></tr>";
-  Object.keys(DOMAINS).forEach(d=>{const qi=R.qs.map((q,i)=>[q,i]).filter(([q])=>q.code.split(".")[0]===d);if(!qi.length)return;const c=qi.filter(([q,i])=>R.ans[i]===q.a).length;
+  Object.keys(DOMAINS).forEach(d=>{const qi=R.qs.map((mq,i)=>[state.full.get(mq.id),i]).filter(([q])=>q.code.split(".")[0]===d);if(!qi.length)return;const c=qi.filter(([q,i])=>R.ans[i]===q.a).length;
     const tr=h("tr");tr.append(h("td",null,DOMAINS[d]),h("td",null,`${c}/${qi.length}`),h("td",null,Math.round(100*c/qi.length)+"%"));t.append(tr)});root.append(t);
-  const rv=h("button","b1","Review answers");rv.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700";rv.onclick=()=>{R.mode="review";showReview(0)};
-  const d=h("button","b2","Back to exams");d.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700;margin-left:8px";d.onclick=showDashboard;root.append(rv,d)}
-function showReview(k){const R=state.run,q=R.qs[k];R.cur=k;clear();
-  const back=h("button","link","← All exams");back.onclick=showDashboard;root.append(back);
-  root.append(h("div","meta",`Review · Question ${k+1} of ${R.qs.length} · ${q.topic}`),h("p","qtext",q.q));const box=h("div","opts");root.append(box);
+  const rv=h("button","b1","Review answers");rv.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700";rv.onclick=()=>showReview(0);
+  const d=h("button","b2","Back to question bank");d.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700;margin-left:8px";d.onclick=()=>{state.run=null;showDashboard()};root.append(rv,d)}
+function showReview(k){const R=state.run,q=state.full.get(R.qs[k].id);R.cur=k;clear();
+  const back=h("button","link","← Question bank");back.onclick=()=>{state.run=null;showDashboard()};root.append(back);
+  root.append(h("div","meta",`Review · Question ${k+1} of ${R.qs.length} · Exam ${q.exam} #${q.seq} · ${q.topic}`),h("p","qtext",q.q));const box=h("div","opts");root.append(box);
   q.o.forEach((t,i)=>{const b=h("button","opt");b.disabled=true;b.textContent=L[i]+") "+t;if(i===q.a)b.classList.add("right");if(i===R.ans[k]&&i!==q.a)b.classList.add("wrong");b.append(h("small",null,q.why[i]));box.append(b)});
   const s=h("div","sol");s.append(h("h3",null,R.ans[k]==null?`Not answered. The answer is ${L[q.a]}.`:R.ans[k]===q.a?"Correct.":`Your answer: ${L[R.ans[k]]}. The answer is ${L[q.a]}.`),h("div",null,q.ex));root.append(s);
   if(q.vizp){const v=h("div","viz");root.append(v);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
   const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.append(r);
-  const nav=h("div","navrow");const p=h("button","b2","Previous");p.disabled=k===0;p.onclick=()=>showReview(k-1);const n=h("button","b1","Next");n.disabled=k===R.qs.length-1;n.onclick=()=>showReview(k+1);nav.append(p,n);root.append(nav);
-  const g=h("div","grid150");R.qs.forEach((qq,i)=>{const b=h("button",R.ans[i]===qq.a?"ok":"no",String(i+1));if(i===k)b.classList.add("cur");b.onclick=()=>showReview(i);g.append(b)});root.append(g)}
+  const nav=h("div","navrow");const p=h("button","b2","Previous");p.disabled=k===0;p.onclick=()=>showReview(k-1);const n=h("button","b1","Next");n.disabled=k===R.qs.length-1;n.onclick=()=>showReview(k+1);
+  const lft=h("span");lft.append(p);if(state.flagsOk){const fl=h("button","b2",state.flags.has(q.id)?"Unflag":"Flag");fl.style.marginLeft="8px";fl.onclick=async()=>{await toggleFlag(q.id);showReview(k)};lft.append(fl)}
+  nav.append(lft,n);root.append(nav);
+  const g=h("div","grid150");R.qs.forEach((mq,i)=>{const b=h("button",R.ans[i]===state.full.get(mq.id).a?"ok":"no",String(i+1));if(state.flags.has(mq.id))b.classList.add("flag");if(i===k)b.classList.add("cur");b.onclick=()=>showReview(i);g.append(b)});root.append(g)}
+
 init();
 </script>
 </body>
