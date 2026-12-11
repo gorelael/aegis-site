@@ -15,6 +15,23 @@ export default async (req) => {
     const c = COURSES[body.course];
     if (!c) return json({ error: "Unknown course." }, 400);
     if (c.sellable === false) return json({ error: (c.status || "This course is not available yet") + ". We will email you when it opens." }, 409);
+    if (body.license) {
+      if (!c.license) return json({ error: "A facility license is not offered for this course." }, 400);
+      const facility = String(body.facility || "").replace(/\s+/g, " ").trim().slice(0, 120);
+      if (facility.length < 3) return json({ error: "Enter the facility name for the license." }, 400);
+      const meta = { course_id: body.course, supabase_user_id: user.id, license: "1", facility };
+      const session = await s.checkout.sessions.create({
+        mode: "payment",
+        customer_email: user.email,
+        client_reference_id: user.id,
+        line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: c.license.price, product_data: { name: c.name + " (facility license)", description: `Unlimited staff at ${facility} for ${Math.round(c.license.days / 30.4)} months. You will get one facility code to share.` } } }],
+        metadata: meta,
+        payment_intent_data: { metadata: meta },
+        success_url: `${siteUrl()}${c.path}?checkout=success&seats=1`,
+        cancel_url: `${siteUrl()}${c.path}?checkout=cancel`,
+      });
+      return json({ url: session.url });
+    }
     const seats = Math.floor(Number(body.seats) || 1);
     if (c.kind === "download" && seats !== 1) return json({ error: "The package is licensed per facility. Buy one copy for each facility." }, 400);
     if (seats < 1 || seats > MAX_SEATS) return json({ error: `Choose 1 to ${MAX_SEATS} seats. For 11 or more, email info@aegishealthphysics.com for an invoice.` }, 400);

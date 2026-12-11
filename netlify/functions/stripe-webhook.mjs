@@ -18,7 +18,25 @@ export default async (req) => {
       const cs = event.data.object;
       const courseId = cs.metadata && cs.metadata.course_id;
       const seats = Number((cs.metadata && cs.metadata.seats) || 1);
-      if (courseId && cs.payment_status === "paid" && cs.client_reference_id && seats > 1) {
+      if (courseId && cs.payment_status === "paid" && cs.client_reference_id && cs.metadata.license === "1") {
+        // Facility license: one shareable code (idempotent on retries via the unique session id).
+        const lic = (COURSES[courseId] && COURSES[courseId].license) || { days: 365 };
+        const { data: have } = await db.from("facility_licenses").select("code").eq("stripe_session_id", cs.id).maybeSingle();
+        if (!have) {
+          const { error } = await db.from("facility_licenses").insert({
+            code: "FAC-" + randomBytes(4).toString("hex").toUpperCase(),
+            course_id: courseId,
+            facility_name: String(cs.metadata.facility || "Facility").slice(0, 120),
+            status: "active",
+            buyer_id: cs.client_reference_id,
+            buyer_email: cs.customer_email || cs.customer_details?.email || null,
+            stripe_session_id: cs.id,
+            stripe_payment_intent_id: typeof cs.payment_intent === "string" ? cs.payment_intent : cs.payment_intent?.id,
+            valid_until: new Date(Date.now() + lic.days * 86400000).toISOString(),
+          });
+          if (error) throw error;
+        }
+      } else if (courseId && cs.payment_status === "paid" && cs.client_reference_id && seats > 1) {
         // Group order: one redeemable code per seat (idempotent on retries).
         const { data: have } = await db.from("course_seats").select("code").eq("stripe_session_id", cs.id);
         const need = seats - ((have && have.length) || 0);
@@ -67,6 +85,8 @@ export default async (req) => {
         if (e2) throw e2;
         const { error: e3 } = await db.from("course_seats").update({ status: "refunded" }).eq("stripe_payment_intent_id", pi);
         if (e3) throw e3;
+        const { error: e4 } = await db.from("facility_licenses").update({ status: "refunded" }).eq("stripe_payment_intent_id", pi);
+        if (e4) throw e4;
       }
     }
   } catch (e) {

@@ -181,3 +181,6 @@ alter table public.question_vetting enable row level security;
 grant all on public.question_vetting to service_role;
 
 -- 11. Learner problem reports and 12. topic concept notes: see supabase/chp-bank-update-2.sql
+
+-- 14. Facility licenses (unlimited staff at one facility for 12 months) and who has redeemed each one.
+-- See supabase/facility-license.sql for the statements; written only by the server.
