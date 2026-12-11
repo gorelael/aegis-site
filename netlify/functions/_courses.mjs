@@ -8,7 +8,7 @@ export const COURSES = {
   "dot-ram": { name: "DOT Hazmat Shipper Training: Radioactive Materials", price: 14900, days: 365, path: "/courses/dot-ram/", page: "dot-ram", sellable: true },
   "rpt": { name: "Radiopharmaceutical Therapy Safety for Clinical and Outpatient Staff", price: 15000, days: 365, path: "/courses/rpt/", page: "rpt", sellable: true },
   // license: optional facility license (unlimited staff at one facility for its term). cert: course_id recorded on completions.
-  "anc": { name: "Radiation Safety for Hospital Ancillary Staff", price: 4900, days: 365, path: "/courses/anc/", page: "anc", sellable: true, cert: "AEGIS-ANC", license: { price: 75000, days: 365 } },
+  "anc": { name: "Radiation Safety for Hospital Ancillary Staff", price: 5000, days: 365, path: "/courses/anc/", page: "anc", sellable: true, cert: "AEGIS-ANC", license: { price: 75000, days: 365 } },
   "rso": { name: "The Medical RSO: Running a Radiation Safety Program", price: 25000, days: 365, path: "/courses/rso/", page: "rso", sellable: true },
   // Downloadable document package: one license per facility, 12 months of downloads and updates.
   "rso-pkg": { name: "RSO Program Package: Radiation Safety Program Templates", price: 39900, days: 365, path: "/courses/rso-pkg/", kind: "download", sellable: true },
