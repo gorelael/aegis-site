@@ -1,7 +1,7 @@
 // Lists and delivers the files of a purchased document package to a signed-in buyer (or an administrator).
 // GET /api/download?id=rso-pkg          -> { files: [{ i, name }], access, open } or 402 with price
 // GET /api/download?id=rso-pkg&f=<i>    -> the file itself
-import { admin, json, userFrom, isAdminEmail } from "./_shared.mjs";
+import { admin, json, userFrom, isAdminEmail, isTesterEmail } from "./_shared.mjs";
 import { COURSES } from "./_courses.mjs";
 import RSO_PKG from "./_pkg-rso.mjs";
 const PKGS = { "rso-pkg": RSO_PKG };
@@ -14,7 +14,7 @@ export default async (req) => {
   if (!c || c.kind !== "download" || !files) return json({ error: "Unknown package." }, 404);
   const user = await userFrom(req);
   if (!user) return json({ error: "Please sign in first." }, 401);
-  let access = isAdminEmail(user.email) ? { admin: true } : null;
+  let access = isAdminEmail(user.email) ? { admin: true } : isTesterEmail(user.email) ? { tester: true } : null;
   if (!access) {
     const { data, error } = await admin().from("course_purchases").select("access_until")
       .eq("user_id", user.id).eq("course_id", id).eq("status", "active").gt("access_until", new Date().toISOString())

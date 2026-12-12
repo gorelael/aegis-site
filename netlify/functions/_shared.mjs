@@ -45,6 +45,11 @@ export async function saveSubscription(sub, userId) {
   }
 }
 
+// Tester accounts (comma-separated TESTER_EMAILS): see every course and package as a customer would,
+// and may use test-mode checkout, but get no owner or admin pages. Remove an email to end access.
+export const isTesterEmail = (email) =>
+  (process.env.TESTER_EMAILS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)
+    .includes(String(email || "").toLowerCase());
 // Owner accounts (comma-separated ADMIN_EMAILS; defaults to the business inbox).
 export const isAdminEmail = (email) =>
   (process.env.ADMIN_EMAILS || "info@aegishealthphysics.com").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)

@@ -1,5 +1,5 @@
 // Starts a Stripe Checkout for the one-time purchase.
-import { stripe, admin, siteUrl, json, userFrom, env, isAdminEmail } from "./_shared.mjs";
+import { stripe, admin, siteUrl, json, userFrom, env, isAdminEmail, isTesterEmail } from "./_shared.mjs";
 import { COURSES, MAX_SEATS, unitPrice } from "./_courses.mjs";
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
@@ -9,7 +9,7 @@ export default async (req) => {
   const db = admin();
   const body = await req.json().catch(() => ({}));
   // While Stripe is in test mode, only owner accounts may check out, so no one unlocks anything with a test card.
-  if (!String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live") && !isAdminEmail(user.email))
+  if (!String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live") && !isAdminEmail(user.email) && !isTesterEmail(user.email))
     return json({ error: "Purchases open in early January 2027. We will email you the day they open." }, 503);
   if (body.course) {
     const c = COURSES[body.course];

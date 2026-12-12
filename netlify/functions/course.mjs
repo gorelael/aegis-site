@@ -1,5 +1,5 @@
 // Delivers a paid course page to a signed-in buyer (or an administrator).
-import { admin, json, userFrom, isAdminEmail } from "./_shared.mjs";
+import { admin, json, userFrom, isAdminEmail, isTesterEmail } from "./_shared.mjs";
 import { COURSES } from "./_courses.mjs";
 import DOT_RAM from "./_course-dot-ram.mjs";
 import XRAY from "./_course-xray.mjs";
@@ -15,7 +15,7 @@ export default async (req) => {
   if (!c || !PAGES[c.page]) return json({ error: "Unknown course." }, 404);
   const user = await userFrom(req);
   if (!user) return json({ error: "Please sign in first." }, 401);
-  let access = isAdminEmail(user.email) ? { admin: true } : null;
+  let access = isAdminEmail(user.email) ? { admin: true } : isTesterEmail(user.email) ? { tester: true } : null;
   if (!access) {
     const { data, error } = await admin().from("course_purchases").select("access_until")
       .eq("user_id", user.id).eq("course_id", id).eq("status", "active").gt("access_until", new Date().toISOString())
