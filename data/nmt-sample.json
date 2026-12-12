@@ -26,7 +26,7 @@
     "May progress."
    ],
    "ref": [
-    "ACR Manual on Contrast Media (acr.org)"
+    "ACR Manual on Contrast Media, American College of Radiology (current edition)"
    ],
    "vizp": null
   },
@@ -147,8 +147,8 @@
     "Increases dose."
    ],
    "ref": [
-    "Bushberg JT, Seibert JA, Leidholdt EM, Boone JM. The Essential Physics of Medical Imaging, 4th ed. Wolters Kluwer; 2021",
-    "SNMMI Procedure Standards and Practice Guidelines (snmmi.org)"
+    "Boellaard R, et al. FDG PET/CT: EANM procedure guidelines for tumour imaging, version 2.0. Eur J Nucl Med Mol Imaging. 2015;42:328-354",
+    "Bushberg JT, Seibert JA, Leidholdt EM, Boone JM. The Essential Physics of Medical Imaging, 4th ed. Wolters Kluwer; 2021"
    ],
    "vizp": null
   },
@@ -194,22 +194,22 @@
    "q": "Which technique helps distinguish diaphragmatic attenuation from a true inferior wall defect?",
    "o": [
     "Prone imaging or CT-based attenuation correction",
-    "Acquiring with a coarse 32 x 32 matrix",
+    "Imaging the heart with a pinhole collimator",
     "Using a narrower 10% energy window",
     "Delaying the stress images to 24 hours",
-    "Imaging the heart with a pinhole collimator"
+    "Acquiring with a coarse 32 x 32 matrix"
    ],
    "a": 0,
    "ex": "In men especially, the diaphragm and abdominal contents attenuate inferior wall counts. Prone imaging shifts the heart and diaphragm, and attenuation correction compensates directly. A defect that resolves prone or with correction is likely artifact.",
    "why": [
     "Correct.",
-    "A coarser matrix loses resolution.",
+    "Pinhole collimators are not used for cardiac SPECT.",
     "Window size does not separate attenuation from defect.",
     "Tc-99m agents do not need 24-hour imaging.",
-    "Pinhole collimators are not used for cardiac SPECT."
+    "A coarser matrix loses resolution."
    ],
    "ref": [
-    "ASNC Imaging Guidelines for Nuclear Cardiology Procedures (asnc.org)"
+    "Dorbala S, et al. SPECT myocardial perfusion imaging guidelines: Instrumentation, acquisition, processing, and interpretation. J Nucl Cardiol. 2018;25:1784-1846"
    ],
    "vizp": null
   },
@@ -239,7 +239,7 @@
     "Tc-99m lasts hours."
    ],
    "ref": [
-    "SNMMI Procedure Standards and Practice Guidelines (snmmi.org)",
+    "Bluemel C, et al. EANM practice guidelines for lymphoscintigraphy and sentinel lymph node biopsy in melanoma. Eur J Nucl Med Mol Imaging. 2015;42:1750-1766",
     "Mettler FA, Guiberteau MJ. Essentials of Nuclear Medicine and Molecular Imaging, 7th ed. Elsevier; 2019"
    ],
    "vizp": null
@@ -270,7 +270,7 @@
     "Not related."
    ],
    "ref": [
-    "SNMMI Procedure Standards and Practice Guidelines (snmmi.org)"
+    "Maurer AH, et al. The SNMMI and EANM practice guideline for small-bowel and colon transit 1.0. J Nucl Med. 2013;54:2004-2013"
    ],
    "vizp": null
   },
@@ -300,8 +300,8 @@
     "That is MAA."
    ],
    "ref": [
-    "Mettler FA, Guiberteau MJ. Essentials of Nuclear Medicine and Molecular Imaging, 7th ed. Elsevier; 2019",
-    "Prescribing information (package insert) for the agent named (Technegas)"
+    "Prescribing information (package insert) for Technegas (technetium Tc 99m-labeled carbon inhalation aerosol)",
+    "Mettler FA, Guiberteau MJ. Essentials of Nuclear Medicine and Molecular Imaging, 7th ed. Elsevier; 2019"
    ],
    "vizp": null
   }
