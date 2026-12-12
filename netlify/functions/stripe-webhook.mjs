@@ -74,7 +74,7 @@ export default async (req) => {
           access_until: until,
         }, { onConflict: "stripe_session_id" });
         if (error) throw error;
-        if (!had) mail = { ...base, kind: COURSES[courseId] && COURSES[courseId].kind === "download" ? "download" : "course", until };
+        if (!had) mail = { ...base, kind: COURSES[courseId] && COURSES[courseId].kind === "download" ? "download" : COURSES[courseId] && COURSES[courseId].kind === "qbank" ? "qbank" : "course", until };
       } else if (cs.mode === "payment" && cs.payment_status === "paid" && cs.client_reference_id) {
         const until = new Date(Date.now() + accessDays() * 86400000).toISOString();
         const { data: had } = await db.from("subscriptions").select("stripe_payment_intent_id").eq("user_id", cs.client_reference_id).maybeSingle();

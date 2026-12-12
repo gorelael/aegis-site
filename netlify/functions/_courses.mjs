@@ -12,6 +12,8 @@ export const COURSES = {
   "rso": { name: "The Medical RSO: Running a Radiation Safety Program", price: 25000, days: 365, path: "/courses/rso/", page: "rso", sellable: true },
   // Downloadable document package: one license per facility, 12 months of downloads and updates.
   "rso-pkg": { name: "RSO Program Package: Radiation Safety Program Templates", price: 39900, days: 365, path: "/courses/rso-pkg/", kind: "download", sellable: true },
+  // Online question bank (one person per purchase); access is checked in the database by has_nmt_access().
+  "nmt-bank": { name: "Nuclear Medicine Technologist Exam Prep (ARRT(N) and NMTCB CNMT)", price: 15000, days: 183, path: "/nmt/app/", kind: "qbank", sellable: true },
   "fluoro": { name: "Fluoroscopy Radiation Safety for the Technologist", price: 15000, days: 365, path: "/courses/fluoro/", page: "fluoro", sellable: true },
   "xr-ga-med": xr("ga-med", "Georgia", "Medical", 15900, true),
   "xr-ga-dent": xr("ga-dent", "Georgia", "Dental", 15900, true),

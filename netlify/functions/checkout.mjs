@@ -33,17 +33,18 @@ export default async (req) => {
       return json({ url: session.url });
     }
     const seats = Math.floor(Number(body.seats) || 1);
+    if (c.kind === "qbank" && seats !== 1) return json({ error: "Each person needs their own access. For a class or program, email info@aegishealthphysics.com." }, 400);
     if (c.kind === "download" && seats !== 1) return json({ error: "The package is licensed per facility. Buy one copy for each facility." }, 400);
     if (seats < 1 || seats > MAX_SEATS) return json({ error: `Choose 1 to ${MAX_SEATS} seats. For 11 or more, email info@aegishealthphysics.com for an invoice.` }, 400);
     if (seats === 1) {
       const { data: owned } = await db.from("course_purchases").select("id").eq("user_id", user.id).eq("course_id", body.course).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
-      if (owned && owned.length) return json({ error: "You already have this course. To buy for others, choose 2 or more seats." }, 409);
+      if (owned && owned.length) return json({ error: c.kind === "qbank" ? "You already have access. Refresh this page to start studying." : "You already have this course. To buy for others, choose 2 or more seats." }, 409);
     }
     const session = await s.checkout.sessions.create({
       mode: "payment",
       customer_email: user.email,
       client_reference_id: user.id,
-      line_items: [{ quantity: seats, price_data: { currency: "usd", unit_amount: unitPrice(c, seats), product_data: { name: c.name + (seats > 1 ? " (group seat)" : ""), description: (seats > 1 ? "One seat per learner. You will get a seat code for each person. " : "") + "Self-paced online course, " + Math.round(c.days / 30.4) + " months of access, with certificate and training record." } } }],
+      line_items: [{ quantity: seats, price_data: { currency: "usd", unit_amount: unitPrice(c, seats), product_data: { name: c.name + (seats > 1 ? " (group seat)" : ""), description: c.kind === "qbank" ? "Online question bank: 1,000 questions in 5 full-length practice exams, " + Math.round(c.days / 30.4) + " months of access." : (seats > 1 ? "One seat per learner. You will get a seat code for each person. " : "") + "Self-paced online course, " + Math.round(c.days / 30.4) + " months of access, with certificate and training record." } } }],
       allow_promotion_codes: seats === 1,
       metadata: { course_id: body.course, supabase_user_id: user.id, seats: String(seats) },
       payment_intent_data: { metadata: { course_id: body.course, supabase_user_id: user.id, seats: String(seats) } },

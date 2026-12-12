@@ -10,7 +10,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const money = (cents) => "$" + (Number(cents || 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const day = (d) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/New_York" });
 
-// order: { to, kind: "course"|"seats"|"license"|"download"|"chp", courseId, amount, quantity, sessionId, codes, facility, until }
+// order: { to, kind: "course"|"seats"|"license"|"download"|"chp"|"qbank", courseId, amount, quantity, sessionId, codes, facility, until }
 export function buildOrderEmail(o) {
   const c = COURSES[o.courseId] || {};
   const name = o.kind === "chp" ? "CHP Part I Exam Prep (12 months)" : (c.name || "Your purchase") + (o.kind === "license" ? " (facility license)" : "");
@@ -32,7 +32,7 @@ export function buildOrderEmail(o) {
   } else if (o.kind === "download") {
     what = `<p>Your files are ready. Sign in with this email address to download them:</p>${button(url, "Download your files")}`;
     whatText = `Your files are ready. Sign in with this email address to download them: ${url}`;
-  } else if (o.kind === "chp") {
+  } else if (o.kind === "chp" || o.kind === "qbank") {
     what = `<p>Your access is active. Sign in with this email address to start studying:</p>${button(url, "Open the question bank")}`;
     whatText = `Your access is active. Sign in with this email address to start studying: ${url}`;
   } else if (o.kind === "seats") {

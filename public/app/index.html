@@ -173,14 +173,23 @@ VIZ.g=(host,p)=>{
   if(q.t==="table")fig.append(gTable(q));else fig.innerHTML=({line:gLine,bars:gBars,flow:gFlow,time:gTime})[q.t](q);host.append(fig)});
  if(p.cap)host.append(el("p","out",p.cap))};
 
-const DOMAINS={"1":"Measurements and Instrumentation","2":"Standards and Requirements","3":"Hazards Analysis and Controls","4":"Operations and Procedures","5":"Fundamentals and Education"};
+// Which question bank this page serves. CHP Part I by default; other banks set window.AEGIS_BANK before this script
+// (see scripts/build-nmt.mjs). Everything bank-specific lives here so one app serves every bank.
+const BANK=Object.assign({key:"chp",name:"CHP Part I",app:"/app/",sample:"/chp/sample/",
+  T:{questions:"questions",attempts:"attempts",flags:"flags",reports:"question_reports",notes:"topic_notes"},
+  rpc:"is_subscriber",untilRpc:null,checkout:null,examWord:"Exam",examFilter:"Original exam",
+  blueprint:"the ABHP Part I domain shares",subWord:"ABHP sub-area",search:"e.g. bioassay, GM, shielding",
+  examN:150,perQ:1.2,timedNote:"The real exam allows 3 hours for 150 questions, about 1.2 minutes each.",
+  sampleNote:"Free sample: 10 of the 1,200 questions. Your answers stay in this browser.",buy:"Get the full bank, $299",
+  pitch:`<h1>Unlock the full CHP Part I bank</h1><p>1,200 original questions in 8 full-length, blueprint-weighted exams, with worked math, why each option is right or wrong, references and visuals.</p><p style="font-size:22px;margin:16px 0"><b>$299</b> · one payment, 12 months of access</p>`},window.AEGIS_BANK||{});
+const DOMAINS=BANK.domains||{"1":"Measurements and Instrumentation","2":"Standards and Requirements","3":"Hazards Analysis and Controls","4":"Operations and Procedures","5":"Fundamentals and Education"};
 const L="abcde";
-const SUBS={"1.1":"Types of Measurements","1.2":"Selection of Instruments","1.3":"Analytical Techniques for Sampling","1.4":"Measurement Methods","1.5":"Interpretation and Reporting of Results","1.6":"Quality Control and Data Quality Objectives","1.7":"Instrument Calibration, Maintenance, and Performance Testing","2.1":"Maintenance of Licenses, Permits and Regulations","2.2":"History and Development","2.3":"Use and Application","2.4":"Types of Regulations","2.5":"Interpretation and Knowledge","3.1":"Hazard Identification","3.2":"Evaluate and Assess Significance/Consequence","3.3":"Devise and Implement Controls","3.4":"Types of Engineered Controls","3.5":"Designs and Specifications","3.6":"Selection and Evaluations","3.7":"Use and Operations","3.8":"Document and Communicate","4.1":"Standard Operating Practices and Procedures","4.2":"Emergency Response","4.3":"Basis for Operations and Program","4.4":"Program Types","4.5":"Records","5.1":"Skills of the Trade","5.2":"Types"};
+const SUBS=BANK.subs||{"1.1":"Types of Measurements","1.2":"Selection of Instruments","1.3":"Analytical Techniques for Sampling","1.4":"Measurement Methods","1.5":"Interpretation and Reporting of Results","1.6":"Quality Control and Data Quality Objectives","1.7":"Instrument Calibration, Maintenance, and Performance Testing","2.1":"Maintenance of Licenses, Permits and Regulations","2.2":"History and Development","2.3":"Use and Application","2.4":"Types of Regulations","2.5":"Interpretation and Knowledge","3.1":"Hazard Identification","3.2":"Evaluate and Assess Significance/Consequence","3.3":"Devise and Implement Controls","3.4":"Types of Engineered Controls","3.5":"Designs and Specifications","3.6":"Selection and Evaluations","3.7":"Use and Operations","3.8":"Document and Communicate","4.1":"Standard Operating Practices and Procedures","4.2":"Emergency Response","4.3":"Basis for Operations and Program","4.4":"Program Types","4.5":"Records","5.1":"Skills of the Trade","5.2":"Types"};
 const subName=c=>c+" "+(SUBS[c]||"");
 const root=document.getElementById("app");
 let sb=null,session=null,state={};
 // The free sample page sets window.AEGIS_DEMO with 10 questions and a browser-only data store; the app is otherwise identical.
-const DEMO=window.AEGIS_DEMO||null,MIN_READY=DEMO?5:25,FKEY=DEMO?"chpSampleF":"chpF",examLabel=e=>DEMO?"Sample":"Exam "+e;
+const DEMO=window.AEGIS_DEMO||null,MIN_READY=DEMO?5:25,FKEY=DEMO?BANK.key+"SampleF":BANK.key+"F",examLabel=e=>DEMO?"Sample":BANK.examWord+" "+e;
 const h=(tag,cls,txt)=>el(tag,cls,txt);
 function clear(){root.innerHTML="";window.scrollTo({top:0})}
 function msg(text,err){const m=h("p","msg"+(err?" err":""),text);return m}
@@ -199,11 +208,11 @@ async function route(){
   const p=new URLSearchParams(location.search);
   let paid=await isPaid();
   if(!paid&&p.get("checkout")==="success"){clear();root.append(msg("Payment received. Activating your account…"));for(let k=0;k<12&&!paid;k++){await new Promise(r=>setTimeout(r,2500));paid=await isPaid()}}
-  if(p.get("checkout"))history.replaceState(null,"","/app/");
+  if(p.get("checkout"))history.replaceState(null,"",BANK.app);
   if(!paid)return showSubscribe();
   showDashboard();
 }
-async function isPaid(){const {data,error}=await sb.rpc("is_subscriber");return !error&&data===true}
+async function isPaid(){const {data,error}=await sb.rpc(BANK.rpc);return !error&&data===true}
 
 function showAuth(mode){
   clear();const pnl=h("div","panel");root.append(pnl);
@@ -212,8 +221,8 @@ function showAuth(mode){
   const go=h("button","btn",mode==="up"?"Create account":mode==="reset"?"Send reset link":"Sign in");go.type="submit";f.append(go);pnl.append(f);
   const out=h("div");pnl.append(out);
   f.onsubmit=async e=>{e.preventDefault();out.innerHTML="";go.disabled=true;const em=f.querySelector("#em").value.trim(),pw=f.querySelector("#pw")?.value;
-    let r;if(mode==="up")r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+"/app/"}});
-    else if(mode==="reset")r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/app/"});
+    let r;if(mode==="up")r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+BANK.app}});
+    else if(mode==="reset")r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+BANK.app});
     else r=await sb.auth.signInWithPassword({email:em,password:pw});
     go.disabled=false;
     if(r.error)return out.append(msg(r.error.message,true));
@@ -222,35 +231,36 @@ function showAuth(mode){
   const sw=h("p");const a=h("button","link",mode==="in"?"New here? Create an account":"Already have an account? Sign in");a.onclick=()=>showAuth(mode==="in"?"up":"in");sw.append(a);
   if(mode==="in"){const r=h("button","link","Forgot password?");r.style.marginLeft="16px";r.onclick=()=>showAuth("reset");sw.append(r)}
   pnl.append(sw);
-  const s=h("p",null,"");s.innerHTML='Just looking? <a href="/chp/sample/">Try 10 free sample questions</a>.';pnl.append(s);
+  const s=h("p",null,"");s.innerHTML=`Just looking? <a href="${BANK.sample}">Try 10 free sample questions</a>.`;pnl.append(s);
 }
 function showNewPassword(){clear();const pnl=h("div","panel");root.append(pnl);pnl.append(h("h1",null,"Choose a new password"));
   const f=h("form","auth");f.innerHTML='<label for="pw">New password</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required>';const b=h("button","btn","Save password");b.type="submit";f.append(b);pnl.append(f);const out=h("div");pnl.append(out);
   f.onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:f.querySelector("#pw").value});if(error)return out.append(msg(error.message,true));route()}}
-function topBar(){if(DEMO){const t=h("div","top demo");t.append(h("span",null,"Free sample: 10 of the 1,200 questions. Your answers stay in this browser."));const a=h("a",null,"Get the full bank, $299");a.href="/chp/";t.append(a);return t}
+function topBar(){if(DEMO){const t=h("div","top demo");t.append(h("span",null,BANK.sampleNote));const a=h("a",null,BANK.buy);a.href=BANK.page||"/chp/";t.append(a);return t}
   const t=h("div","top");const who=h("span",null,"Signed in as "+session.user.email);t.append(who);const r=h("span");
-  sb.from("subscriptions").select("status,current_period_end").maybeSingle().then(({data})=>{if(data?.status==="active"&&data.current_period_end)who.textContent+=" · Access through "+new Date(data.current_period_end).toLocaleDateString()});
+  if(BANK.untilRpc)sb.rpc(BANK.untilRpc).then(({data})=>{if(data)who.textContent+=" · Access through "+new Date(data).toLocaleDateString()});
+  else sb.from("subscriptions").select("status,current_period_end").maybeSingle().then(({data})=>{if(data?.status==="active"&&data.current_period_end)who.textContent+=" · Access through "+new Date(data.current_period_end).toLocaleDateString()});
   const out=h("button","link","Sign out");out.onclick=()=>sb.auth.signOut();r.append(out);t.append(r);return t}
 function showSubscribe(){clear();root.append(topBar());const pnl=h("div","panel");root.append(pnl);
-  pnl.innerHTML=`<h1>Unlock the full CHP Part I bank</h1><p>1,200 original questions in 8 full-length, blueprint-weighted exams, with worked math, why each option is right or wrong, references and visuals.</p><p style="font-size:22px;margin:16px 0"><b>$299</b> · one payment, 12 months of access</p>`;
-  const b=h("button","btn","Buy access");const out=h("div");b.onclick=async()=>{b.disabled=true;try{location.href=(await api("/api/checkout")).url}catch(e){out.append(msg(e.message,true));b.disabled=false}};
-  pnl.append(b,out);const s=h("p");s.innerHTML='Want a look first? <a href="/chp/sample/">Try 10 free sample questions</a>.';pnl.append(s)}
+  pnl.innerHTML=BANK.pitch;
+  const b=h("button","btn","Buy access");const out=h("div");b.onclick=async()=>{b.disabled=true;try{location.href=(await api("/api/checkout","POST",BANK.checkout||undefined)).url}catch(e){out.append(msg(e.message,true));b.disabled=false}};
+  pnl.append(b,out);const s=h("p");s.innerHTML=`Want a look first? <a href="${BANK.sample}">Try 10 free sample questions</a>.`;pnl.append(s)}
 
 // ---- Analytics, reports and concept notes ----
-const WEIGHT={"1":25,"2":20,"3":20,"4":20,"5":15};
+const WEIGHT=BANK.weight||{"1":25,"2":20,"3":20,"4":20,"5":15};
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
-async function loadNotes(){if(state.notes)return;state.notes=new Map();try{const {data,error}=await sb.from("topic_notes").select("topic,body,refs");if(!error)(data||[]).forEach(n=>state.notes.set(n.topic,n))}catch(e){}}
+async function loadNotes(){if(state.notes)return;state.notes=new Map();try{const {data,error}=await sb.from(BANK.T.notes).select("topic,body,refs");if(!error)(data||[]).forEach(n=>state.notes.set(n.topic,n))}catch(e){}}
 function noteBlock(code){const n=state.notes&&state.notes.get(code);if(!n)return null;const d=h("details","note");const s=h("summary",null,"Concept note: "+subName(code));d.append(s);
   String(n.body).split(/\n\s*\n/).forEach(p=>d.append(h("p",null,p.trim())));if((n.refs||[]).length){const r=h("p","refs","References: "+n.refs.join("; "));d.append(r)}return d}
 function reportBlock(q){if(DEMO)return document.createComment("");const w=h("div","report");const b=h("button","link","Report a problem with this question");w.append(b);
   b.onclick=()=>{b.remove();const l=h("label",null,"What looks wrong? For example, the keyed answer, a calculation, a reference or the wording.");l.htmlFor="rp";const t=h("textarea");t.id="rp";t.rows=3;t.maxLength=2000;
     const go=h("button","b2","Send report");const out=h("span","fine");go.onclick=async()=>{const m=t.value.trim();if(m.length<3){out.textContent=" Please describe the problem.";return}go.disabled=true;
-      const {error}=await sb.from("question_reports").insert({question_id:q.id,message:m});if(error){go.disabled=false;out.textContent=" Couldn't send it. Email info@aegishealthphysics.com instead."}else{w.innerHTML="";w.append(h("p","fine","Thanks. Your report was sent for review."))}};
+      const {error}=await sb.from(BANK.T.reports).insert({question_id:q.id,message:m});if(error){go.disabled=false;out.textContent=" Couldn't send it. Email info@aegishealthphysics.com instead."}else{w.innerHTML="";w.append(h("p","fine","Thanks. Your report was sent for review."))}};
     w.append(l,t,go,out);t.focus()};return w}
 function analytics(){const M=state.meta,wrap=h("div","an");
   const ans=M.filter(q=>state.last.has(q.id)),n=ans.length;
   // daily goal and streak
-  let goal=20;try{goal=+(localStorage.getItem("chpGoal")||20)}catch(e){}
+  let goal=20;try{goal=+(localStorage.getItem(BANK.key+"Goal")||20)}catch(e){}
   const today=dayKey(Date.now()),days=new Set(state.attempts.map(a=>dayKey(a.created_at)));
   const todayN=new Set(state.attempts.filter(a=>dayKey(a.created_at)===today).map(a=>a.question_id)).size;
   let streak=0;const d=new Date();if(!days.has(today))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){streak++;d.setDate(d.getDate()-1)}
@@ -261,13 +271,13 @@ function analytics(){const M=state.meta,wrap=h("div","an");
   if(n<MIN_READY){rd.append(h("p","big",n+" / "+MIN_READY),h("p","fine",`Answer ${MIN_READY-n} more question${MIN_READY-n===1?"":"s"} to see your readiness and domain scores.`))}
   else{let sw=0,sa=0;Object.keys(WEIGHT).forEach(k=>{if(byDom[k]){sw+=WEIGHT[k];sa+=WEIGHT[k]*byDom[k].c/byDom[k].n}});const r=sw?Math.round(sa/sw*100):0;
     const C=2*Math.PI*52;rd.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 128 128" width="140" height="140" role="img" aria-label="Readiness ${r} percent"><circle cx="64" cy="64" r="52" fill="none" stroke="#E9EEF3" stroke-width="12"/><circle cx="64" cy="64" r="52" fill="none" stroke="${r>=75?"#1d7a46":r>=60?"#E5AC00":"#b3261e"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*r/100} ${C}" transform="rotate(-90 64 64)"/><text x="64" y="70" text-anchor="middle" font-size="28" font-weight="700" fill="#0B2A4A">${r}%</text></svg>`);
-    rd.append(h("p","fine",`Accuracy weighted by the ABHP Part I domain shares, across the ${n} questions you've answered (your latest answer to each). An estimate of how prepared you are, not a prediction of passing.`))}
+    rd.append(h("p","fine",`Accuracy weighted by ${BANK.blueprint}, across the ${n} questions you've answered (your latest answer to each). An estimate of how prepared you are, not a prediction of passing.`))}
   // goal and streak
   const gs=h("div","an-card");top.append(gs);gs.append(h("h3",null,"Today"));
   gs.append(h("p","big",`${todayN} / ${goal}`),h("p","fine","questions answered today"));
   const gp=h("div","prog");const gi=h("i");gi.style.width=Math.min(100,Math.round(100*todayN/goal))+"%";gp.append(gi);gs.append(gp);
   gs.append(h("p","big2",`${streak} day${streak===1?"":"s"}`),h("p","fine","study streak"));
-  const gl=h("label","fine","Daily goal ");const gsel=h("select");[10,20,30,50].forEach(v=>{const o=h("option",null,String(v));o.value=v;if(v===goal)o.selected=true;gsel.append(o)});gsel.onchange=()=>{try{localStorage.setItem("chpGoal",gsel.value)}catch(e){}showDashboard()};gl.append(gsel);gs.append(gl);
+  const gl=h("label","fine","Daily goal ");const gsel=h("select");[10,20,30,50].forEach(v=>{const o=h("option",null,String(v));o.value=v;if(v===goal)o.selected=true;gsel.append(o)});gsel.onchange=()=>{try{localStorage.setItem(BANK.key+"Goal",gsel.value)}catch(e){}showDashboard()};gl.append(gsel);gs.append(gl);
   if(n>=25){
     // domain bars
     const dm=h("div","an-card");wrap.append(dm);dm.append(h("h3",null,"Domain performance"));
@@ -278,8 +288,8 @@ function analytics(){const M=state.meta,wrap=h("div","an");
     // weak topics
     const tp={};ans.forEach(q=>{const o=tp[q.code]||(tp[q.code]={n:0,c:0,dom:q.code.split(".")[0]});o.n++;if(stat(q.id)==="ok")o.c++});
     const weak=Object.entries(tp).filter(([,o])=>o.n>=5).map(([t,o])=>[t,o,o.c/o.n]).filter(x=>x[2]<0.8).sort((a,b)=>a[2]-b[2]||b[1].n-a[1].n).slice(0,5);
-    const wk=h("div","an-card");wrap.append(wk);wk.append(h("h3",null,"Weak areas, by ABHP sub-area"));
-    if(!weak.length)wk.append(h("p","fine","No weak sub-areas yet: every ABHP sub-area with at least 5 answers is at 80% or better."));
+    const wk=h("div","an-card");wrap.append(wk);wk.append(h("h3",null,"Weak areas, by "+BANK.subWord));
+    if(!weak.length)wk.append(h("p","fine",`No weak areas yet: every ${BANK.subWord} with at least 5 answers is at 80% or better.`));
     weak.forEach(([t,o])=>{const r=h("div","an-weak");r.append(h("span",null,`${subName(t)} · ${Math.round(100*o.c/o.n)}% (${o.c} of ${o.n})`));
       const s=h("button","b2","Study this sub-area");s.onclick=()=>{Object.assign(state.F,{exam:"",dom:o.dom,sub:t,q:"",diff:"",status:""});try{localStorage.setItem(FKEY,JSON.stringify(state.F))}catch(e){}startCards(filtered(),0).then?.(()=>window.scrollTo(0,0));window.scrollTo(0,0)};r.append(s);
       if(state.notes&&state.notes.has(t)){const nb=noteBlock(t);r.append(nb)}wk.append(r)});
@@ -298,9 +308,9 @@ async function pageAll(mk){const out=[];for(let f=0;;f+=1000){const {data,error}
 async function loadBank(force){
   if(state.meta&&!force)return;
   const [meta,att,fl]=await Promise.all([
-    pageAll(()=>sb.from("questions").select("id,exam,seq,code,topic,diff").order("exam").order("seq")),
-    pageAll(()=>sb.from("attempts").select("question_id,exam,mode,correct,created_at").order("created_at")),
-    sb.from("flags").select("question_id")]);
+    pageAll(()=>sb.from(BANK.T.questions).select("id,exam,seq,code,topic,diff").order("exam").order("seq")),
+    pageAll(()=>sb.from(BANK.T.attempts).select("question_id,exam,mode,correct,created_at").order("created_at")),
+    sb.from(BANK.T.flags).select("question_id")]);
   state.meta=meta;state.byId=new Map(meta.map(q=>[q.id,q]));state.attempts=att;state.flagsOk=!fl.error;
   state.flags=new Set((fl.data||[]).map(x=>x.question_id));state.full=state.full||new Map();
   state.last=new Map();att.forEach(a=>state.last.set(a.question_id,a));
@@ -321,7 +331,7 @@ async function showDashboard(){
   clear();root.append(topBar());root.append(msg("Loading the question bank…"));
   try{await loadBank();await loadNotes()}catch(e){clear();root.append(topBar(),msg("Couldn't load the question bank. Please refresh.",true));return}
   clear();root.append(topBar());const F=state.F,M=state.meta;
-  root.append(h("h1",null,DEMO?"Free sample: CHP Part I question bank":"CHP Part I question bank"));
+  root.append(h("h1",null,(DEMO?"Free sample: ":"")+BANK.name+" question bank"));
   const seen=M.filter(q=>state.last.has(q.id)),okN=seen.filter(q=>stat(q.id)==="ok").length;
   root.append(h("p","fine",`${seen.length} of ${M.length} answered · ${seen.length?Math.round(100*okN/seen.length):0}% correct · ${state.flags.size} flagged`));
   const box=h("div","panel bank");root.append(box);
@@ -329,7 +339,7 @@ async function showDashboard(){
   const subs=[...new Set(M.filter(q=>!F.dom||q.code.split(".")[0]===F.dom).map(q=>q.code))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),diffs=[...new Set(M.map(q=>q.diff))].sort();
   if(F.sub&&!subs.includes(F.sub))F.sub="";
   const grid=h("div","fgrid");box.append(grid);
-  const sels=[selBox("fExam","Original exam",[["","All exams"],...exams.map(e=>[String(e),examLabel(e)])],F.exam),
+  const sels=[selBox("fExam",BANK.examFilter,[["","All exams"],...exams.map(e=>[String(e),examLabel(e)])],F.exam),
     selBox("fDom","Domain",[["","All domains"],...doms.map(d=>[d,DOMAINS[d]||"Domain "+d])],F.dom),
     selBox("fSub","Sub-area",[["","All sub-areas"],...subs.map(c=>[c,subName(c)])],F.sub),
     selBox("fDiff","Difficulty",[["","All"],...diffs.map(d=>[d,d])],F.diff),
@@ -337,7 +347,7 @@ async function showDashboard(){
     selBox("fSort","Sort",[["exam","Exam order"],["topic","Topic"],["diff","Difficulty"],["missed","Missed first"],["random","Random"]],F.sort)];
   const keys=["exam","dom","sub","diff","status","sort"];
   sels.forEach(([w,s],i)=>{grid.append(w);s.onchange=()=>{F[keys[i]]=s.value;if(keys[i]==="dom")F.sub="";if(s.value==="random")state.seed=Math.floor(Math.random()*2147483646)+1;try{localStorage.setItem(FKEY,JSON.stringify(F))}catch(e){}showDashboard()}});
-  const sw=h("div","fsel");const sl=h("label",null,"Search topics");sl.htmlFor="fQ";const si=h("input");si.id="fQ";si.type="search";si.value=F.q||"";si.placeholder="e.g. bioassay, GM, shielding";sw.append(sl,si);grid.append(sw);
+  const sw=h("div","fsel");const sl=h("label",null,"Search topics");sl.htmlFor="fQ";const si=h("input");si.id="fQ";si.type="search";si.value=F.q||"";si.placeholder=BANK.search;sw.append(sl,si);grid.append(sw);
   si.oninput=()=>{clearTimeout(si.t);si.t=setTimeout(()=>{F.q=si.value.trim();try{localStorage.setItem(FKEY,JSON.stringify(F))}catch(e){}showDashboard();const n=document.getElementById("fQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},450)};
   const list=filtered();state.list=list;
   const cnt=h("p","count",`${list.length} question${list.length===1?"":"s"} match.`);box.append(cnt);
@@ -346,13 +356,13 @@ async function showDashboard(){
   const reset=h("button","b2","Clear filters");reset.onclick=()=>{Object.assign(F,{exam:"",dom:"",sub:"",q:"",diff:"",status:"",sort:"exam"});try{localStorage.setItem(FKEY,JSON.stringify(F))}catch(e){}showDashboard()};
   act.append(fc,reset);
   const tx=h("div","timed");box.append(tx);tx.append(h("h3",null,"Timed exam from these questions"));
-  const n0=Math.min(150,list.length);
-  const ni=h("input");ni.type="number";ni.min=1;ni.max=list.length;ni.value=n0;ni.id="tN";const mi=h("input");mi.type="number";mi.min=1;mi.max=600;mi.value=Math.max(1,Math.round(n0*1.2));mi.id="tM";
-  ni.oninput=()=>{mi.value=Math.max(1,Math.round((+ni.value||0)*1.2))};
+  const n0=Math.min(BANK.examN,list.length);
+  const ni=h("input");ni.type="number";ni.min=1;ni.max=list.length;ni.value=n0;ni.id="tN";const mi=h("input");mi.type="number";mi.min=1;mi.max=600;mi.value=Math.max(1,Math.round(n0*BANK.perQ));mi.id="tM";
+  ni.oninput=()=>{mi.value=Math.max(1,Math.round((+ni.value||0)*BANK.perQ))};
   const l1=h("label",null,"Questions");l1.htmlFor="tN";const l2=h("label",null,"Minutes");l2.htmlFor="tM";
   const go=h("button","b1","Start timed exam");go.disabled=!list.length;go.onclick=()=>startExam(list,Math.max(1,Math.min(list.length,+ni.value||n0)),Math.max(1,+mi.value||60));
   const tr=h("div","trow");[l1,ni,l2,mi,go].forEach(x=>tr.append(x));tx.append(tr);
-  tx.append(h("p","fine","Answers stay hidden until you submit. The real exam allows 3 hours for 150 questions, about 1.2 minutes each. If you ask for fewer questions than match, a random set is drawn."));
+  tx.append(h("p","fine","Answers stay hidden until you submit. "+BANK.timedNote+" If you ask for fewer questions than match, a random set is drawn."));
   if(!state.flagsOk)box.append(h("p","fine","Flagging isn't available yet."));
   if(list.length){box.append(h("p","fine","Tap a number to open that question. Green: correct. Red: missed. Gold bar: flagged."));
     const g=h("div","grid150");list.forEach((q,i)=>{const s=stat(q.id),b=h("button",s==="ok"?"ok":s==="no"?"no":null,String(i+1));b.type="button";if(state.flags.has(q.id))b.classList.add("flag");b.title=`${examLabel(q.exam)} #${q.seq} · ${q.topic}`;b.onclick=()=>startCards(list,i);g.append(b)});box.append(g)}
@@ -360,10 +370,10 @@ async function showDashboard(){
     const t=h("table","dom");t.innerHTML="<tr><th>Timed exam</th><th>Score</th><th>%</th></tr>";[...runs].slice(-8).reverse().forEach(([d,r])=>{const row=h("tr");row.append(h("td",null,new Date(d).toLocaleDateString()),h("td",null,`${r.c}/${r.n}`),h("td",null,Math.round(100*r.c/r.n)+"%"));t.append(row)});
     root.append(h("h2",null,"Recent timed exams"),t)}
   root.append(h("h2",null,"Your progress"),analytics())}
-async function fetchFull(ids){const need=ids.filter(id=>!state.full.has(id));for(let i=0;i<need.length;i+=60){const {data,error}=await sb.from("questions").select("*").in("id",need.slice(i,i+60));if(error)throw error;data.forEach(q=>state.full.set(q.id,q))}}
+async function fetchFull(ids){const need=ids.filter(id=>!state.full.has(id));for(let i=0;i<need.length;i+=60){const {data,error}=await sb.from(BANK.T.questions).select("*").in("id",need.slice(i,i+60));if(error)throw error;data.forEach(q=>state.full.set(q.id,q))}}
 async function toggleFlag(id){if(!state.flagsOk)return;const on=state.flags.has(id);
-  if(on){state.flags.delete(id);const {error}=await sb.from("flags").delete().eq("question_id",id);if(error)state.flags.add(id)}
-  else{state.flags.add(id);const {error}=await sb.from("flags").insert({question_id:id});if(error)state.flags.delete(id)}}
+  if(on){state.flags.delete(id);const {error}=await sb.from(BANK.T.flags).delete().eq("question_id",id);if(error)state.flags.add(id)}
+  else{state.flags.add(id);const {error}=await sb.from(BANK.T.flags).insert({question_id:id});if(error)state.flags.delete(id)}}
 function startCards(list,k){state.run={mode:"practice",qs:list.slice()};showQ(k)}
 async function startExam(list,n,mins){let qs=list.length>n?shuffle(list,Math.floor(Math.random()*2147483646)+1).slice(0,n):list.slice();
   clear();root.append(msg("Preparing your exam…"));try{await fetchFull(qs.map(q=>q.id))}catch(e){clear();root.append(msg("Couldn't load the questions. Please refresh.",true));return}
@@ -388,7 +398,7 @@ async function showQ(k){
     const prior=state.last.get(q.id);if(prior){const p=h("p","fine",`You answered this before (${prior.correct?"correct":"missed"}). Answer again to update.`);root.insertBefore(p,box)}
     btns.forEach((b,i)=>b.onclick=async()=>{reveal(i);const correct=i===q.a;const row={question_id:q.id,exam:q.exam,mode:"practice",choice:i,correct};
       state.last.set(q.id,{...row,created_at:new Date().toISOString()});paintGrid();
-      const {error}=await sb.from("attempts").insert(row);if(error)root.insertBefore(msg("Your answer couldn't be saved. Check your connection.",true),nav);else state.attempts.push({...row,created_at:new Date().toISOString()})});
+      const {error}=await sb.from(BANK.T.attempts).insert(row);if(error)root.insertBefore(msg("Your answer couldn't be saved. Check your connection.",true),nav);else state.attempts.push({...row,created_at:new Date().toISOString()})});
     show=h("button","link","Show the answer without answering");show.onclick=()=>reveal(null);root.insertBefore(show,null);
   }else{
     if(R.ans[k]!=null)btns[R.ans[k]].classList.add("sel");
@@ -409,7 +419,7 @@ async function submitExam(timeUp){
   if(!timeUp&&!confirm(n<R.qs.length?`You've answered ${n} of ${R.qs.length}. Submit anyway?`:"Submit your exam?"))return;
   clearInterval(state.tick);const ts=new Date().toISOString();
   const rows=R.qs.map((mq,i)=>{const q=state.full.get(mq.id);return R.ans[i]==null?null:{question_id:q.id,exam:q.exam,mode:"exam",choice:R.ans[i],correct:R.ans[i]===q.a,created_at:ts}}).filter(Boolean);
-  if(rows.length){const {error}=await sb.from("attempts").insert(rows);if(error)alert("Your results couldn't be saved, but here is your score.");else{state.attempts.push(...rows);rows.forEach(r=>state.last.set(r.question_id,r))}}
+  if(rows.length){const {error}=await sb.from(BANK.T.attempts).insert(rows);if(error)alert("Your results couldn't be saved, but here is your score.");else{state.attempts.push(...rows);rows.forEach(r=>state.last.set(r.question_id,r))}}
   const mins=Math.round((Date.now()-R.start)/60000);R.mode="review";
   clear();root.append(h("h1",null,"Timed exam results"));if(timeUp)root.append(msg("Time ran out, so your exam was submitted."));
   const ok=rows.filter(r=>r.correct).length;root.append(h("p",null,`${ok} of ${R.qs.length} correct (${Math.round(100*ok/R.qs.length)}%) · ${mins} minutes`));
