@@ -10,7 +10,7 @@ export default async (req) => {
   const body = await req.json().catch(() => ({}));
   // While Stripe is in test mode, only owner accounts may check out, so no one unlocks anything with a test card.
   if (!String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live") && !isAdminEmail(user.email) && !isTesterEmail(user.email))
-    return json({ error: "Purchases open in early January 2027. We will email you the day they open." }, 503);
+    return json({ error: "Online purchase isn't open yet. Please email info@aegishealthphysics.com and we will get you set up." }, 503);
   if (body.course) {
     const c = COURSES[body.course];
     if (!c) return json({ error: "Unknown course." }, 400);

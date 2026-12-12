@@ -40,7 +40,7 @@ button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:
 <main class="cs">
   <div class="cs-hero">
     <div>
-      <span class="eyebrow">Opens early January 2027 · Georgia</span>
+      <span class="eyebrow">Georgia</span>
       <h1>Georgia X-ray Operator Training: Medical</h1>
       <p>Meets the six hours of operator instruction required by Georgia rule 111-8-90-.04 for anyone who operates an X-ray machine in a medical, chiropractic or podiatry office.</p>
       <ul class="cs-list">
@@ -111,10 +111,10 @@ async function seatTools(){
     document.getElementById("mine").innerHTML=`<div style="margin-top:14px;padding:12px;border-radius:8px;background:#F3F6F9"><b>Your seat codes</b><p class="fine" style="margin:4px 0 8px">Give one code to each learner. They create an account on this page and enter the code.</p><ul style="margin:0;padding-left:18px;font-size:14px">${list.map(x=>`<li><code>${esc(x.code)}</code> · ${x.status==="redeemed"?"used by "+esc(x.redeemed_email||""):x.status==="refunded"?"refunded":"available"}</li>`).join("")}</ul></div>`}catch(e){}
 }
 function soon(){
-  side.innerHTML=whoLine()+`<h2>Opens early January 2027</h2><div class="price">${money(PRICE)} <small>per person</small></div><p style="margin:0">Purchases open in early January. We will email you the day the course opens.</p><a class="bigbtn" style="display:grid;place-items:center;text-decoration:none" href="mailto:info@aegishealthphysics.com?subject=Notify%20me%3A%20Georgia%20X-ray%20Operator%20Training%3A%20Medical">Notify me at launch</a><p class="fine">Group pricing: 10% off 3 to 5 seats, 15% off 6 to 10. For 11 or more, email info@aegishealthphysics.com for an invoice at 20% off.</p><div id="seatbox"></div>`;bindOut();seatTools()}
+  side.innerHTML=whoLine()+`<h2>Get the course</h2><div class="price">${money(PRICE)} <small>per person</small></div><p style="margin:0">Online purchase isn't open yet. Email us and we'll get you enrolled.</p><a class="bigbtn" style="display:grid;place-items:center;text-decoration:none" href="mailto:info@aegishealthphysics.com?subject=Enrollment%3A%20Georgia%20X-ray%20Operator%20Training%3A%20Medical">Email us</a><p class="fine">Group pricing: 10% off 3 to 5 seats, 15% off 6 to 10. For 11 or more, email info@aegishealthphysics.com for an invoice at 20% off.</p><div id="seatbox"></div>`;bindOut();seatTools()}
 function auth(mode){
   const title=mode==="up"?"Create your account":mode==="reset"?"Reset your password":"Sign in";
-  side.innerHTML=`<h2>${title}</h2><div class="price">${money(PRICE)} <small>per person</small></div><p style="margin:0 0 4px">${mode==="up"?"Create an account now and you can buy and start the course the day it opens.":mode==="in"?"Sign in to buy or continue your course.":"We will email you a reset link."}</p>
+  side.innerHTML=`<h2>${title}</h2><div class="price">${money(PRICE)} <small>per person</small></div><p style="margin:0 0 4px">${mode==="up"?"Create an account to buy and start the course.":mode==="in"?"Sign in to buy or continue your course.":"We will email you a reset link."}</p>
   <form class="auth" id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>${mode==="reset"?"":`<label for="pw">Password</label><input id="pw" type="password" minlength="8" autocomplete="${mode==="up"?"new-password":"current-password"}" required>`}<button class="bigbtn" type="submit">${mode==="up"?"Create account":mode==="reset"?"Send reset link":"Sign in"}</button></form><div id="aout"></div>
   <p style="margin:10px 0 0">${mode==="up"?'<button class="link" data-m="in">Already have an account? Sign in</button>':'<button class="link" data-m="up">New here? Create an account</button>'}${mode==="in"?' &nbsp; <button class="link" data-m="reset">Forgot password?</button>':''}</p>`;
   side.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>auth(b.dataset.m));

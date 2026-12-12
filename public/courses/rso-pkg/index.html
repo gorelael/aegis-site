@@ -40,7 +40,7 @@ button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:
 <main class="cs">
   <div class="cs-hero">
     <div>
-      <span class="eyebrow">Opens early January 2027 · Editable Word templates</span>
+      <span class="eyebrow">Editable Word templates</span>
       <h1>RSO Program Package</h1>
       <p>The written radiation safety program a nuclear medicine clinic needs, ready to fill in. Five Word documents, every requirement cited to the rule behind it, written by a medical health physicist who runs these programs.</p>
       <ul class="cs-list">
@@ -114,10 +114,10 @@ function buy(cancelled){
     catch(e){document.getElementById("bout").innerHTML=msg(e.message,true);b.disabled=false;b.textContent="Buy now"}};
 }
 function soon(){
-  side.innerHTML=whoLine()+`<h2>Opens early January 2027</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0">Purchases open in early January. We will email you the day the package opens.</p><a class="bigbtn" style="display:grid;place-items:center;text-decoration:none" href="mailto:info@aegishealthphysics.com?subject=Notify%20me%3A%20RSO%20Program%20Package">Notify me at launch</a>`;bindOut()}
+  side.innerHTML=whoLine()+`<h2>Get the package</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0">Online purchase isn't open yet. Email us and we'll get you the files.</p><a class="bigbtn" style="display:grid;place-items:center;text-decoration:none" href="mailto:info@aegishealthphysics.com?subject=Enrollment%3A%20RSO%20Program%20Package">Email us</a>`;bindOut()}
 function auth(mode){
   const title=mode==="up"?"Create your account":mode==="reset"?"Reset your password":"Sign in";
-  side.innerHTML=`<h2>${title}</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0 0 4px">${mode==="up"?"Create an account now and you can buy and download the package the day it opens.":mode==="in"?"Sign in to buy or download your files.":"We will email you a reset link."}</p>
+  side.innerHTML=`<h2>${title}</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0 0 4px">${mode==="up"?"Create an account to buy and download the package.":mode==="in"?"Sign in to buy or download your files.":"We will email you a reset link."}</p>
   <form class="auth" id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>${mode==="reset"?"":`<label for="pw">Password</label><input id="pw" type="password" minlength="8" autocomplete="${mode==="up"?"new-password":"current-password"}" required>`}<button class="bigbtn" type="submit">${mode==="up"?"Create account":mode==="reset"?"Send reset link":"Sign in"}</button></form><div id="aout"></div>
   <p style="margin:10px 0 0">${mode==="up"?'<button class="link" data-m="in">Already have an account? Sign in</button>':'<button class="link" data-m="up">New here? Create an account</button>'}${mode==="in"?' &nbsp; <button class="link" data-m="reset">Forgot password?</button>':''}</p>`;
   side.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>auth(b.dataset.m));

@@ -63,7 +63,7 @@ section.grp.alt{background:#F3F6F9}
 </section>
 <nav class="aud" aria-label="Find training for your role">
   <div class="wrap">
-    <p class="open-note">All courses open for purchase in early January 2027. Pricing, including group and facility options, is on each course page.</p>
+    <p class="open-note">Pricing, including group and facility options, is on each course page.</p>
     <p class="aud-h">Find training for your role</p>
     <div class="aud-row">
       <a href="#xray">X-ray operators</a>
@@ -198,7 +198,7 @@ section.grp.alt{background:#F3F6F9}
     if(!li){const p=document.createElement("p");p.className="pk-hint";p.textContent="Pick your state to see the course built to your state's rule.";out.append(p);return}
     const a=li.querySelector("a");const h=document.createElement("h3");h.textContent=sS.value+": "+sT.value;
     const r=document.createElement("p");r.className="rule";r.textContent=li.dataset.rule;
-    const w=document.createElement("p");w.className="when";w.textContent=li.dataset.open?"Opens early January 2027":li.dataset.when;
+    const w=document.createElement("p");w.className="when";w.textContent=li.dataset.open?"":li.dataset.when;if(!w.textContent)w.hidden=true;
     const b=document.createElement("a");b.className="btn";b.href=a.getAttribute("href");b.textContent="Course details";
     out.append(h,r,w,b)}
   sS.onchange=fillTypes;sT.onchange=show;fillTypes();pk.hidden=false;

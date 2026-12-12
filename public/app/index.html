@@ -232,7 +232,7 @@ function topBar(){if(DEMO){const t=h("div","top demo");t.append(h("span",null,"F
   sb.from("subscriptions").select("status,current_period_end").maybeSingle().then(({data})=>{if(data?.status==="active"&&data.current_period_end)who.textContent+=" · Access through "+new Date(data.current_period_end).toLocaleDateString()});
   const out=h("button","link","Sign out");out.onclick=()=>sb.auth.signOut();r.append(out);t.append(r);return t}
 function showSubscribe(){clear();root.append(topBar());const pnl=h("div","panel");root.append(pnl);
-  pnl.innerHTML=`<h1>Unlock the full CHP Part I bank</h1><p>1,200 original questions in 8 full-length, blueprint-weighted exams, with worked math, why each option is right or wrong, references and visuals.</p><p style="font-size:22px;margin:16px 0"><b>$299</b> · one payment, 12 months of access</p><p class="msg">Purchases open in early January 2027. Your account is ready; we will email you the day it opens.</p>`;
+  pnl.innerHTML=`<h1>Unlock the full CHP Part I bank</h1><p>1,200 original questions in 8 full-length, blueprint-weighted exams, with worked math, why each option is right or wrong, references and visuals.</p><p style="font-size:22px;margin:16px 0"><b>$299</b> · one payment, 12 months of access</p>`;
   const b=h("button","btn","Buy access");const out=h("div");b.onclick=async()=>{b.disabled=true;try{location.href=(await api("/api/checkout")).url}catch(e){out.append(msg(e.message,true));b.disabled=false}};
   pnl.append(b,out);const s=h("p");s.innerHTML='Want a look first? <a href="/chp/sample/">Try 10 free sample questions</a>.';pnl.append(s)}
 
