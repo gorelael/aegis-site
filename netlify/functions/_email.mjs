@@ -1,0 +1,87 @@
+// Order confirmation emails, sent through Resend (https://resend.com) after a paid checkout.
+// Needs RESEND_API_KEY in Netlify. EMAIL_FROM is optional (defaults to orders@ on the site's domain).
+// Never throws: a failed email is logged and must not make Stripe retry the webhook.
+import { COURSES } from "./_courses.mjs";
+
+const SITE = () => process.env.SITE_URL || process.env.URL || "https://aegishealthphysics.com";
+const FROM = () => process.env.EMAIL_FROM || "Aegis Health Physics <orders@aegishealthphysics.com>";
+const REPLY = "info@aegishealthphysics.com";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (cents) => "$" + (Number(cents || 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const day = (d) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/New_York" });
+
+// order: { to, kind: "course"|"seats"|"license"|"download"|"chp", courseId, amount, quantity, sessionId, codes, facility, until }
+export function buildOrderEmail(o) {
+  const c = COURSES[o.courseId] || {};
+  const name = o.kind === "chp" ? "CHP Part I Exam Prep (12 months)" : (c.name || "Your purchase") + (o.kind === "license" ? " (facility license)" : "");
+  const url = SITE() + (o.kind === "chp" ? "/app/" : c.path || "/");
+  const ref = String(o.sessionId || "").slice(-10).toUpperCase();
+  const rows = [
+    ["Item", name + (o.kind === "seats" ? ` × ${o.quantity} seats` : "")],
+    ["Amount paid", money(o.amount)],
+    ["Date", day(Date.now())],
+    ["Order reference", ref],
+  ];
+  if (o.facility) rows.splice(1, 0, ["Facility", o.facility]);
+  if (o.until) rows.push([o.kind === "license" ? "License valid through" : "Access through", day(o.until)]);
+
+  let what = "", whatText = "";
+  if (o.kind === "course") {
+    what = `<p>You're enrolled. Sign in with this email address to start:</p>${button(url, "Start the course")}`;
+    whatText = `You're enrolled. Sign in with this email address to start: ${url}`;
+  } else if (o.kind === "download") {
+    what = `<p>Your files are ready. Sign in with this email address to download them:</p>${button(url, "Download your files")}`;
+    whatText = `Your files are ready. Sign in with this email address to download them: ${url}`;
+  } else if (o.kind === "chp") {
+    what = `<p>Your access is active. Sign in with this email address to start studying:</p>${button(url, "Open the question bank")}`;
+    whatText = `Your access is active. Sign in with this email address to start studying: ${url}`;
+  } else if (o.kind === "seats") {
+    const list = (o.codes || []).map((x) => `<li style="font-family:Consolas,monospace;font-size:16px;margin:4px 0">${esc(x)}</li>`).join("");
+    what = `<p><b>Your seat codes.</b> Give one code to each person. Each code unlocks the course for one person.</p><ol>${list}</ol>
+      <p><b>How each person redeems a code:</b> go to <a href="${url}">${esc(url)}</a>, create an account with their own email address, and enter the code on that page.</p>
+      <p>You can see these codes and which ones have been used at any time: <a href="${url}?seats=1">${esc(url)}?seats=1</a></p>`;
+    whatText = `Your seat codes (one per person):\n${(o.codes || []).join("\n")}\n\nHow each person redeems a code: go to ${url}, create an account with their own email address, and enter the code.\nSee your codes any time: ${url}?seats=1`;
+  } else if (o.kind === "license") {
+    what = `<p><b>Your facility code</b></p><p style="font-family:Consolas,monospace;font-size:22px;font-weight:700;letter-spacing:1px;margin:6px 0 14px">${esc((o.codes || [])[0])}</p>
+      <p>Share this one code with everyone at ${esc(o.facility || "your facility")} who needs the training. Any number of staff can use it until the license ends.</p>
+      <p><b>How staff redeem it:</b> go to <a href="${url}">${esc(url)}</a>, create an account with their own email address, and enter the code in "Have a seat or facility code?".</p>
+      <p>Your roster shows who has started and finished, with certificate numbers for your training records: <a href="${url}?seats=1">${esc(url)}?seats=1</a></p>`;
+    whatText = `Your facility code: ${(o.codes || [])[0]}\n\nShare it with everyone at ${o.facility || "your facility"} who needs the training. How staff redeem it: go to ${url}, create an account with their own email address, and enter the code.\nYour roster: ${url}?seats=1`;
+  }
+
+  const table = rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#5C6B7A;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;color:#0B2A4A;font-weight:600">${esc(v)}</td></tr>`).join("");
+  const html = `<!doctype html><html><body style="margin:0;background:#F3F6F9;font-family:Arial,Helvetica,sans-serif;color:#263746">
+  <div style="max-width:600px;margin:0 auto;padding:24px">
+    <div style="background:#0B2A4A;color:#fff;padding:18px 24px;border-radius:10px 10px 0 0;border-bottom:4px solid #E5AC00"><b style="font-size:18px">Aegis Health Physics</b></div>
+    <div style="background:#fff;padding:24px;border-radius:0 0 10px 10px;font-size:16px;line-height:1.5">
+      <h1 style="font-size:22px;color:#0B2A4A;margin:0 0 12px">Thank you for your order</h1>
+      <table style="border-collapse:collapse;margin:0 0 18px;font-size:15px">${table}</table>
+      ${what}
+      <p style="font-size:14px;color:#5C6B7A;margin-top:24px">Questions? Reply to this email or write to ${REPLY}. Refunds follow the policy at <a href="${SITE()}/education/#refunds">${SITE()}/education/#refunds</a>.</p>
+    </div>
+    <p style="font-size:12px;color:#5C6B7A;text-align:center;margin-top:12px">Aegis Health Physics · Knoxville, Tennessee · ${REPLY}</p>
+  </div></body></html>`;
+  const text = `Thank you for your order\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${whatText}\n\nQuestions? Reply to this email or write to ${REPLY}.\nAegis Health Physics, Knoxville, Tennessee`;
+  return { subject: o.kind === "seats" || o.kind === "license" ? `Your Aegis order and ${o.kind === "license" ? "facility code" : "seat codes"}` : "Your Aegis Health Physics order", html, text };
+}
+
+function button(href, label) {
+  return `<p style="margin:16px 0"><a href="${href}" style="display:inline-block;background:#E5AC00;color:#0B2A4A;font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none">${esc(label)}</a></p>`;
+}
+
+export async function sendOrderEmail(o) {
+  try {
+    if (!o.to) return;
+    const key = process.env.RESEND_API_KEY;
+    const m = buildOrderEmail(o);
+    if (!key) { console.log(JSON.stringify({ event: "order_email_skipped", reason: "no RESEND_API_KEY", to: o.to, kind: o.kind })); return; }
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + key, "content-type": "application/json", "Idempotency-Key": "order-" + o.sessionId },
+      body: JSON.stringify({ from: FROM(), to: [o.to], reply_to: REPLY, subject: m.subject, html: m.html, text: m.text }),
+    });
+    if (!r.ok) console.error("order email failed", r.status, await r.text());
+  } catch (e) {
+    console.error("order email error", e);
+  }
+}

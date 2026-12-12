@@ -2,6 +2,7 @@
 import { stripe, env, json, admin } from "./_shared.mjs";
 import { randomBytes } from "node:crypto";
 import { COURSES } from "./_courses.mjs";
+import { sendOrderEmail } from "./_email.mjs";
 const accessDays = () => Number(process.env.ACCESS_DAYS || 365);
 export default async (req) => {
   const s = stripe();
@@ -13,18 +14,22 @@ export default async (req) => {
     return json({ error: `Bad signature: ${e.message}` }, 400);
   }
   const db = admin();
+  let mail = null; // order confirmation, sent once per newly fulfilled order
   try {
     if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
       const cs = event.data.object;
       const courseId = cs.metadata && cs.metadata.course_id;
       const seats = Number((cs.metadata && cs.metadata.seats) || 1);
+      const base = { to: cs.customer_email || cs.customer_details?.email || null, courseId, amount: cs.amount_total, sessionId: cs.id };
       if (courseId && cs.payment_status === "paid" && cs.client_reference_id && cs.metadata.license === "1") {
         // Facility license: one shareable code (idempotent on retries via the unique session id).
         const lic = (COURSES[courseId] && COURSES[courseId].license) || { days: 365 };
         const { data: have } = await db.from("facility_licenses").select("code").eq("stripe_session_id", cs.id).maybeSingle();
         if (!have) {
+          const code = "FAC-" + randomBytes(4).toString("hex").toUpperCase();
+          const validUntil = new Date(Date.now() + lic.days * 86400000).toISOString();
           const { error } = await db.from("facility_licenses").insert({
-            code: "FAC-" + randomBytes(4).toString("hex").toUpperCase(),
+            code,
             course_id: courseId,
             facility_name: String(cs.metadata.facility || "Facility").slice(0, 120),
             status: "active",
@@ -32,9 +37,10 @@ export default async (req) => {
             buyer_email: cs.customer_email || cs.customer_details?.email || null,
             stripe_session_id: cs.id,
             stripe_payment_intent_id: typeof cs.payment_intent === "string" ? cs.payment_intent : cs.payment_intent?.id,
-            valid_until: new Date(Date.now() + lic.days * 86400000).toISOString(),
+            valid_until: validUntil,
           });
           if (error) throw error;
+          mail = { ...base, kind: "license", codes: [code], facility: String(cs.metadata.facility || ""), until: validUntil };
         }
       } else if (courseId && cs.payment_status === "paid" && cs.client_reference_id && seats > 1) {
         // Group order: one redeemable code per seat (idempotent on retries).
@@ -49,9 +55,15 @@ export default async (req) => {
           stripe_session_id: cs.id,
           stripe_payment_intent_id: typeof cs.payment_intent === "string" ? cs.payment_intent : cs.payment_intent?.id,
         });
-        if (rows.length) { const { error } = await db.from("course_seats").insert(rows); if (error) throw error; }
+        if (rows.length) {
+          const { error } = await db.from("course_seats").insert(rows); if (error) throw error;
+          const { data: all } = await db.from("course_seats").select("code").eq("stripe_session_id", cs.id);
+          mail = { ...base, kind: "seats", quantity: seats, codes: (all || rows).map((r) => r.code) };
+        }
       } else if (courseId && cs.payment_status === "paid" && cs.client_reference_id) {
         const days = (COURSES[courseId] && COURSES[courseId].days) || 365;
+        const { data: had } = await db.from("course_purchases").select("id").eq("stripe_session_id", cs.id).maybeSingle();
+        const until = new Date(Date.now() + days * 86400000).toISOString();
         const { error } = await db.from("course_purchases").upsert({
           user_id: cs.client_reference_id,
           course_id: courseId,
@@ -59,11 +71,14 @@ export default async (req) => {
           stripe_payment_intent_id: typeof cs.payment_intent === "string" ? cs.payment_intent : cs.payment_intent?.id,
           amount_paid: cs.amount_total,
           status: "active",
-          access_until: new Date(Date.now() + days * 86400000).toISOString(),
+          access_until: until,
         }, { onConflict: "stripe_session_id" });
         if (error) throw error;
+        if (!had) mail = { ...base, kind: COURSES[courseId] && COURSES[courseId].kind === "download" ? "download" : "course", until };
       } else if (cs.mode === "payment" && cs.payment_status === "paid" && cs.client_reference_id) {
         const until = new Date(Date.now() + accessDays() * 86400000).toISOString();
+        const { data: had } = await db.from("subscriptions").select("stripe_payment_intent_id").eq("user_id", cs.client_reference_id).maybeSingle();
+        const pi = typeof cs.payment_intent === "string" ? cs.payment_intent : cs.payment_intent?.id;
         const { error } = await db.from("subscriptions").upsert({
           user_id: cs.client_reference_id,
           stripe_customer_id: typeof cs.customer === "string" ? cs.customer : cs.customer?.id,
@@ -74,6 +89,7 @@ export default async (req) => {
           updated_at: new Date().toISOString(),
         });
         if (error) throw error;
+        if (!had || had.stripe_payment_intent_id !== pi) mail = { ...base, courseId: null, kind: "chp", until };
       }
     } else if (event.type === "charge.refunded") {
       const ch = event.data.object;
@@ -93,6 +109,7 @@ export default async (req) => {
     console.error(e);
     return json({ error: "Handler failed" }, 500); // Stripe will retry
   }
+  if (mail) await sendOrderEmail(mail);
   return json({ received: true });
 };
 export const config = { path: "/api/stripe-webhook" };
