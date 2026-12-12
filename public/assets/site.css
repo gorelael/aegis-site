@@ -19,6 +19,7 @@ header.site nav a[aria-current]{border-bottom:3px solid #E5AC00}
 .door .who{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5C6B7A}
 .door .name{font-size:30px;font-weight:700;color:#0B2A4A}
 .door ul{margin:0;padding-left:18px;font-size:15px}
+.door .grp{font-size:14px;font-weight:700;color:#0B2A4A;margin-top:6px}.door .fine-door{font-size:14px;color:#5C6B7A}
 .door .go{font-weight:700;color:#163d66;margin-top:auto}
 .door:hover .go{text-decoration:underline}
 section.block{padding:64px 24px 8px}
