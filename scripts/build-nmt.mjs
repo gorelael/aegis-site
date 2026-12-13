@@ -16,9 +16,9 @@ const BANK = {
   blueprint: "the ARRT 2027 content weights", subWord: "topic area", search: "e.g. HIDA, dose calibrator, PSMA",
   examN: 200, perQ: 0.9,
   timedNote: "The ARRT exam allows 3.5 hours for 230 questions, about 0.9 minutes each.",
-  sampleNote: "Free sample: 10 of the 1,000 questions. Your answers stay in this browser.",
+  sampleNote: "Free sample: 10 of the 1,171 questions. Your answers stay in this browser.",
   buy: "Get the full bank, $150",
-  pitch: `<h1>Unlock the full nuclear medicine bank</h1><p>1,000 original questions in 5 full-length practice exams, weighted to the 2027 ARRT nuclear medicine content specifications, with why each option is right or wrong and references.</p><p style="font-size:22px;margin:16px 0"><b>$150</b> · one payment, 6 months of access</p>`,
+  pitch: `<h1>Unlock the full nuclear medicine bank</h1><p>1,171 original questions in 5 full-length practice exams, built on the 2027 ARRT nuclear medicine content specifications with added depth for the NMTCB CNMT. Each question explains why every option is right or wrong, with references.</p><p style="font-size:22px;margin:16px 0"><b>$150</b> · one payment, 6 months of access</p>`,
   domains: { "1": "Patient Care", "2": "Safety", "3": "Image Production", "4": "Procedures" },
   subs: {
     "1.1": "Ethics, law and professional practice", "1.2": "Patient communication, preparation and history",
@@ -86,7 +86,7 @@ window.AEGIS_DEMO={client:{from,rpc:()=>Promise.resolve({data:false,error:null})
 let sample = base(app)
   .replace(/<title>[^<]*<\/title>/, "<title>Free nuclear medicine technologist sample: 10 questions | Aegis Health Physics</title>")
   .replace('<meta name="robots" content="noindex">',
-    '<meta name="description" content="Try 10 free nuclear medicine technologist (ARRT(N) and NMTCB CNMT) practice questions in the same study app as the full 1,000-question bank: filters, flashcards with explanations, timed exams and progress tracking.">')
+    '<meta name="description" content="Try 10 free nuclear medicine technologist (ARRT(N) and NMTCB CNMT) practice questions in the same study app as the full 1,171-question bank: filters, flashcards with explanations, timed exams and progress tracking.">')
   .replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>', demo)
   .replace(' aria-current="page">Education', ">Education");
 if (!sample.includes("window.AEGIS_DEMO=")) throw new Error("NMT sample build failed: app page layout changed.");
