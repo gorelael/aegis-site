@@ -14,6 +14,8 @@ create table if not exists public.sample_leads (
 );
 alter table public.sample_leads enable row level security;
 revoke all on public.sample_leads from anon, authenticated;
+grant all on public.sample_leads to service_role;
+grant usage, select on sequence public.sample_leads_id_seq to service_role;
 
 -- Check: should return 0 rows and no error.
 select count(*) as sample_leads from public.sample_leads;
