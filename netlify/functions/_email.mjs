@@ -1,10 +1,10 @@
 // Order confirmation emails, sent through Resend (https://resend.com) after a paid checkout.
-// Needs RESEND_API_KEY in Netlify. EMAIL_FROM is optional (defaults to orders@ on the site's domain).
+// Needs RESEND_API_KEY in Netlify. EMAIL_FROM is optional (defaults to orders@mail.aegishealthphysics.com, the domain verified in Resend).
 // Never throws: a failed email is logged and must not make Stripe retry the webhook.
 import { COURSES } from "./_courses.mjs";
 
 const SITE = () => process.env.SITE_URL || process.env.URL || "https://aegishealthphysics.com";
-const FROM = () => process.env.EMAIL_FROM || "Aegis Health Physics <orders@aegishealthphysics.com>";
+const FROM = () => process.env.EMAIL_FROM || "Aegis Health Physics <orders@mail.aegishealthphysics.com>";
 const REPLY = "info@aegishealthphysics.com";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (cents) => "$" + (Number(cents || 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
