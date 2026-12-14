@@ -1713,7 +1713,8 @@ function totalSecs(){return mods.reduce((a,m,i)=>a+Math.min(secs[i]||0,need(i)),
 function timeChip(){return;const el=$('tchip');if(!el)return;const n=need(cur);if(!n){el.textContent='';return}const s=Math.min(secs[cur]||0,n);el.innerHTML=`Time in this module: <b>${fmtMin(s)}</b> of ${mods[cur][1]} min${s>=n?' ✓':''}`;$('ttot').textContent=`Total logged: ${(totalSecs()/3600).toFixed(1)} of 6.0 hours`}
 function mark1(i){done.add(i);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}rail();saveSoon()}
 function tryComplete(i){}
-const unlocked=i=>i===0||done.has(i)||(i<10?done.has(i-1):i===10?[0,1,2,3,4,5,6,7,8,9].every(k=>done.has(k)):passed);
+const aegisSkip=(()=>{try{return !!window.AEGIS_OWNER&&localStorage.getItem('aegisSkipChecks')==='1'}catch(e){return false}})();
+const unlocked=i=>aegisSkip||i===0||done.has(i)||(i<10?done.has(i-1):i===10?[0,1,2,3,4,5,6,7,8,9].every(k=>done.has(k)):passed);
 function nextBtn(i){const n=i+1;return n<mods.length?`<button class="btn main" type="button" data-go="${n}" style="margin-top:10px">Continue to ${esc(mods[n][0])} →</button>`:''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,true)});
 function rail(){$('rail').innerHTML=mods.map((m,i)=>{const lk=!unlocked(i);return `<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}${lk?' locked':''}" ${lk?'aria-disabled="true" title="Complete the previous module first"':''}><i>${done.has(i)?'✓':lk?'🔒':i+1}</i><span>${m[0]}<small>${m[1]?m[1]+' min':''}</small></span></button></li>`}).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
@@ -2046,6 +2047,10 @@ s+=`<rect x="470" y="150" width="16" height="200" fill="#8a1f7a"/><circle cx="53
 s+=`<text x="530" y="335" font-size="16" text-anchor="middle" fill="#d9d1de" font-family="Archivo,Arial">behind the barrier</text>`;h.innerHTML=s}
 setupAudience();setupState();renderKC();rail();tube();room();col();buildExam();go(0);loadRemote();
 }
+</script>
+<script>
+/* Owner test mode: lets the site owner skip checkpoint gating to review any module. Customers never see this. */
+if(window.AEGIS_OWNER){const on=(()=>{try{return localStorage.getItem('aegisSkipChecks')==='1'}catch(e){return false}})();const d=document.createElement('div');d.style.cssText='position:fixed;bottom:12px;right:12px;z-index:9999;background:#15111a;color:#fff;padding:10px 14px;border-radius:10px;font:600 14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)';d.innerHTML='<label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox"'+(on?' checked':'')+'> Owner test mode: skip checkpoints</label>';d.querySelector('input').onchange=e=>{try{localStorage.setItem('aegisSkipChecks',e.target.checked?'1':'0')}catch(x){}location.reload()};document.body.append(d)}
 </script>
 </body>
 </html>

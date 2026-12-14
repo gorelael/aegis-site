@@ -544,7 +544,8 @@ const done=new Set();try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(x=>d
 let cur=0,track='';try{track=localStorage.getItem(LS+'Track')||''}catch(e){}
 function mark1(i){done.add(i);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}rail();saveSoon()}
 const all=n=>[...Array(n).keys()];
-const unlocked=i=>i===0||done.has(i)||(i<EX?done.has(i-1):i===EX?all(EX).every(k=>done.has(k)):passed);
+const aegisSkip=(()=>{try{return !!window.AEGIS_OWNER&&localStorage.getItem('aegisSkipChecks')==='1'}catch(e){return false}})();
+const unlocked=i=>aegisSkip||i===0||done.has(i)||(i<EX?done.has(i-1):i===EX?all(EX).every(k=>done.has(k)):passed);
 function nextBtn(i){const n=i+1;return n<mods.length?`<button class="btn main" type="button" data-go="${n}" style="margin-top:10px">Continue to ${mods[n][0]} →</button>`:''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,true)});
 function rail(){$('rail').innerHTML=mods.map((m,i)=>{const lk=!unlocked(i);return `<li><button data-i="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}${lk?' locked':''}" ${lk?'aria-disabled="true" title="Complete the previous module first"':''}><i>${done.has(i)?'✓':lk?'🔒':i+1}</i><span>${m[0]}<small>${m[1]}</small></span></button></li>`}).join('');const p=Math.round(done.size/mods.length*100);$('pct').textContent=p+'% complete';$('bar').style.width=p+'%'}
@@ -650,6 +651,10 @@ async function loadRemote(){const t=await tok();if(!t)return;try{const r=await f
  renderKC();rail();if(cur===EX)examGate();if(cur===CERT)rec()}catch(e){}}
 renderKC();rail();steps();quiz();if(track)showTrack(track);go(0);loadRemote();
 }
+</script>
+<script>
+/* Owner test mode: lets the site owner skip checkpoint gating to review any module. Customers never see this. */
+if(window.AEGIS_OWNER){const on=(()=>{try{return localStorage.getItem('aegisSkipChecks')==='1'}catch(e){return false}})();const d=document.createElement('div');d.style.cssText='position:fixed;bottom:12px;right:12px;z-index:9999;background:#15111a;color:#fff;padding:10px 14px;border-radius:10px;font:600 14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)';d.innerHTML='<label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox"'+(on?' checked':'')+'> Owner test mode: skip checkpoints</label>';d.querySelector('input').onchange=e=>{try{localStorage.setItem('aegisSkipChecks',e.target.checked?'1':'0')}catch(x){}location.reload()};document.body.append(d)}
 </script>
 </body>
 </html>
