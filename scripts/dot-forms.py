@@ -168,7 +168,7 @@ def bill_of_lading(path, annotate, mode):
     f.box(L, y, (R - L) * 0.58, 92, "SHIPPER CERTIFICATION", bold=True)
     f.text(L + 4, y + 14, CERT_DOT, 7.6, "Helvetica", width=(R - L) * 0.58 - 8, lead=9.4)
     f.text(L + 4, y + 52, "Shipper signature / date", 6.3, "Helvetica")
-    f.sig(L + 10, y + 62, "J. Morgan" if hw else "R. Diaz")
+    f.sig(L + 10, y + 62, "J. Melton" if hw else "J. Melton")
     f.text(L + 150, y + 72, "12/14/2026", 9)
     f.n(L + (R - L) * 0.58 - 14, y + 70, 5 if hw else 7)
     x2 = L + (R - L) * 0.58
@@ -176,10 +176,10 @@ def bill_of_lading(path, annotate, mode):
     f.text(x2 + 4, y + 14, "Carrier acknowledges receipt of packages and required placards. Carrier certifies emergency response "
                            "information was made available and/or carrier has the DOT emergency response guidebook or equivalent "
                            "documentation in the vehicle.", 6.4, "Helvetica", width=R - x2 - 8, lead=7.8)
-    f.sig(x2 + 10, y + 60, "D. Kowalski" if hw else "T. Reyes", 12)
+    f.sig(x2 + 10, y + 60, "J. Melton" if hw else "J. Melton", 12)
     f.text(x2 + 140, y + 72, "12/14/2026", 9)
     y += 100
-    f.text(L, y, "Shipper's name and title: J. Morgan, Radiation Safety Officer" if hw else "Shipper's name and title: R. Diaz, Radiation Safety Officer", 7.5, "Helvetica")
+    f.text(L, y, "Shipper's name and title: J. Melton, Radiation Safety Officer" if hw else "Shipper's name and title: J. Melton, Radiation Safety Officer", 7.5, "Helvetica")
     f.save()
 
 
@@ -252,9 +252,9 @@ def dgd_air(path, annotate):
                          "condition for transport according to applicable international and national governmental regulations. "
                          "I declare that all of the applicable air transport requirements have been met.",
            7.4, "Helvetica", width=cw - 10, lead=9.6)
-    f.box(L + cw, y, R - L - cw, 34, "Name/Title of Signatory"); f.text(L + cw + 5, y + 16, "J. Morgan, Radiation Safety Officer", 8)
+    f.box(L + cw, y, R - L - cw, 34, "Name/Title of Signatory"); f.text(L + cw + 5, y + 16, "J. Melton, Radiation Safety Officer", 8)
     f.box(L + cw, y + 34, R - L - cw, 30, "Place and Date"); f.text(L + cw + 5, y + 47, "Springfield, IL, 14 Dec 2026", 8)
-    f.box(L + cw, y + 64, R - L - cw, 46, "Signature\n(see warning above)"); f.sig(L + cw + 30, y + 80, "J. Morgan")
+    f.box(L + cw, y + 64, R - L - cw, 46, "Signature\n(see warning above)"); f.sig(L + cw + 30, y + 80, "J. Melton")
     f.n(L + cw - 14, y + 90, 7)
     f.save()
 
@@ -317,9 +317,9 @@ def imdg(path, annotate):
                           "identified above in accordance with the applicable provisions.\nMUST BE COMPLETED AND SIGNED FOR ALL "
                           "CONTAINER/VEHICLE LOADS BY PERSON RESPONSIBLE FOR PACKING/LOADING", 6.3, "Helvetica", width=third - 8, lead=7.6)
     f.text(L + 4, y + 84, "Name of company", 6, "Helvetica"); f.text(L + 4, y + 93, "Coastal Freight Consolidators", 8)
-    f.text(L + 4, y + 110, "Name/status of declarant", 6, "Helvetica"); f.text(L + 4, y + 119, "T. Brooks, Warehouse Supervisor", 8)
+    f.text(L + 4, y + 110, "Name/status of declarant", 6, "Helvetica"); f.text(L + 4, y + 119, "J. Melton, Warehouse Supervisor", 8)
     f.text(L + 4, y + 136, "Place and date", 6, "Helvetica"); f.text(L + 4, y + 145, "Savannah, GA, 17 Dec 2026", 8)
-    f.text(L + 4, y + 162, "Signature of declarant", 6, "Helvetica"); f.sig(L + 10, y + 170, "T. Brooks", 12)
+    f.text(L + 4, y + 162, "Signature of declarant", 6, "Helvetica"); f.sig(L + 10, y + 170, "J. Melton", 12)
     f.n(L + third - 12, y + 6, 5)
     f.box(L + third, y, third, 196, "RECEIVING ORGANIZATION RECEIPT", bold=True)
     f.text(L + third + 4, y + 13, "Received the above number of packages/containers/trailers in apparent good order and condition, "
@@ -327,16 +327,16 @@ def imdg(path, annotate):
     for i, (lb, v) in enumerate([("Haulier's name", "Example Drayage LLC"), ("Vehicle reg. no.", "GA TRK 55821"),
                                  ("Signature and date", ""), ("Driver's signature", "")]):
         f.text(L + third + 4, y + 58 + i * 34, lb, 6, "Helvetica"); f.text(L + third + 4, y + 67 + i * 34, v, 8)
-    f.sig(L + third + 10, y + 136, "P. Nguyen  18 Dec 2026", 10); f.sig(L + third + 10, y + 170, "K. Walsh", 11)
+    f.sig(L + third + 10, y + 136, "J. Melton  18 Dec 2026", 10); f.sig(L + third + 10, y + 170, "J. Melton", 11)
     f.box(L + 2 * third, y, third, 196, "SHIPPER'S DECLARATION", bold=True)
     f.text(L + 2 * third + 4, y + 13, "I hereby declare that the contents of this consignment are fully and accurately described above "
                                       "by the proper shipping name, and are classified, packaged, marked and labelled/placarded and are "
                                       "in all respects in proper condition for transport according to the applicable international and "
                                       "national governmental regulations.", 6.3, "Helvetica", width=third - 8, lead=7.6)
     f.text(L + 2 * third + 4, y + 84, "Name of company", 6, "Helvetica"); f.text(L + 2 * third + 4, y + 93, "Northgate Research Chemicals", 8)
-    f.text(L + 2 * third + 4, y + 110, "Name/status of declarant", 6, "Helvetica"); f.text(L + 2 * third + 4, y + 119, "A. Patel, Radiation Safety Officer", 7.6)
+    f.text(L + 2 * third + 4, y + 110, "Name/status of declarant", 6, "Helvetica"); f.text(L + 2 * third + 4, y + 119, "J. Melton, Radiation Safety Officer", 7.6)
     f.text(L + 2 * third + 4, y + 136, "Place and date", 6, "Helvetica"); f.text(L + 2 * third + 4, y + 145, "Raleigh, NC, 15 Dec 2026", 8)
-    f.text(L + 2 * third + 4, y + 162, "Signature of declarant", 6, "Helvetica"); f.sig(L + 2 * third + 10, y + 170, "A. Patel", 12)
+    f.text(L + 2 * third + 4, y + 162, "Signature of declarant", 6, "Helvetica"); f.sig(L + 2 * third + 10, y + 170, "J. Melton", 12)
     f.n(R - 12, y + 6, 4)
     f.text(L, y + 204, "* For dangerous goods: the UN number, proper shipping name, class and the Class 7 entries must be given.", 6.2, "Helvetica")
     f.save()
