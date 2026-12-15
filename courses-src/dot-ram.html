@@ -124,6 +124,9 @@ tr.on td{background:color-mix(in srgb,var(--yel) 30%,transparent);font-weight:70
 .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--magd);color:#fff;font:700 12px Archivo,sans-serif;margin-right:4px;vertical-align:1px}
 .docnotes{margin:6px 0 18px;padding-left:0;list-style:none;display:grid;gap:6px}
 .docnotes li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start}
+.formfig{margin:14px 0 8px}
+.formfig img{display:block;width:100%;max-width:760px;height:auto;border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff}
+.formfig figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .paper{background:light-dark(#fffef8,#1e1a22);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,3vw,28px);box-shadow:0 1px 0 var(--line),0 6px 0 -3px var(--card),0 7px 0 -3px var(--line);font-family:"Courier New",monospace;font-size:15px}
 .paper h3{font-family:Archivo,sans-serif;font-stretch:80%;font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
 .pl{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:4px 14px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:2px dashed transparent;border-radius:6px;padding:6px 8px;cursor:pointer}
@@ -493,6 +496,16 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
         <li>Keep a copy for <b>2 years</b> from the date the carrier accepted the shipment, or 3 years for hazardous waste (172.201(e)).</li>
         <li>On the road, the driver keeps the paper within reach while at the controls. When the driver leaves the cab, the paper goes on the driver's seat or in the door pocket (177.817(e)).</li>
       </ul>
+            <h3>Example: a completed shipping paper (highway)</h3>
+      <p>The Lu-177 package above, on a straight bill of lading for a medical courier.</p>
+      <figure class="formfig"><a href="/courses/dot-ram/forms/highway.pdf" target="_blank" rel="noopener"><img src="/courses/dot-ram/forms/highway.png" alt="Completed straight bill of lading for a highway shipment of one Yellow-II Lu-177 package" loading="lazy" width="1275" height="1650"></a><figcaption>Numbers match the notes below. <a href="/courses/dot-ram/forms/highway.pdf" target="_blank" rel="noopener" download>Download the PDF</a> (without numbers) to print.</figcaption></figure>
+      <ol class="docnotes">
+        <li><span class="n">1</span><span>An X in the HM column marks the hazardous material line when it shares a paper with other freight (172.201).</span></li>
+        <li><span class="n">2</span><span>The basic description in the required order: UN number, proper shipping name, class (172.202).</span></li>
+        <li><span class="n">3</span><span>The Class 7 entries: radionuclide, physical and chemical form, activity in SI units, label category and TI (172.203(d)).</span></li>
+        <li><span class="n">4</span><span>A 24-hour emergency number, monitored the whole time the package is in transport (172.604).</span></li>
+        <li><span class="n">5</span><span>The shipper's certification, signed by the person who prepared or checked the package (172.204).</span></li>
+      </ol>
       <p class="cite">Sources: 49 CFR 172.101, 172.201, 172.202, 172.203(d), 172.204, 172.602, 172.604, 177.817.</p>
     </div>
     <h3 class="practice">Practice: find the errors</h3>
@@ -542,18 +555,7 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 
       <h3>Example: a completed rail shipping paper</h3>
       <p>One Type A package of Co-60 by rail. Its Yellow-III label means the rail car carries RADIOACTIVE placards.</p>
-      <div class="doc" role="group" aria-label="Completed rail shipping paper"><div class="hd">STRAIGHT BILL OF LADING (RAIL)</div><table>
-        <tr><td><span class="k">Shipper</span><span class="v">Tri-County Industrial Radiography<br>45 Foundry Road, Birmingham, AL 35203</span></td><td><span class="k">Consignee</span><span class="v">Gulf Source Services, Receiving<br>900 Harbor Drive, Mobile, AL 36602</span></td></tr>
-        <tr><td><span class="k">Origin</span><span class="v">Birmingham, AL</span></td><td><span class="k">Destination</span><span class="v">Mobile, AL</span></td></tr>
-        <tr><td><span class="k">Car initials and number</span><span class="n">1</span><span class="v">ABCX 123456</span></td><td><span class="k">Date</span><span class="v">14 Dec 2026</span></td></tr>
-      </table><table>
-        <tr><td><span class="k">No. of pkgs</span></td><td><span class="k">HM</span></td><td><span class="k">Description of articles</span></td><td><span class="k">Gross weight</span></td></tr>
-        <tr><td><span class="v">1</span></td><td><span class="n">2</span><span class="v">X</span></td><td><span class="n">3</span><span class="v">UN2915, Radioactive material, Type A package, non-special form, non fissile or fissile-excepted, 7</span><br><span class="n">4</span><span class="v">Co-60, solid (cobalt metal), 37 GBq (1 Ci)<br>RADIOACTIVE YELLOW-III, Transport Index 1.5</span></td><td><span class="v">180 kg</span></td></tr>
-        <tr><td><span class="v">12</span></td><td><span class="v">&nbsp;</span></td><td><span class="v">Steel pipe fittings, boxed (not regulated)</span></td><td><span class="v">640 kg</span></td></tr>
-      </table><table>
-        <tr><td><span class="k">Placards applied to the car</span><span class="n">5</span><span class="v">RADIOACTIVE, all four sides</span></td><td><span class="k">Emergency response</span><span class="n">6</span><span class="v">24-hour: 1-800-555-0100<br>ERG Guide 163 attached</span></td></tr>
-        <tr><td colspan="2"><span class="k">Shipper's certification</span><span class="n">7</span><span class="v" style="font-family:Archivo,sans-serif;font-size:13px">This is to certify that the above-named materials are properly classified, described, packaged, marked and labeled, and are in proper condition for transportation according to the applicable regulations of the Department of Transportation.</span><span class="k" style="margin-top:6px">Signature</span><span class="v"><i>R. Diaz, Radiation Safety Officer</i></span></td></tr>
-      </table></div>
+      <figure class="formfig"><a href="/courses/dot-ram/forms/rail.pdf" target="_blank" rel="noopener"><img src="/courses/dot-ram/forms/rail.png" alt="Completed straight bill of lading for a rail shipment of one Yellow-III Co-60 package" loading="lazy" width="1275" height="1650"></a><figcaption>Numbers match the notes below. <a href="/courses/dot-ram/forms/rail.pdf" target="_blank" rel="noopener" download>Download the PDF</a> (without numbers) to print.</figcaption></figure>
       <ol class="docnotes">
         <li><span class="n">1</span><span>The railroad's waybill identifies the car, so the crew and responders can find the hazardous material in the train.</span></li>
         <li><span class="n">2</span><span>When hazardous and non-hazardous items share a paper, mark the hazardous line with an X in the HM column, or list it first or in a contrasting color (172.201).</span></li>
@@ -566,17 +568,7 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 
       <h3>Example: a completed dangerous goods declaration for a vessel</h3>
       <p>One Type A package of C-14 shipped from a U.S. port to Europe, so the IMDG Code applies. At 3.7 GBq it is above the 3 GBq excepted limit for a solid, so it needs a Type A package. Its White-I label means there is no TI.</p>
-      <div class="doc" role="group" aria-label="Completed dangerous goods declaration for a vessel"><div class="hd">MULTIMODAL DANGEROUS GOODS FORM</div><table>
-        <tr><td><span class="k">Shipper</span><span class="v">Northgate Research Chemicals<br>12 Science Park, Raleigh, NC 27606</span></td><td><span class="k">Transport document number</span><span class="v">BL-2026-000123</span></td></tr>
-        <tr><td><span class="k">Consignee</span><span class="v">Europa Life Sciences B.V., Receiving<br>Havenweg 5, 3089 Rotterdam, Netherlands</span></td><td><span class="k">Carrier</span><span class="v">Example Ocean Line</span></td></tr>
-        <tr><td><span class="k">Vessel and voyage</span><span class="v">MV Example Star, voyage 512E</span></td><td><span class="k">Port of loading / discharge</span><span class="v">Savannah, GA, USA / Rotterdam, Netherlands</span></td></tr>
-      </table><table>
-        <tr><td><span class="k">Marks, number and kind of packages; description of goods</span><span class="n">1</span><span class="v">UN2915, RADIOACTIVE MATERIAL, TYPE A PACKAGE, non-special form, non fissile or fissile-excepted, 7</span><br><span class="n">2</span><span class="v">1 fibreboard box, Type A package<br>C-14, solid (labelled organic compound), 3.7 GBq<br>I-WHITE</span><br><span class="n">3</span><span class="v">EmS F-I, S-S</span></td><td style="width:22%"><span class="k">Gross mass</span><span class="v">4.2 kg</span></td></tr>
-      </table><table>
-        <tr><td><span class="k">Container number</span><span class="v">ABCU 1234567</span></td><td><span class="k">Seal number</span><span class="v">0012345</span></td><td><span class="k">Container size and type</span><span class="v">20 ft general purpose</span></td></tr>
-        <tr><td colspan="2"><span class="k">Shipper's declaration</span><span class="n">4</span><span class="v" style="font-family:Archivo,sans-serif;font-size:13px">I hereby declare that the contents of this consignment are fully and accurately described above by the proper shipping name, and are classified, packaged, marked and labelled/placarded and are in all respects in proper condition for transport according to the applicable international and national governmental regulations.</span><span class="k" style="margin-top:6px">Name, date, signature</span><span class="v"><i>A. Patel, Radiation Safety Officer, 14 Dec 2026</i></span></td><td><span class="k">Container packing certificate</span><span class="n">5</span><span class="v" style="font-family:Archivo,sans-serif;font-size:13px">Packed and loaded per the applicable provisions.</span><br><span class="v"><i>T. Brooks, Warehouse Supervisor</i></span></td></tr>
-        <tr><td colspan="3"><span class="k">Emergency contact</span><span class="n">6</span><span class="v">24-hour: 1-800-555-0100</span></td></tr>
-      </table></div>
+      <figure class="formfig"><a href="/courses/dot-ram/forms/vessel.pdf" target="_blank" rel="noopener"><img src="/courses/dot-ram/forms/vessel.png" alt="Completed multimodal dangerous goods form for a sea shipment of one White-I C-14 package" loading="lazy" width="1275" height="1650"></a><figcaption>Numbers match the notes below. <a href="/courses/dot-ram/forms/vessel.pdf" target="_blank" rel="noopener" download>Download the PDF</a> (without numbers) to print.</figcaption></figure>
       <ol class="docnotes">
         <li><span class="n">1</span><span>The same basic description as by road, in the same order.</span></li>
         <li><span class="n">2</span><span>Class 7 entries as before. IMDG writes the category as I-WHITE. A White-I package has no TI to enter.</span></li>
@@ -630,19 +622,7 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
 
       <h3>Example: a completed Shipper's Declaration for Dangerous Goods</h3>
       <p>One Type A package of Lu-177 by air, the same shipment as the shipping paper in module 5. The numbers match the notes below.</p>
-      <div class="doc" role="group" aria-label="Completed Shipper's Declaration for Dangerous Goods"><div class="hd">SHIPPER'S DECLARATION FOR DANGEROUS GOODS</div><table>
-        <tr><td><span class="k">Shipper</span><span class="v">Riverside Medical Center Radiopharmacy<br>100 Main Street, Springfield, IL 62701</span></td><td><span class="k">Air Waybill No.</span><span class="v">000-12345675</span></td><td><span class="k">Page</span><span class="v">1 of 1</span></td></tr>
-        <tr><td><span class="k">Consignee</span><span class="v">Lakeview Hospital, Nuclear Medicine<br>200 Lake Road, Columbus, OH 43210</span></td><td colspan="2"><span class="k">Shipper's reference</span><span class="v">RP-2026-1214</span></td></tr>
-        <tr><td><span class="k">Transport details: aircraft limitations</span><span class="n">1</span><span class="v">PASSENGER AND CARGO AIRCRAFT</span> <span class="v x">CARGO AIRCRAFT ONLY</span></td><td><span class="k">Airport of departure</span><span class="v">Springfield (SPI)</span></td><td><span class="k">Airport of destination</span><span class="v">Columbus (CMH)</span></td></tr>
-        <tr><td colspan="3"><span class="k">Shipment type</span><span class="n">2</span><span class="v x">NON-RADIOACTIVE</span> <span class="v">RADIOACTIVE</span></td></tr>
-      </table><table>
-        <tr><td colspan="6"><span class="k" style="font-size:13px">NATURE AND QUANTITY OF DANGEROUS GOODS</span></td></tr>
-        <tr><td><span class="k">UN or ID No.</span></td><td><span class="k">Proper shipping name</span></td><td><span class="k">Class</span></td><td><span class="k">Packing group</span></td><td><span class="k">Quantity and type of packing</span></td><td><span class="k">Packing inst. / Authorization</span></td></tr>
-        <tr><td><span class="n">3</span><span class="v">UN2915</span></td><td><span class="v">Radioactive material, Type A package, non-special form, non fissile or fissile-excepted</span></td><td><span class="v">7</span></td><td><span class="n">4</span><span class="v">&nbsp;</span></td><td><span class="n">5</span><span class="v">1 Type A package<br>Lu-177<br>Liquid, lutetium chloride in dilute HCl<br>7.4 GBq<br>II-YELLOW, TI 0.4<br>Dimensions 30 x 30 x 30 cm</span></td><td><span class="v">&nbsp;</span></td></tr>
-      </table><table>
-        <tr><td colspan="2"><span class="k">Additional handling information</span><span class="n">6</span><span class="v">24-hour emergency contact: 1-800-555-0100</span></td></tr>
-        <tr><td style="width:58%"><span class="k">Certification</span><span class="v" style="font-family:Archivo,sans-serif;font-size:13px">I hereby declare that the contents of this consignment are fully and accurately described above by the proper shipping name, and are classified, packaged, marked and labelled/placarded, and are in all respects in proper condition for transport according to applicable international and national governmental regulations. I declare that all of the applicable air transport requirements have been met.</span></td><td><span class="k">Name and title of signatory</span><span class="n">7</span><span class="v">J. Morgan, Radiation Safety Officer</span><span class="k" style="margin-top:6px">Place and date</span><span class="v">Springfield, IL, 14 Dec 2026</span><span class="k" style="margin-top:6px">Signature</span><span class="v"><i>J. Morgan</i></span></td></tr>
-      </table></div>
+      <figure class="formfig"><a href="/courses/dot-ram/forms/air.pdf" target="_blank" rel="noopener"><img src="/courses/dot-ram/forms/air.png" alt="Completed Shipper's Declaration for Dangerous Goods for one Yellow-II Lu-177 package" loading="lazy" width="1275" height="1650"></a><figcaption>Numbers match the notes below. <a href="/courses/dot-ram/forms/air.pdf" target="_blank" rel="noopener" download>Download the PDF</a> (without numbers) to print.</figcaption></figure>
       <ol class="docnotes">
         <li><span class="n">1</span><span>Strike out the limitation that does not apply. With a TI of 0.4 and a medical purpose, this package may go on passenger aircraft (TI 3.0 or less). Above 3.0, strike "Passenger and cargo" and add the CARGO AIRCRAFT ONLY label.</span></li>
         <li><span class="n">2</span><span>Mark the shipment as radioactive by striking out "Non-radioactive".</span></li>
