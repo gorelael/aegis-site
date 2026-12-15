@@ -1,6 +1,10 @@
 // Owner-only dashboard data: sign-ups, purchases, study activity and recent Stripe payments.
 // Only emails listed in ADMIN_EMAILS (comma-separated) may read it; default is the business inbox.
 import { stripe, admin, json, userFrom } from "./_shared.mjs";
+import { COURSES } from "./_courses.mjs";
+
+// Choices for free and reviewer access: the CHP bank (subscriptions table) plus every course and bank in COURSES.
+const ACCESS_OPTIONS = [{ id: "chp", name: "CHP Part I exam prep (study app)" }, ...Object.entries(COURSES).map(([id, c]) => ({ id, name: c.name }))];
 
 const admins = () =>
   (process.env.ADMIN_EMAILS || "info@aegishealthphysics.com")
@@ -31,6 +35,33 @@ export default async (req) => {
       const { error } = await db.from("subscriptions").upsert({ user_id: target.id, status: "active", current_period_end: until, amount_paid: 0, updated_at: new Date().toISOString() });
       if (error) return json({ error: error.message }, 500);
       return json({ ok: true, message: `Free access given to ${email} until ${until.slice(0, 10)}.` });
+    }
+    if (body.action === "grant-courses") {
+      const ids = [...new Set((body.courses || []).map(String))].filter((id) => id === "chp" || COURSES[id]);
+      if (!ids.length) return json({ error: "Tick at least one course." }, 400);
+      const days = Math.min(Math.max(Number(body.days) || 30, 1), 730);
+      const until = new Date(Date.now() + days * 864e5).toISOString();
+      for (const id of ids) {
+        if (id === "chp") {
+          const { error } = await db.from("subscriptions").upsert({ user_id: target.id, status: "active", current_period_end: until, amount_paid: 0, updated_at: new Date().toISOString() });
+          if (error) return json({ error: error.message }, 500);
+        } else {
+          // Recorded like a $0 purchase so the normal access checks apply; the "grant-" session id marks it as a free grant.
+          const { error } = await db.from("course_purchases").insert({ user_id: target.id, course_id: id, amount_paid: 0, status: "active", access_until: until, stripe_session_id: `grant-${id}-${target.id}-${Date.now()}` });
+          if (error) return json({ error: error.message }, 500);
+        }
+      }
+      return json({ ok: true, message: `${email} can open ${ids.length} item${ids.length > 1 ? "s" : ""} until ${until.slice(0, 10)}.` });
+    }
+    if (body.action === "revoke-grant") {
+      if (body.course === "chp") {
+        const { error } = await db.from("subscriptions").update({ status: "revoked", updated_at: new Date().toISOString() }).eq("user_id", target.id);
+        if (error) return json({ error: error.message }, 500);
+      } else {
+        const { error } = await db.from("course_purchases").update({ status: "revoked" }).eq("id", Number(body.id)).like("stripe_session_id", "grant-%");
+        if (error) return json({ error: error.message }, 500);
+      }
+      return json({ ok: true, message: "Access removed." });
     }
     if (body.action === "revoke") {
       const { error } = await db.from("subscriptions").update({ status: "revoked", updated_at: new Date().toISOString() }).eq("user_id", target.id);
@@ -155,7 +186,16 @@ export default async (req) => {
   // Training course sales and completions
   const { data: cp, error: cpErr } = await db.from("course_purchases").select("*").order("created_at", { ascending: false }).limit(500);
   if (cpErr) out.problems.push("Course sales: " + cpErr.message);
-  out.coursePurchases = (cp || []).map((r) => ({ date: r.created_at, email: emailOf.get(r.user_id) || "", course: r.course_id, amount: r.amount_paid, status: r.status, until: r.access_until }));
+  out.accessOptions = ACCESS_OPTIONS;
+  const nameOf = new Map(ACCESS_OPTIONS.map((o) => [o.id, o.name]));
+  const live = (t) => !t || new Date(t).getTime() > now;
+  out.grants = [
+    ...(cp || []).filter((r) => (r.stripe_session_id || "").startsWith("grant-") && r.status === "active" && live(r.access_until))
+      .map((r) => ({ id: r.id, email: emailOf.get(r.user_id) || "", course: r.course_id, name: nameOf.get(r.course_id) || r.course_id, until: r.access_until, given: r.created_at })),
+    ...(subs || []).filter((s) => s.amount_paid === 0 && s.status === "active" && live(s.current_period_end))
+      .map((s) => ({ id: null, email: emailOf.get(s.user_id) || "", course: "chp", name: nameOf.get("chp"), until: s.current_period_end, given: s.updated_at })),
+  ].sort((a, b) => (a.email + a.name).localeCompare(b.email + b.name));
+  out.coursePurchases = (cp || []).filter((r) => !(r.stripe_session_id || "").startsWith("grant-")).map((r) => ({ date: r.created_at, email: emailOf.get(r.user_id) || "", course: r.course_id, amount: r.amount_paid, status: r.status, until: r.access_until }));
   const { data: cc, error: ccErr } = await db.from("course_completions").select("*").order("completed_at", { ascending: false }).limit(500);
   if (ccErr) out.problems.push("Course completions: " + ccErr.message);
   out.completions = (cc || []).map((r) => ({ date: r.completed_at, name: r.full_name, email: r.email, employer: r.employer, course: r.course_id, track: r.track, score: r.score, total: r.total, cert: r.certificate_id }));

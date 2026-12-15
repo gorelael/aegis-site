@@ -96,9 +96,12 @@ function render(d){
     <div class="tile"><div class="v">${(t.answered??0).toLocaleString()}</div><div class="k">Questions answered</div></div>
   </div>
   <div class="panel"><h2>Course materials</h2><div class="links">${(d.materials||[]).map(m=>`<a href="${esc(m.url)}" target="_blank" rel="noopener"><b>${esc(m.name)}</b><small>${esc(m.note)}</small></a>`).join("")}</div></div>
-  <div class="panel"><h2>Free access</h2><p class="sub" style="margin:0 0 12px">Give or remove 12 months of study-app access without payment: for yourself, testers or partners. The person must have created an account first.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input id="ce" type="email" placeholder="Email (blank = you)" style="flex:1 1 240px;max-width:340px" aria-label="Email for free access">
-    <button class="btn" id="cg" style="padding:0 16px">Give free access</button><button class="btn" id="cr" style="padding:0 16px;background:#fff;color:var(--navy);border:2px solid var(--navy)">Remove access</button></div><div id="cout" style="margin-top:10px"></div></div>
+  <div class="panel"><h2>Reviewer and free access</h2><p class="sub" style="margin:0 0 12px">Give someone free access to only the courses and question banks you tick, for a set time. They must have created an account first (at /app or any course page). Access ends on its own; Remove ends it early.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><input id="ce" type="email" placeholder="Reviewer's email (blank = you)" style="flex:1 1 240px;max-width:340px" aria-label="Email for free access">
+    <label class="sub" for="cd" style="margin:0">For</label><select id="cd" aria-label="How long"><option value="30">30 days</option><option value="60" selected>60 days</option><option value="90">90 days</option><option value="365">1 year</option></select></div>
+    <div id="cc" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px;margin-bottom:12px">${(d.accessOptions||[]).map(o=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" value="${esc(o.id)}" style="margin-top:3px">${esc(o.name)}</label>`).join("")}</div>
+    <button class="btn" id="cg" style="padding:0 16px">Give access</button><div id="cout" style="margin-top:10px"></div>
+    <h3 style="margin:18px 0 6px;font-size:16px">Current free access</h3><div class="tw" id="gt"></div></div>
   <div class="panel"><h2>CHP question review</h2><p class="sub" style="margin:0 0 10px">Check each question's wording, keyed answer and references, exam by exam.</p><div class="links"><a href="/admin/review/"><b>Open question review</b><small>Filter by exam and by what is still unchecked</small></a></div></div>
   <div class="panel"><h2>CHP Part I study metrics</h2><p class="sub" style="margin:0 0 10px">Practice and exam results for each person. Click a row for exam-by-exam results and weakest topics. Study time is estimated from answer timestamps.</p><div class="tw" id="chpT"></div><div id="chpD"></div></div>
   <div class="panel"><h2>Students</h2><input class="filter" id="q" placeholder="Filter by email" aria-label="Filter by email"><div class="tw" id="st"></div></div>
@@ -114,10 +117,15 @@ function render(d){
     <a href="/api/health" target="_blank" rel="noopener"><b>Setup check</b><small>Are all the keys working?</small></a>
   </div><p class="sub" style="margin:12px 0 0">Course completions from the training courses arrive by email, not here.</p></div>`;
   document.getElementById("rf").onclick=e=>{e.preventDefault();load()};
-  const act=async a=>{const out=document.getElementById("cout");out.innerHTML='<p class="msg">Working…</p>';
-    const r=await fetch("/api/admin",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:JSON.stringify({action:a,email:document.getElementById("ce").value.trim()||undefined})});
+  const post=async body=>{const out=document.getElementById("cout");out.innerHTML='<p class="msg">Working…</p>';
+    const r=await fetch("/api/admin",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({error:"No answer."}));out.innerHTML=`<p class="msg${r.ok?"":" err"}">${esc(j.message||j.error)}</p>`;if(r.ok)setTimeout(load,1500)};
-  document.getElementById("cg").onclick=()=>act("grant");document.getElementById("cr").onclick=()=>act("revoke");
+  document.getElementById("cg").onclick=()=>{const courses=[...document.querySelectorAll("#cc input:checked")].map(x=>x.value);
+    post({action:"grant-courses",email:document.getElementById("ce").value.trim()||undefined,courses,days:+document.getElementById("cd").value})};
+  const grants=d.grants||[];
+  document.getElementById("gt").innerHTML=grants.length?`<table><thead><tr><th>Email</th><th>Course or bank</th><th>Until</th><th></th></tr></thead><tbody>${grants.map((g,i)=>`<tr><td>${esc(g.email)}</td><td>${esc(g.name)}</td><td>${day(g.until)}</td><td><button data-g="${i}" style="background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit">Remove</button></td></tr>`).join("")}</tbody></table>`:'<p class="sub" style="margin:0">No free access given.</p>';
+  document.getElementById("gt").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=grants[+b.dataset.g];
+    if(confirm(`Remove ${g.email}'s access to ${g.name}?`))post({action:"revoke-grant",id:g.id,course:g.course,email:g.email})};
   document.getElementById("q").oninput=drawStudents;drawStudents();
   drawChp(d.chp||[]);
   const comps=d.completions||[],drawC=()=>{const q=(document.getElementById("cq").value||"").toLowerCase();document.getElementById("ct").innerHTML=simpleTable(comps.filter(c=>[c.name,c.email,c.employer,c.cert].join(" ").toLowerCase().includes(q)),[["date","Completed",day],["name","Name"],["email","Email"],["employer","Employer"],["course","Course"],["track","Track"],["score","Score",(v,r)=>v==null?"—":v+" / "+r.total],["cert","Certificate ID"]],"No completions yet.")};
