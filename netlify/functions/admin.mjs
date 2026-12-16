@@ -2,6 +2,7 @@
 // Only emails listed in ADMIN_EMAILS (comma-separated) may read it; default is the business inbox.
 import { stripe, admin, json, userFrom } from "./_shared.mjs";
 import { COURSES } from "./_courses.mjs";
+import { sendAccessEmail } from "./_email.mjs";
 
 // Choices for free and reviewer access: the CHP bank (subscriptions table) plus every course and bank in COURSES.
 const ACCESS_OPTIONS = [{ id: "chp", name: "CHP Part I exam prep (study app)" }, ...Object.entries(COURSES).map(([id, c]) => ({ id, name: c.name }))];
@@ -29,6 +30,14 @@ export default async (req) => {
       target = data.users.find((u) => (u.email || "").toLowerCase() === email);
       if (data.users.length < 1000) break;
     }
+    let created = false;
+    if (!target && body.action === "grant-courses") {
+      // No account yet: create one (email counts as confirmed, since you chose the address); the access email carries a set-password link.
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "That email address doesn't look right." }, 400);
+      const { data, error } = await db.auth.admin.createUser({ email, email_confirm: true });
+      if (error) return json({ error: error.message }, 500);
+      target = data.user; created = true;
+    }
     if (!target) return json({ error: `No account found for ${email}. They need to create one at /app first.` }, 404);
     if (body.action === "grant") {
       const until = new Date(Date.now() + (Number(body.days) || 365) * 864e5).toISOString();
@@ -51,7 +60,19 @@ export default async (req) => {
           if (error) return json({ error: error.message }, 500);
         }
       }
-      return json({ ok: true, message: `${email} can open ${ids.length} item${ids.length > 1 ? "s" : ""} until ${until.slice(0, 10)}.` });
+      let note = "";
+      if (email !== (user.email || "").toLowerCase() && body.notify !== false) {
+        const items = ids.map((id) => ({ name: id === "chp" ? "CHP Part I exam prep" : COURSES[id].name, path: id === "chp" ? "/app/" : COURSES[id].path }));
+        let setUrl = null;
+        if (created) {
+          const site = process.env.SITE_URL || process.env.URL || "https://aegishealthphysics.com";
+          const { data, error } = await db.auth.admin.generateLink({ type: "recovery", email, options: { redirectTo: site + items[0].path } });
+          if (!error) setUrl = data?.properties?.action_link || null;
+        }
+        const sent = await sendAccessEmail({ to: email, items, until, setUrl });
+        note = sent ? " An email with the links" + (created ? " and a set-password link" : "") + " is on its way." : " The email did not send; tell them to use Forgot password on the course page.";
+      }
+      return json({ ok: true, message: `${created ? "Account created. " : ""}${email} can open ${ids.length} item${ids.length > 1 ? "s" : ""} until ${until.slice(0, 10)}.${note}` });
     }
     if (body.action === "revoke-grant") {
       if (body.course === "chp") {

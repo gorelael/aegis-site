@@ -85,3 +85,35 @@ export async function sendOrderEmail(o) {
     console.error("order email error", e);
   }
 }
+
+// Free or reviewer access given from the admin page. setUrl (one-time password link) is included only for a brand-new account.
+export async function sendAccessEmail({ to, items, until, setUrl }) {
+  try {
+    const key = process.env.RESEND_API_KEY;
+    if (!to || !key) { console.log(JSON.stringify({ event: "access_email_skipped", to, reason: key ? "no address" : "no RESEND_API_KEY" })); return false; }
+    const list = items.map((i) => `<li style="margin:6px 0"><a href="${SITE()}${i.path}">${esc(i.name)}</a></li>`).join("");
+    const first = SITE() + items[0].path;
+    const start = setUrl
+      ? `<p>An account has been created for you with this email address. Set your password to get started:</p>${button(setUrl, "Set your password")}<p style="font-size:14px;color:#5C6B7A">This link works once and expires after a short time. If it has expired, open any of the links above, choose "Forgot password" and enter this email address.</p>`
+      : `<p>Sign in with this email address and your existing password.</p>${button(first, "Open " + (items.length > 1 ? "your first course" : "it now"))}`;
+    const html = `<!doctype html><html><body style="margin:0;background:#F3F6F9;font-family:Arial,Helvetica,sans-serif;color:#263746">
+  <div style="max-width:600px;margin:0 auto;padding:24px">
+    <div style="background:#0B2A4A;color:#fff;padding:18px 24px;border-radius:10px 10px 0 0;border-bottom:4px solid #E5AC00"><b style="font-size:18px">Aegis Health Physics</b></div>
+    <div style="background:#fff;padding:24px;border-radius:0 0 10px 10px;font-size:16px;line-height:1.5">
+      <h1 style="font-size:22px;color:#0B2A4A;margin:0 0 12px">You've been given access</h1>
+      <p>You can use the following until ${esc(day(until))}:</p><ul style="padding-left:20px">${list}</ul>
+      ${start}
+      <p style="font-size:14px;color:#5C6B7A;margin-top:24px">Questions? Reply to this email or write to ${REPLY}.</p>
+    </div>
+    <p style="font-size:12px;color:#5C6B7A;text-align:center;margin-top:12px">Aegis Health Physics · Knoxville, Tennessee · ${REPLY}</p>
+  </div></body></html>`;
+    const text = `You've been given access to Aegis Health Physics until ${day(until)}:\n${items.map((i) => `- ${i.name}: ${SITE()}${i.path}`).join("\n")}\n\n${setUrl ? `An account has been created for you with this email address. Set your password (link works once and expires after a short time): ${setUrl}\nIf it has expired, open any link above, choose "Forgot password" and enter this email address.` : "Sign in with this email address and your existing password."}\n\nQuestions? Reply to this email or write to ${REPLY}.\nAegis Health Physics, Knoxville, Tennessee`;
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + key, "content-type": "application/json" },
+      body: JSON.stringify({ from: FROM(), to: [to], reply_to: REPLY, subject: "Your Aegis Health Physics access", html, text }),
+    });
+    if (!r.ok) { console.error("access email failed", r.status, await r.text()); return false; }
+    return true;
+  } catch (e) { console.error("access email error", e); return false; }
+}
