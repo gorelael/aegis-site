@@ -69,6 +69,11 @@ select,input[type=number],input[type=text]{font:16px Archivo,sans-serif;width:10
 .check input{width:22px;height:22px;accent-color:var(--magd);margin-top:1px;flex:none}
 .math{font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-top:12px}
 .math b{white-space:nowrap}
+.hzp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px;margin:14px 0 8px}
+.hzp figure{margin:0;text-align:center}.hzp svg{width:100%;max-width:150px;aspect-ratio:1;display:block;margin:0 auto}
+.hzp figcaption{font-size:13px;line-height:1.3;margin-top:4px}.hzp figcaption small{display:block;color:var(--soft)}
+.hzp.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+@media(max-width:560px){.hzp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
 .lblbtn{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;aspect-ratio:1}
 .lblbtn svg{width:100%;height:100%}
@@ -235,6 +240,10 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
           <tr><td>8</td><td>Corrosives</td><td>Acids, such as the dilute HCl that carries some radionuclides</td></tr>
           <tr><td>9</td><td>Miscellaneous</td><td>Dry ice (UN1845), lithium batteries</td></tr>
         </tbody></table></div>
+      <h3>Know the placards on sight</h3>
+      <p>Each class has its own diamond. The same designs appear as <b>labels</b> on packages (at least 4 inches, or 100 mm, on a side) and as <b>placards</b> on vehicles, freight containers and rail cars (at least 10.8 inches, or 273 mm). Color tells you the hazard from a distance; the number at the bottom corner tells you the class. Learn them well enough to recognize them across a loading dock.</p>
+      <div class="hzp" id="hzgrid" role="list"></div>
+      <p class="sub" style="font-size:14px">Division 6.2 (infectious substances) has a package label but no placard. Class 9 placards are not required for domestic highway or rail shipments, though you will still see them. A DANGEROUS placard may replace some placards on a mixed load, but never the RADIOACTIVE placard (172.504).</p>
       <h3>Reading the Hazardous Materials Table (172.101)</h3>
       <p>Every regulated material has an entry in the Hazardous Materials Table. The entry gives its <b>proper shipping name</b>, class, UN number, required labels and the sections that govern packaging. For Class 7, the proper shipping name describes the package as well as the material. Choosing the package type is how you choose the entry.</p>
       <div class="scroll"><table>
@@ -426,6 +435,9 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
         <li><b>Two labels, on opposite sides</b> of the package, not on the bottom.</li>
         <li>Fissile material also needs a FISSILE label showing the criticality safety index.</li>
       </ul>
+      <h3>What each label looks like</h3>
+      <div class="hzp" id="rlgrid"></div>
+      <p class="sub" style="font-size:14px">The number of red bars matches the category: one, two or three. The top half is white on White-I and yellow on Yellow-II and Yellow-III. Only the Yellow labels carry a TI box. An empty Class 7 package that still holds some residue ships under 173.428: remove or cover the old Radioactive labels and apply the EMPTY label.</p>
       <h3>Overpacks</h3>
       <p>An overpack is an outer container that holds several packages for convenience, such as a tote holding several unit doses. Label the overpack too. The contents may read "mixed" if the packages hold different nuclides, the activity and TI are the totals, and the category comes from the overpack's own TI and surface reading. Mark it "OVERPACK" unless the markings and labels inside can be seen.</p>
       <h3>Errors inspectors find most often</h3>
@@ -529,6 +541,7 @@ h3.practice::before{content:"PRACTICE";display:block;font-size:12px;letter-spaci
         <li>unpackaged LSA-I or SCO-I material.</li>
       </ul>
       <p>White-I and Yellow-II packages alone do not require placards.</p>
+      <div class="hzp three" id="plgrid"></div>
       <h3>How much in one vehicle (177.842)</h3>
       <ul>
         <li>The total TI of all packages in a non-exclusive use vehicle may not exceed <b>50</b>.</li>
@@ -884,9 +897,63 @@ function radLabel(cat,c,a,ti){const y=cat!=='I',bars=cat==='I'?1:cat==='II'?2:3;
  s+=`<text x="0" y="43" font-size="6" font-weight="800" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">7</text>`;return s}
 function otherLabel(top,bot,txt,num,ink,ty){return `<polygon points="${D}" fill="${bot}" stroke="#15111a" stroke-width="1.2"/><polygon points="0,-48 48,0 -48,0" fill="${top}"/><polygon points="${Di}" fill="none" stroke="${ink}" stroke-width=".8"/><text x="0" y="${ty??4}" font-size="6.4" font-weight="900" text-anchor="middle" fill="${ink}" font-family="Archivo,Arial,sans-serif">${txt}</text><text x="0" y="40" font-size="8" font-weight="800" text-anchor="middle" fill="${ink}" font-family="Archivo,Arial,sans-serif">${num}</text>`}
 const emptyLabel=`<polygon points="${D}" fill="#fff" stroke="#15111a" stroke-width="1.2"/><polygon points="${Di}" fill="none" stroke="#15111a" stroke-width=".8"/><text x="0" y="6" font-size="15" font-weight="900" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">EMPTY</text>`;
+/* DOT hazard class placards and labels, drawn to the layout in 49 CFR 172.519-172.560. viewBox -50 -50 100 100 */
+const HZ=(()=>{
+const F='font-family="Archivo,Arial,sans-serif"';
+const flame=(c)=>`<g fill="${c}"><path d="M-15-11.5C-19.5-17.5-17.5-25-12-29C-12.2-25-10.5-22.5-8.2-21.2C-10.5-29.5-6.5-38 0-44C5.5-38 9.5-31 8.5-22C10.5-23.2 12.4-26 12.6-29.5C17.8-24.5 19.5-17.5 15-11.5Z"/><rect x="-18" y="-9.6" width="36" height="3.2"/></g>`;
+const bomb=(c)=>{let s=`<g fill="${c}"><circle cx="0" cy="-22" r="5.2"/>`;for(let k=0;k<12;k++){const a=k*30*Math.PI/180,r1=7.5,r2=k%2?14:17.5,w=.17;
+ s+=`<polygon points="${(r1*Math.cos(a-w)).toFixed(2)},${(-22+r1*Math.sin(a-w)).toFixed(2)} ${(r2*Math.cos(a)).toFixed(2)},${(-22+r2*Math.sin(a)).toFixed(2)} ${(r1*Math.cos(a+w)).toFixed(2)},${(-22+r1*Math.sin(a+w)).toFixed(2)}"/>`}
+ for(const [x,y,r] of [[-14,-9.5,1.3],[13,-10,1.1]])s+=`<circle cx="${x}" cy="${y}" r="${r}"/>`;return s+'</g>'};
+const cyl=(c)=>`<g fill="${c}"><path d="M-6.5-27.5Q-6.5-33 -2.6-34.2V-36.5H2.6V-34.2Q6.5-33 6.5-27.5V-8.5H-6.5Z"/><rect x="-4.2" y="-40" width="8.4" height="3.2" rx=".8"/><rect x="-1" y="-42.5" width="2" height="3"/><rect x="-9" y="-8.5" width="18" height="2.4" rx="1"/></g>`;
+const skull=(c,bg)=>`<g fill="${c}"><g transform="translate(0,-15)"><g transform="rotate(35)"><rect x="-17" y="-1.9" width="34" height="3.8" rx="1.6"/><circle cx="-17" cy="-2.2" r="2.4"/><circle cx="-17" cy="2.2" r="2.4"/><circle cx="17" cy="-2.2" r="2.4"/><circle cx="17" cy="2.2" r="2.4"/></g><g transform="rotate(-35)"><rect x="-17" y="-1.9" width="34" height="3.8" rx="1.6"/><circle cx="-17" cy="-2.2" r="2.4"/><circle cx="-17" cy="2.2" r="2.4"/><circle cx="17" cy="-2.2" r="2.4"/><circle cx="17" cy="2.2" r="2.4"/></g></g>
+ <path d="M0-41C-8.5-41-12-35.5-12-30C-12-26-10.5-23.5-8-22V-17.5H8V-22C10.5-23.5 12-26 12-30C12-35.5 8.5-41 0-41Z" stroke="${bg}" stroke-width="1.2"/><ellipse cx="-4.6" cy="-29.5" rx="3.2" ry="3.6" fill="${bg}"/><ellipse cx="4.6" cy="-29.5" rx="3.2" ry="3.6" fill="${bg}"/><path d="M0-25.5L-1.8-22H1.8Z" fill="${bg}"/><path d="M-4.5-17.5V-20M-1.5-17.5V-20M1.5-17.5V-20M4.5-17.5V-20" stroke="${bg}" stroke-width=".9"/></g>`;
+const oxid=(c)=>`<g fill="${c}"><path d="M0-43C2-38 8-35 9-28.5C10.5-30 10.8-32.5 10.2-34.5C15-29.5 16-22.5 13.5-19.5H-13.5C-16.5-23.5-15-29.5-10.5-33.5C-11-30.5-9.8-28-8-27C-9.5-33-5.5-39 0-43Z"/><circle cx="0" cy="-15.5" r="7.2" fill="none" stroke="${c}" stroke-width="3.4"/><rect x="-18" y="-7.5" width="36" height="3.2"/></g>`;
+const corr=(c,bg)=>`<g fill="${c}" stroke-linejoin="round"><g transform="translate(-9,-36) rotate(-62)"><rect x="-2.4" y="-9" width="4.8" height="16" rx="2.4" fill="${bg}" stroke="${c}" stroke-width="1.1"/><rect x="-2.4" y="1" width="4.8" height="6" rx="2.4"/></g><g transform="translate(9,-36) rotate(62)"><rect x="-2.4" y="-9" width="4.8" height="16" rx="2.4" fill="${bg}" stroke="${c}" stroke-width="1.1"/><rect x="-2.4" y="1" width="4.8" height="6" rx="2.4"/></g>
+ <path d="M-13.5-31.5q1.4 2.6 0 3.6q-1.4-1 0-3.6ZM-13.6-26q1.4 2.6 0 3.6q-1.4-1 0-3.6ZM13.5-31.5q1.4 2.6 0 3.6q-1.4-1 0-3.6ZM13.6-26q1.4 2.6 0 3.6q-1.4-1 0-3.6Z"/>
+ <path d="M5.5-19.5h16v5.5h-16ZM12.5-19.5l1.6-2.4 1.8 2.4Z"/><path d="M-23-12V-16.2C-23-18 -21.6-19.4 -19.8-19.4H-8.6C-7.3-19.4 -6.6-18.6 -6.6-17.6C-6.6-16.6 -7.3-15.9 -8.4-15.9H-12.2L-11-14.6C-10.4-13.8 -10.8-12.6 -11.8-12.4L-13-12.2L-12.4-13.4L-14.4-12Z"/><path d="M-21.5-17.4H-9.6M-21.5-15.8H-12.6" stroke="${bg}" stroke-width=".55"/><rect x="-24" y="-12" width="48" height="3"/></g>`;
+const tre=(c)=>`<g transform="translate(0,-21) scale(2.5)" color="${c}"><use href="#tre" x="-5.2" y="-5.2" width="10.4" height="10.4"/></g>`;
+const D='0,-48 48,0 0,48 -48,0',Di='0,-44 44,0 0,44 -44,0',TOP='0,-48 48,0 -48,0';
+const stripes=(c,full)=>{const id='hzc'+c.replace('#','')+(full?'f':'');let s=`<clipPath id="${id}"><polygon points="${full?D:TOP}"/></clipPath><g clip-path="url(#${id})" fill="${c}">`;for(let k=0;k<7;k++)s+=`<rect x="${-45.5+k*13.5}" y="-48" width="6.75" height="96"/>`;return s+'</g>'};
+const txt=(lines,ink,y,size)=>lines.map((t,i)=>`<text x="0" y="${y+i*(size+1.6)}" font-size="${size}" font-weight="900" text-anchor="middle" fill="${ink}" ${F} textLength="${t.length>9?Math.min(64,t.length*size*.62):''}" lengthAdjust="spacingAndGlyphs">${t}</text>`).join('').replace(/ textLength=""/g,'');
+function card({bg,bot,top,sym,words,ink,num,inkBot,stripe,fullStripe,sc,halo}){
+ let s=`<polygon points="${D}" fill="${bot||bg}"/>`;
+ if(top)s+=`<polygon points="${TOP}" fill="${top}"/>`;
+ if(stripe)s+=stripes(stripe,fullStripe);
+ s+=`<polygon points="${Di}" fill="none" stroke="${inkBot||ink}" stroke-width="1"/><polygon points="${D}" fill="none" stroke="#15111a" stroke-width=".8"/>`;
+ const k=sc||.8;s+=`<g transform="translate(0,-9) scale(${k}) translate(0,9)">${sym}</g>`;
+ if(words){const two=words.length>1;words.forEach((t,i)=>{const fs=two?6.2:8,y=two?8+i*7.6:10,w=Math.min(t.length*fs*.66,(44-y)*2-10);
+  s+=`<text x="0" y="${y}" font-size="${fs}" font-weight="900" text-anchor="middle" fill="${i===1&&two&&words.wcol?words.wcol:(inkBot||ink)}" ${F}${halo?' stroke="#fff" stroke-width="2.2" paint-order="stroke" stroke-linejoin="round"':''}${t.length>8?` textLength="${w.toFixed(1)}" lengthAdjust="spacingAndGlyphs"`:''}>${t}</text>`})}
+ s+=`<text x="0" y="35.5" font-size="${String(num).length>1?8:10}" font-weight="900" text-anchor="middle" fill="${inkBot||ink}" ${F}>${num}</text>`;
+ return s}
+const K='#15111a',W='#fff',RED='#d3122b',ORG='#f47a20',GRN='#0a8a43',BLU='#1c5fb5',YEL='#ffd400';
+const list=[
+ {id:'1',name:'Division 1.1 Explosives',bg:ORG,ink:K,sym:bomb(K),words:['EXPLOSIVES','1.1D'],num:'1'},
+ {id:'2.1',name:'Division 2.1 Flammable gas',bg:RED,ink:W,sym:flame(W),words:['FLAMMABLE','GAS'],num:'2'},
+ {id:'2.2',name:'Division 2.2 Non-flammable gas',bg:GRN,ink:W,sym:cyl(W),words:['NON-FLAMMABLE','GAS'],num:'2'},
+ {id:'2.3',name:'Division 2.3 Poison gas',bg:W,ink:K,sym:skull(K,W),words:['POISON GAS'],num:'2'},
+ {id:'3',name:'Class 3 Flammable liquid',bg:RED,ink:W,sym:flame(W),words:['FLAMMABLE'],num:'3'},
+ {id:'4.1',name:'Division 4.1 Flammable solid',bg:W,stripe:RED,fullStripe:true,halo:true,ink:K,sym:flame(K),words:['FLAMMABLE','SOLID'],num:'4'},
+ {id:'4.2',name:'Division 4.2 Spontaneously combustible',bg:W,bot:RED,top:W,ink:K,sym:flame(K),words:['SPONTANEOUSLY','COMBUSTIBLE'],num:'4'},
+ {id:'4.3',name:'Division 4.3 Dangerous when wet',bg:BLU,ink:W,sym:flame(W),words:['DANGEROUS','WHEN WET'],num:'4'},
+ {id:'5.1',name:'Division 5.1 Oxidizer',bg:YEL,ink:K,sym:oxid(K),words:['OXIDIZER'],num:'5.1'},
+ {id:'5.2',name:'Division 5.2 Organic peroxide',bg:YEL,top:RED,ink:W,inkBot:K,sym:flame(W),words:['ORGANIC','PEROXIDE'],num:'5.2'},
+ {id:'6.1',name:'Division 6.1 Poison (toxic)',bg:W,ink:K,sym:skull(K,W),words:['POISON'],num:'6',name2:'May read TOXIC'},
+ {id:'7',name:'Class 7 Radioactive',bg:W,top:YEL,ink:K,sym:tre(K),words:['RADIOACTIVE'],num:'7'},
+ {id:'8',name:'Class 8 Corrosive',bg:K,top:W,ink:K,inkBot:W,sym:corr(K,W),sc:1.05,words:['CORROSIVE'],num:'8'},
+ {id:'9',name:'Class 9 Miscellaneous',bg:W,stripe:K,ink:K,sym:'',words:null,num:'9',under:true},
+];
+function placard(p){let s=card(p);if(p.under)s+=`<rect x="-3.6" y="37.1" width="7.2" height="1.2" fill="${K}"/>`;return s}
+return {list,placard};
+})();
+
+function fissileLabel(csi){return `<polygon points="${D}" fill="#fff" stroke="#15111a" stroke-width="1.2"/><polygon points="${Di}" fill="none" stroke="#15111a" stroke-width=".8"/><text x="0" y="-12" font-size="11" font-weight="900" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">FISSILE</text><rect x="-22" y="-4" width="44" height="20" fill="#fff" stroke="#15111a" stroke-width=".9"/><text x="0" y="2" font-size="3.6" font-weight="700" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">CRITICALITY SAFETY INDEX</text><text x="0" y="12.5" font-size="7" font-weight="800" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">${esc(csi)}</text><text x="0" y="40" font-size="8" font-weight="800" text-anchor="middle" fill="#15111a" font-family="Archivo,Arial,sans-serif">7</text>`}
 const lbl=(inner,x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="-50 -50 100 100">${inner}</svg>`;
 function box(x,y,w,h,d,inner){return `<g><polygon points="${x},${y} ${x+d},${y-d*.6} ${x+w+d},${y-d*.6} ${x+w},${y}" fill="var(--kraftl)"/><polygon points="${x+w},${y} ${x+w+d},${y-d*.6} ${x+w+d},${y+h-d*.6} ${x+w},${y+h}" fill="var(--kraftd)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--kraft)"/><line x1="${x}" x2="${x+w}" y1="${y+h*.12}" y2="${y+h*.12}" stroke="var(--kraftd)" stroke-width="3" opacity=".5"/>${inner||''}</g>`}
 const mark=(x,y,t,s)=>`<text x="${x}" y="${y}" font-size="${s||16}" font-weight="800" font-family="Archivo,Arial,sans-serif" fill="#15111a" text-anchor="middle">${t}</text>`;
+{const fig=(inner,cap,sub)=>`<figure role="listitem"><svg viewBox="-50 -50 100 100" role="img" aria-label="${esc(cap)}">${inner}</svg><figcaption>${esc(cap)}${sub?`<small>${esc(sub)}</small>`:''}</figcaption></figure>`;
+ $('hzgrid').innerHTML=HZ.list.map(p=>fig(HZ.placard(p),p.name,p.name2)).join('');
+ $('rlgrid').innerHTML=fig(radLabel('I','Cs-137','370 kBq',''),'RADIOACTIVE WHITE-I','TI 0, surface up to 0.5 mrem/h')+fig(radLabel('II','Lu-177','7.4 GBq','0.4'),'RADIOACTIVE YELLOW-II','TI up to 1')+fig(radLabel('III','I-131','11.1 GBq','2.6'),'RADIOACTIVE YELLOW-III','TI up to 10; vehicle placards required')+fig(fissileLabel('1.0'),'FISSILE','Beside the Radioactive label, fissile material only')+fig(emptyLabel,'EMPTY','Empty Class 7 packaging with residue');
+ $('plgrid').innerHTML=fig(radLabel('III','I-131','11.1 GBq','2.6'),'Package: Yellow-III label','Two, on opposite sides')+fig(HZ.placard(HZ.list.find(p=>p.id==='7')),'Vehicle: RADIOACTIVE placard','All four sides')+`<figure><svg viewBox="0 0 200 120" role="img" aria-label="Truck with placards on the side and rear"><rect x="8" y="20" width="120" height="68" rx="3" fill="#e9edf2" stroke="#15111a" stroke-width="1.5"/><path d="M128 42h34l20 22v24h-54z" fill="#cfd6df" stroke="#15111a" stroke-width="1.5"/><path d="M136 48h22l13 15h-35z" fill="#8fa4bb"/><circle cx="40" cy="92" r="11" fill="#15111a"/><circle cx="40" cy="92" r="4" fill="#9aa"/><circle cx="155" cy="92" r="11" fill="#15111a"/><circle cx="155" cy="92" r="4" fill="#9aa"/><line x1="4" x2="196" y1="104" y2="104" stroke="#15111a" stroke-width="1"/>${lbl(HZ.placard(HZ.list.find(p=>p.id==='7')),52,30,46)}</svg><figcaption>Placards on the front, rear and both sides<small>Remove them once the load is off (172.502)</small></figcaption></figure>`}
 
 
 /* hero scene */
